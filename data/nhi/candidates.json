@@ -1,0 +1,1056 @@
+[
+ {
+  "id": "f2b943b009",
+  "doc": "drug",
+  "where": "5.4.1.1",
+  "kind": "missing-parent-section",
+  "tier": "structure",
+  "detail": "有 5.4.1.1，但是沒有上一層 5.4.1",
+  "quote": "5.4.1.1.生長激素 (Somatropin) (111/2/1):",
+  "pages": [
+   87
+  ],
+  "lean": "f_f2b943b009",
+  "verdict": "confirmed",
+  "note": "5.4. 的下一個標題是 5.4.1.1.；全文沒有 5.4.1.。"
+ },
+ {
+  "id": "900188dec2",
+  "doc": "drug",
+  "where": "1.1.5",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 96/1/1、97/2/1、99/10/1、101/10/1、106/12/1、111/2/1、111/7/1、115/4/1，但是標題的修訂日期沒有（共 8 個日期）",
+  "quote": "1.1.5.非類固醇抗發炎劑(NSAIDs)藥品,屬下列成分之口服製劑:celecoxib、nabumetone、meloxicam、etodolac、nimesulide (90/7/1、97/9/1)、etoricoxib\n…\n(96/1/1、99/10/1)、含 naproxen 及 esomeprazole 複方製劑(101/10/1、106/12/1、",
+  "pages": [
+   4
+  ],
+  "dates": 8,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "17e8f258d3",
+  "doc": "drug",
+  "where": "1.1.7",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 97/12/1、98/4/1，但是標題的修訂日期沒有（共 2 個日期）",
+  "quote": "1.1.7.Pregabalin(101/2/1、102/2/1、105/1/1、106/3/1、109/5/1、113/12/1)\n…\n有嚴重副作用者。(97/12/1、98/4/1)",
+  "pages": [
+   5
+  ],
+  "dates": 2,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "d8757c05c6",
+  "doc": "drug",
+  "where": "1.3.2.2",
+  "kind": "history-out-of-order",
+  "tier": "record",
+  "detail": "修訂日期 89/2/1 排在 89/9/1 之後",
+  "quote": "1.3.2.2.Gabapentin (如 Neurontin)、vigabatrin (如 Sabril)、tiagabine (如Gabitril)、pregabalin(如 Lyrica):(89/9/1、89/2/1、93/6/1、96/3/1、97/1/1、97/10/1、101/2/1、102/1/1、104/6/1、104/11/1、107/2/1、107/8/1、110/5/1)",
+  "pages": [
+   8
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "46634c1ced",
+  "doc": "drug",
+  "where": "1.3.2.4",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 97/1/1、97/4/1、101/3/1，但是標題的修訂日期沒有（共 3 個日期）",
+  "quote": "1.3.2.4.Levetiracetam(101/6/1、102/10/1、108/5/1、111/2/1)\n…\n1.一般錠劑膠囊劑(如 Keppra Film-Coated Tablets):( 97/1/1、101/6/1)",
+  "pages": [
+   9
+  ],
+  "dates": 3,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "17b2b7ed70",
+  "doc": "drug",
+  "where": "3.3.28",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 103/9/1、108/5/1，但是標題的修訂日期沒有（共 2 個日期）",
+  "quote": "3.3.28.Migalastat hydrochloride (如 Galafold):(112/8/1、114/2/1、115/10/1)\n…\nHbA1c(醣化血色素)<7 者,始可接受酵素補充治療。(103/9/1、108/5/1、",
+  "pages": [
+   63
+  ],
+  "dates": 2,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "5670d63c69",
+  "doc": "drug",
+  "where": "4.1.2.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 86/9/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "4.1.2.1.短效型注射劑(如 filgrastim、lenograstim): (85/10/1、93/4/1、96/1/1、101/6/1)\n…\n(86/9/1)",
+  "pages": [
+   71
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "cceeba286b",
+  "doc": "drug",
+  "where": "4.2.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 86/1/1、96/6/1、104/11/1，但是標題的修訂日期沒有（共 3 個日期）",
+  "quote": "4.2.1.Human Albumin:( 100/8/1、111/2/1)\n…\n白溶液,每一病人用量限50 gm。( 86/1/1)",
+  "pages": [
+   71
+  ],
+  "dates": 3,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "55bb284d18",
+  "doc": "drug",
+  "where": "4.3.2.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 105/8/1、106/4/1、111/2/1，但是標題的修訂日期沒有（共 3 個日期）",
+  "quote": "4.3.2.1.Eltrombopag (如 Revolade)(108/6/1、109/2/1、112/1/1、115/3/1)\n…\n(105/8/1、106/4/1、108/6/1、109/2/1、111/2/1、115/3/1)",
+  "pages": [
+   80
+  ],
+  "dates": 3,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "54992e65c2",
+  "doc": "drug",
+  "where": "4.3.2.2",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 105/8/1、106/4/1，但是標題的修訂日期沒有（共 2 個日期）",
+  "quote": "4.3.2.2.Romiplostim (如 Romiplate) (108/6/1、112/1/1)\n…\n固醇、免疫球蛋白等)失敗患者,且符合下列情況之一者使用:(105/8/1、",
+  "pages": [
+   81
+  ],
+  "dates": 2,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "af1865b4f2",
+  "doc": "drug",
+  "where": "5.4.1.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 96/11/1、100/12/1、104/6/1、110/12/1、111/11/1，但是標題的修訂日期沒有（共 5 個日期）",
+  "quote": "5.4.1.1.生長激素 (Somatropin) (111/2/1):\n…\n(1)診斷:X染色體部分或全部缺乏的女童。(請檢附檢查報告)(96/11/1)",
+  "pages": [
+   87
+  ],
+  "dates": 5,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "dd7071f8dc",
+  "doc": "drug",
+  "where": "5.5.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 85/1/1、86/9/1、87/10/1，但是標題的修訂日期沒有（共 3 個日期）",
+  "quote": "5.5.1.Gn-RH analogue (如 Buserelin;Goserelin;Leuprorelin;Triptorelin;Nafarelin(acetate)等製劑)(92/1/1、93/4/1、95/4/1、98/5/1、99/2/1、99/10/1、100/2/1、106/2/1、109/2/1、110/12/1、111/2/1、113/6/1)\n…\n膜異位症及停經前(或更年期前)之乳癌病例。(85/1/1、98/5/1、106/2/1、",
+  "pages": [
+   90
+  ],
+  "dates": 3,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "247d9da671",
+  "doc": "drug",
+  "where": "5.5.3.2.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 93/6/1、96/1/1，但是標題的修訂日期沒有（共 2 個日期）",
+  "quote": "5.5.3.2.1.Zoledronic acid 4mg/vial (如 Zometa Powder For Solution For Infusion4mg)( 98/6/1、100/1/1)\n…\n(11.0mg/dL) 或游離鈣大於5.6 mg/dL (93/6/1)。",
+  "pages": [
+   92
+  ],
+  "dates": 2,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "29a28248c9",
+  "doc": "drug",
+  "where": "6.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 112/4/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "6.1.吸入劑 Inhalants(91/8/1、108/7/1、109/3/1、109/11/1、111/3/1、111/4/1、112/2/1、113/8/1、115/3/1)\n…\nBreztri aerosphere)(112/4/1、113/8/1)",
+  "pages": [
+   96
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "6164b6d26e",
+  "doc": "drug",
+  "where": "6.2.2",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 97/12/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "6.2.2.Loratadine syrup(如 Clarityne): (88/6/1、97/ 12/ 1)\n…\n依全民健康保險藥品給付規定之通則八使用本項藥品(97/12/1)。",
+  "pages": [
+   97
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "dd50a23f41",
+  "doc": "drug",
+  "where": "6.2.11",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 91/8/1、111/3/1、113/8/1，但是標題的修訂日期沒有（共 3 個日期）",
+  "quote": "6.2.11.Caffeine citrate (如 Peyona):(115/1/1)\n…\n成人呼吸道疾患吸入製劑給付規定表(91/8/1、111/3/1、113/8/1)",
+  "pages": [
+   101
+  ],
+  "dates": 3,
+  "verdict": "rejected",
+  "note": "這些日期屬於第 6 節最後的附表標題，不屬於 6.2.11。"
+ },
+ {
+  "id": "8f00eed15d",
+  "doc": "drug",
+  "where": "8.1.3",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 93/2/1、97/5/9、102/7/23、103/4/1、105/8/1、107/4/1、107/12/1、108/2/1、108/6/1、108/10/1、109/4/1、110/3/1、110/12/1、111/3/1、114/7/1，但是標題的修訂日期沒有（共 15 個日期）",
+  "quote": "8.1.3.高單位免疫球蛋白(111/2/1、113/11/1、114/10/1、115/10/1):\n…\n由區域醫院(含)以上有加護病房乙等級以上之教學醫院實施。(93/2/1)",
+  "pages": [
+   110
+  ],
+  "dates": 15,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "213f218e89",
+  "doc": "drug",
+  "where": "8.2.4.7.1",
+  "kind": "duplicate-number",
+  "tier": "structure",
+  "detail": "項次 1. 的第 2 項出現兩次",
+  "quote": "2. 皮下注射:自第6週起,每24週(12劑)\nvedolizumab 1. 靜脈注射:每16週(2劑)或每24週(3劑)\n2. 皮下注射:自第6週起,每24週(12劑)",
+  "pages": [
+   131
+  ],
+  "title": "Adalimumab(如 Humira)、 infliximab(如 Remicade)、 vedolizumab(如",
+  "lean": "f_213f218e89",
+  "verdict": "rejected",
+  "note": "這是表格的儲存格；兩個藥品各有 1.、2. 兩項。"
+ },
+ {
+  "id": "45138cc6d4",
+  "doc": "drug",
+  "where": "8.2.4.7.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 100/7/1、102/1/1，但是標題的修訂日期沒有（共 2 個日期）",
+  "quote": "8.2.4.7.1.Adalimumab(如 Humira)、 infliximab(如 Remicade)、 vedolizumab(如Entyvio)、ustekinumab(如 Stelara)、 risankizumab(如 Skyrizi)、upadacitinib(如 Rinvoq)(105/10/1、106/5/1、106/10/1、108/10/1、109/9/1、112/8/1、113/7/1、113/9/1、113/11/1、114/8/1、114/9/1、115/12/1):成人治療部分\n…\n產生嚴重藥物副作用時,且病況不適合手術者。(100/7/1、115/12/1)",
+  "pages": [
+   130
+  ],
+  "dates": 2,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "8dd4a83bff",
+  "doc": "drug",
+  "where": "8.2.4.9.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 106/5/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "8.2.4.9.1.Golimumab(如 Simponi)、Adalimumab(如 Humira)、 Vedolizumab(如Entyvio)、 infliximab(如 Remicade)、 tofacitinib(如 Xeljanz)、ustekinumab(如Stelara)、upadacitinib(如 Rinvoq)(105/9/1、105/10/1、106/10/1、107/8/1、108/10/1、111/3/1、111/6/1、112/8/1、113/7/1、113/11/1、114/8/1、114/9/1、115/12/1):成人治療部分\n…\n超過3個月)再次提出事前審查。(105/10/1、106/5/1、106/10/1、108/10/1)",
+  "pages": [
+   135
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "bcd7e2f478",
+  "doc": "drug",
+  "where": "9.5.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 88/11/1、91/4/1、94/1/1、98/8/1，但是標題的修訂日期沒有（共 4 個日期）",
+  "quote": "9.5.1.Paclitaxel 成分注射劑:(108/11/1、112/12/1、114/6/1、114/8/1、115/6/1、115/8/1、115/10/1)\n…\n(5) 卡波西氏肉瘤第二線用藥。(88/11/1)",
+  "pages": [
+   161
+  ],
+  "dates": 4,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "fbcf05b2bf",
+  "doc": "drug",
+  "where": "9.11",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 89/10/1、93/4/1、94/10/1、97/12/1、98/3/1、99/10/1，但是標題的修訂日期沒有（共 6 個日期）",
+  "quote": "9.11.Uracil-Tegafur:(如 Ufur)(100/1/1)\n…\n1.限轉移性胃癌、轉移性直腸癌、轉移性結腸癌、轉移性乳癌之病患使用(89/10/1、",
+  "pages": [
+   162
+  ],
+  "dates": 6,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "395a844a84",
+  "doc": "drug",
+  "where": "9.26",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 115/6/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.26.Pemetrexed(如 Alimta):(95/3/1、95/7/1、97/11/1、98/9/1、103/4/1、103/9/1、106/11/1、111/2/1、114/6/1、114/8/1、114/10/1、115/8/1、115/10/1)\n…\n檢查點抑制劑之藥品給付規定。(115/6/1、115/8/1)",
+  "pages": [
+   168
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "fa50ae9a77",
+  "doc": "drug",
+  "where": "9.37",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 114/4/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.37.Bevacizumab(如 Avastin):( 100/6/1、101/05/1、106/4/1、108/3/1、109/6/1、112/8/1、113/3/1、113/6/1、113/9/1、114/3/1、114/6/1、114/8/1、114/10/1)\n…\n(113/3/1、113/9/1、114/3/1、114/4/1、114/6/1、114/10/1)",
+  "pages": [
+   174
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "f8de2c090d",
+  "doc": "drug",
+  "where": "9.44.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 102/12/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.44.1.Azacitidine 注射劑(如 Vidaza):( 102/1/1、111/5/1、111/8/1、112/2/1、112/8/1、114/3/1、114/8/1、114/12/1)\n…\n(102/12/1、114/12/1)",
+  "pages": [
+   179
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "2c5a2df4a1",
+  "doc": "drug",
+  "where": "9.53",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 98/8/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.53.Panitumumab(如 Vectibix): (105/4/1、107/6/1、110/6/1、113/6/1、115/2/1)\n…\n符合全民健康保險藥品給付規定之通則十二。(98/8/1、110/6/1、113/6/1、",
+  "pages": [
+   183
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "ab03352193",
+  "doc": "drug",
+  "where": "9.69",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 111/2/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.69.免疫檢查點抑制劑(如 atezolizumab;nivolumab;pembrolizumab;avelumab;ipilimumab;durvalumab;tremelimumab;cemiplimab;dostarlimab;tislelizumab製劑):(108/4/1、108/6/1、109/4/1、109/6/1、109/11/1、110/5/1、110/10/1、111/4/1、111/6/1、112/8/1、112/10/1、112/12/1、113/2/1、113/4/1、113/5/1、113/6/1、113/8/1、114/1/1、114/2/1、114/6/1、114/8/1、114/10/1、115/2/1、115/4/1、115/5/1、115/6/1、115/8/1、115/10/1、115/12/1)\n…\n一項佐證資料:(111/2/1、114/6/1、115/2/1)",
+  "pages": [
+   192
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "ef3d136c1a",
+  "doc": "drug",
+  "where": "9.85",
+  "kind": "duplicate-number",
+  "tier": "structure",
+  "detail": "項次 (1) 的第 3 項出現兩次",
+  "quote": "(3)經事前審查核准後使用,每3個月需再次申請:(113/6/1)\n…\n則需停藥,但影像學證據尚無疾病進展者,可以繼續使用。\n(3)不得合併化療使用。",
+  "pages": [
+   212
+  ],
+  "title": "PARP 抑制劑(如 olaparib、niraparib、talazoparib):(109/11/1、111/6/1",
+  "lean": "f_ef3d136c1a",
+  "verdict": "confirmed",
+  "note": "9.85 第 3 點之下有 (1)(2)(3)(3)，下一行是第 4 點。"
+ },
+ {
+  "id": "07df722474",
+  "doc": "drug",
+  "where": "9.85",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 110/3/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.85.PARP 抑制劑(如 olaparib、niraparib、talazoparib):(109/11/1、111/6/1、111/8/1、112/1/1、112/11/1、113/3/1、113/6/1、113/9/1、114/3/1、114/6/1、114/8/1、114/10/1)\n…\n病患:(110/3/1、111/8/1、112/1/1)",
+  "pages": [
+   210
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "09d8e253f8",
+  "doc": "drug",
+  "where": "9.94",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 114/6/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "9.94.Darolutamide(如 Nubeqa):(110/11/1、112/9/1、113/5/1、113/8/1、115/4/1)\n…\n(mCSPC),總療程以36個月為上限。(113/5/1、114/6/1、115/4/1)",
+  "pages": [
+   215
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "c6801a2016",
+  "doc": "drug",
+  "where": "10.7.2",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 111/9/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "10.7.2.Ribavirin 膠囊劑(如 Robatrol、Rebetol)(93/2/1、93/7/1、93/8/1、95/11/1、98/11/1、100/4/1、109/7/1、114/6/1):\n…\n2.醫事服務機構及醫師資格:(109/7/1、111/9/1)",
+  "pages": [
+   248
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "58130a56d2",
+  "doc": "drug",
+  "where": "13.17.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 111/8/1、112/4/1、112/6/1、112/8/1，但是標題的修訂日期沒有（共 4 個日期）",
+  "quote": "13.17.1.Dupilumab(如 Dupixent) ; upadacitinib(如 Rinvoq) ; abrocitinib(如Cibinqo) ;lebrikizumab (如 Ebglyss)(113/2/1、113/8/1、114/6/1、115/6/1)(12歲以上病人治療部分)\n…\n1.處方科別如下:(111/8/1)",
+  "pages": [
+   262
+  ],
+  "dates": 4,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "13f3b26571",
+  "doc": "drug",
+  "where": "14.1.1",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 93/2/1，但是標題的修訂日期沒有（共 1 個日期）",
+  "quote": "14.1.1.單方製劑(90/10/1、101/12/1、104/4/1、106/2/1、111/7/1):\n…\n3.前列腺素衍生物類:(Prostaglandin analogues):(93/2/1、101/12/1)",
+  "pages": [
+   267
+  ],
+  "dates": 1,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "37d8859152",
+  "doc": "drug",
+  "where": "14.1.2",
+  "kind": "history-incomplete",
+  "tier": "record",
+  "detail": "規定內有 91/12/1、97/8/1、97/9/1，但是標題的修訂日期沒有（共 3 個日期）",
+  "quote": "14.1.2.複方製劑:(92/2/1、101/12/1、104/4/1、106/2/1)\n…\n(91/12/1、97/8/1、97/9/1、101/12/1)",
+  "pages": [
+   267
+  ],
+  "dates": 3,
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "4049d9f7ac",
+  "doc": "device",
+  "where": "E201-4",
+  "kind": "end-before-start",
+  "tier": "structure",
+  "detail": "迄日 087/09/30 早於起日 094/05/01",
+  "quote": "適應症部分(940501):需同時符合下列兩項條件:\n1、發生全身性發炎反應症候群(Systemic Inflammatory Response Syndrome, SIRS)兩個或兩個以上之診斷條件\n(1)體溫Temp<36○C或>=38○C\n(2)心跳速率HR>90下/分鐘\n(3)呼吸速率RR>20次/分鐘或動脈血",
+  "pages": [
+   34
+  ],
+  "lean": "f_4049d9f7ac",
+  "verdict": "confirmed",
+  "note": "PDF 文字層的兩個日期是 094/05/01 和 087/09/30。"
+ },
+ {
+  "id": "0ee63abccd",
+  "doc": "device",
+  "where": "A101-6",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 1050401，表格的起日是 110/12/01",
+  "quote": "ㄇ形開放式手術自動縫合器｜1050401起  :",
+  "pages": [
+   1
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "d224fb14ef",
+  "doc": "device",
+  "where": "A213-4",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 111.4.1，表格的起日是 112/11/01",
+  "quote": "C-G- 心房中膈缺損關閉器、測量導管｜心房中膈缺損關閉器之適應症(自111.4.1生效)",
+  "pages": [
+   4
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "5bb881b7a6",
+  "doc": "device",
+  "where": "A213-12",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 110.02.01，表格的起日是 112/11/01",
+  "quote": "心室中膈缺損(膜部)關閉器｜自110.02.01起修訂",
+  "pages": [
+   5
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "bfae29689c",
+  "doc": "device",
+  "where": "A224-1",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 1010701，表格的起日是 102/01/01",
+  "quote": "多發式靜脈瘤結紮環組｜多發式靜脈瘤結紮環組1010701生效",
+  "pages": [
+   12
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "b4eb316e04",
+  "doc": "device",
+  "where": "B103-1",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 95.11.1，表格的起日是 101/09/01",
+  "quote": "IMPLANTABLE CARDIOVERTERDEFIBRILLATOR(ICD)｜95.11.1生效,申報規範:1.操作醫院應事先報備作業流程及持續照護計畫。2.原則採事後逐案審查,個別醫院如經審查評估",
+  "pages": [
+   16
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "5e34a3d1a5",
+  "doc": "device",
+  "where": "B103-3A",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 97.4.1，表格的起日是 101/09/01",
+  "quote": "雙腔型植入式去纖維顫動器(同時具ATP及心房自動電擊功能)原B103-3｜97.4.1生效實施。申報規範:1.操作醫院應事先報備作業流程及持續照護計畫。2.原則採事後逐案審查,個別醫院如經審查評",
+  "pages": [
+   19
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "73b11309de",
+  "doc": "device",
+  "where": "D112-10",
+  "kind": "start-date-differs",
+  "tier": "record",
+  "detail": "規定文字寫 111.3.1，表格的起日是 114/01/01",
+  "quote": "人工頸椎椎間盤｜人工頸椎椎間盤(自111.3.1生效):",
+  "pages": [
+   32
+  ],
+  "verdict": "unreviewed"
+ },
+ {
+  "id": "3d66fe3fbe",
+  "doc": "device",
+  "where": "A101-1",
+  "kind": "service-code-missing",
+  "tier": "structure",
+  "detail": "引用診療項目 72035B，但是現行支付標準沒有這個代碼",
+  "quote": "A101-1：B、75204B、75206B、75216B、75408B、72035B、72037B、75410B、75413B)執行肝腸或腸腸吻",
+  "lean": "f_3d66fe3fbe",
+  "verdict": "confirmed",
+  "note": "開放資料有 72030B 到 72049B 的其他代碼，沒有 72035B。未用公報確認刪除日期。"
+ },
+ {
+  "id": "6a1a0408ab",
+  "doc": "service",
+  "where": "01040C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00139C，但是現行支付標準沒有這個代碼",
+  "quote": "職業病初診、第一、二、三次複診診察費-處方交付特約藥局調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保",
+  "name": "職業病初診、第一、二、三次複診診察費-處方交付特約藥局調劑",
+  "lean": "f_6a1a0408ab",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "f04189b367",
+  "doc": "service",
+  "where": "01040C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00140C，但是現行支付標準沒有這個代碼",
+  "quote": "、三次複診診察費-處方交付特約藥局調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保險職業病初診及三次以內(含)之",
+  "name": "職業病初診、第一、二、三次複診診察費-處方交付特約藥局調劑",
+  "lean": "f_f04189b367",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "92e67082d1",
+  "doc": "service",
+  "where": "01050C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00139C，但是現行支付標準沒有這個代碼",
+  "quote": "初診、第一、二、三次複診診療費-開具慢性病連續處方並交付特約藥局調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保",
+  "name": "職業病初診、第一、二、三次複診診療費-開具慢性病連續處方並交付特約藥局調劑",
+  "lean": "f_92e67082d1",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "a9026a6b9b",
+  "doc": "service",
+  "where": "01050C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00140C，但是現行支付標準沒有這個代碼",
+  "quote": "-開具慢性病連續處方並交付特約藥局調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保險職業病初診及三次以內(含)之",
+  "name": "職業病初診、第一、二、三次複診診療費-開具慢性病連續處方並交付特約藥局調劑",
+  "lean": "f_a9026a6b9b",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "f98b25d195",
+  "doc": "service",
+  "where": "01060C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00139C，但是現行支付標準沒有這個代碼",
+  "quote": "職業病初診、第一、二、三次複診診察費-未開處方或處方由本院所自行調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保",
+  "name": "職業病初診、第一、二、三次複診診察費-未開處方或處方由本院所自行調劑",
+  "lean": "f_f98b25d195",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "4cc86c35a5",
+  "doc": "service",
+  "where": "01060C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00140C，但是現行支付標準沒有這個代碼",
+  "quote": "診察費-未開處方或處方由本院所自行調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保險職業病初診及三次以內(含)之",
+  "name": "職業病初診、第一、二、三次複診診察費-未開處方或處方由本院所自行調劑",
+  "lean": "f_4cc86c35a5",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "4964388d53",
+  "doc": "service",
+  "where": "01070C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00139C，但是現行支付標準沒有這個代碼",
+  "quote": "初診、第一、二、三次複診診察費-開具慢性病連續處方並由本院所自行調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保",
+  "name": "職業病初診、第一、二、三次複診診察費-開具慢性病連續處方並由本院所自行調劑",
+  "lean": "f_4964388d53",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "cf315bd92a",
+  "doc": "service",
+  "where": "01070C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00140C，但是現行支付標準沒有這個代碼",
+  "quote": "-開具慢性病連續處方並由本院所自行調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保險職業病初診及三次以內(含)之",
+  "name": "職業病初診、第一、二、三次複診診察費-開具慢性病連續處方並由本院所自行調劑",
+  "lean": "f_cf315bd92a",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "22cd525d27",
+  "doc": "service",
+  "where": "01080C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00139C，但是現行支付標準沒有這個代碼",
+  "quote": "以上調劑,而且每次調劑二十八天以上之慢性病連續處方並交付特約藥局調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保",
+  "name": "職業病初診、第一、二、三次複診診察費-開具連續二次以上調劑,而且每次調劑二十八天",
+  "lean": "f_22cd525d27",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "6288353f23",
+  "doc": "service",
+  "where": "01080C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00140C，但是現行支付標準沒有這個代碼",
+  "quote": "以上之慢性病連續處方並交付特約藥局調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保險職業病初診及三次以內(含)之",
+  "name": "職業病初診、第一、二、三次複診診察費-開具連續二次以上調劑,而且每次調劑二十八天",
+  "lean": "f_6288353f23",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "318a932940",
+  "doc": "service",
+  "where": "01090C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00139C，但是現行支付標準沒有這個代碼",
+  "quote": "以上調劑,而且每次調劑二十八天以上之慢性病連續處方並由本院所自行調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保",
+  "name": "職業病初診、第一、二、三次複診診察費-開具連續二次以上調劑,而且每次調劑二十八天",
+  "lean": "f_318a932940",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "97703e3e81",
+  "doc": "service",
+  "where": "01090C",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 00140C，但是現行支付標準沒有這個代碼",
+  "quote": "以上之慢性病連續處方並由本院所自行調劑 1.按全民健康保險給付基層院所門診合理量內診察費(代碼為00109C,00139C,00110C, 00140C,00158C,00159C)之二倍 2.限勞工保險職業病初診及三次以內(含)之",
+  "name": "職業病初診、第一、二、三次複診診察費-開具連續二次以上調劑,而且每次調劑二十八天",
+  "lean": "f_97703e3e81",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "682cae12f1",
+  "doc": "service",
+  "where": "37048B",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 47043B，但是現行支付標準沒有這個代碼（有 47043C）",
+  "quote": "單一使用拋棄式之guidewire及spray catheter、內視鏡透明套。(3)不得同時申報72050B、28016C、47074C、47043B、47077B、71209B。(4)執行本項之麻醉費用另計。",
+  "name": "內視鏡射頻消融術(RFA)",
+  "lean": "f_682cae12f1",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "cd89c6dde1",
+  "doc": "service",
+  "where": "53031C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 87417C，但是現行支付標準沒有這個代碼（有 87417B）",
+  "quote": "淚小點閉合術(每針) 註:超過五針(含)時,改按87417C「淚管開口縫合術」申報。",
+  "name": "淚小點閉合術(每針)",
+  "lean": "f_cd89c6dde1",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "85696316cd",
+  "doc": "service",
+  "where": "62011C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 64208B，但是現行支付標準沒有這個代碼（有 64208C）",
+  "quote": "臉部以外皮膚及皮下腫瘤摘除術 - 中 二公分至四公分 一般腫瘤的大小很少超過十公分,大部份小於五公分,超過十公分之腫瘤以64208B申報。",
+  "name": "臉部以外皮膚及皮下腫瘤摘除術 - 中 二公分至四公分",
+  "lean": "f_85696316cd",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "c78ab290cd",
+  "doc": "service",
+  "where": "62012C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 64208B，但是現行支付標準沒有這個代碼（有 64208C）",
+  "quote": "臉部以外皮膚及皮下腫瘤摘除術 - 大 四公分至十公分 一般腫瘤的大小很少超過十公分,大部份小於五公分,超過十公分之腫瘤以64208B申報。",
+  "name": "臉部以外皮膚及皮下腫瘤摘除術 - 大 四公分至十公分",
+  "lean": "f_c78ab290cd",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "708be279cf",
+  "doc": "service",
+  "where": "72050B",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 49014C，但是現行支付標準沒有這個代碼",
+  "quote": "癌(carcinoid)。2.支付規範:不得同時申報之診療項目及編號:28016C、28017C、28030C、28031C、47074C、49014C、47043C、49026C、49023C、73008B、74207C。3.內含",
+  "name": "內視鏡黏膜切除術",
+  "lean": "f_708be279cf",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "710fb93ce8",
+  "doc": "service",
+  "where": "N26087",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 75623B，但是現行支付標準沒有這個代碼（有 75623C）",
+  "quote": "機械手臂輔助鼠蹊疝氣修補術,嵌頓性-無腸切除 費用年月114年1月起:1.手術費得依75623B規定以未列項方式比照申報,若不符比照申報規定者,方能申報本項。2.由N26036",
+  "name": "機械手臂輔助鼠蹊疝氣修補術,嵌頓性-無腸切除",
+  "lean": "f_710fb93ce8",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "1c33cb4fa0",
+  "doc": "service",
+  "where": "N26085",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 75621B，但是現行支付標準沒有這個代碼（有 75621C）",
+  "quote": "機械手臂輔助腹壁疝氣修補術,嵌頓性-無腸切除 費用年月114年1月起:1.手術費得依75621B規定以未列項方式比照申報,若不符比照申報規定者,方能申報本項。2.由N26036",
+  "name": "機械手臂輔助腹壁疝氣修補術,嵌頓性-無腸切除",
+  "lean": "f_1c33cb4fa0",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "1116c0bbb1",
+  "doc": "service",
+  "where": "N26086",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 75622B，但是現行支付標準沒有這個代碼（有 75622C）",
+  "quote": "機械手臂輔助腹壁疝氣修補術,復發性-無腸切除 費用年月114年1月起:1.手術費得依75622B規定以未列項方式比照申報,若不符比照申報規定者,方能申報本項。2.由N26036",
+  "name": "機械手臂輔助腹壁疝氣修補術,復發性-無腸切除",
+  "lean": "f_1116c0bbb1",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "bc526d8ac5",
+  "doc": "service",
+  "where": "N26082",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 75617B，但是現行支付標準沒有這個代碼（有 75617C）",
+  "quote": "機械手臂輔助腹壁疝氣修補術-無腸切除 費用年月114年1月起:1.手術費得依75617B規定以未列項方式比照申報,若不符比照申報規定者,方能申報本項。2.由N26036",
+  "name": "機械手臂輔助腹壁疝氣修補術-無腸切除",
+  "lean": "f_bc526d8ac5",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "a2fcaa2162",
+  "doc": "service",
+  "where": "P2401C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 10003A，但是現行支付標準沒有這個代碼（有 10003B）",
+  "quote": "2年05月23日衛署健保字第0920026078號函辦理; 2.新診斷病人依規定收案後得申報之; 3.內含項目為P2405C,P2411C,10003A,09006B,18012A,18001C,09002C,09001C,0904",
+  "name": "烏腳病完整性門診照護費--完整性門診初診照護費(一次)",
+  "lean": "f_a2fcaa2162",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "49573e3667",
+  "doc": "service",
+  "where": "P2401C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 09006B，但是現行支付標準沒有這個代碼（有 09006C）",
+  "quote": "日衛署健保字第0920026078號函辦理; 2.新診斷病人依規定收案後得申報之; 3.內含項目為P2405C,P2411C,10003A,09006B,18012A,18001C,09002C,09001C,09044C,0900",
+  "name": "烏腳病完整性門診照護費--完整性門診初診照護費(一次)",
+  "lean": "f_49573e3667",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "654d0967a0",
+  "doc": "service",
+  "where": "P2401C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 18012A，但是現行支付標準沒有這個代碼（有 18012B）",
+  "quote": "0920026078號函辦理; 2.新診斷病人依規定收案後得申報之; 3.內含項目為P2405C,P2411C,10003A,09006B,18012A,18001C,09002C,09001C,09044C,09005C,0901",
+  "name": "烏腳病完整性門診照護費--完整性門診初診照護費(一次)",
+  "lean": "f_654d0967a0",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "2ba5f97c76",
+  "doc": "service",
+  "where": "P2402C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 09006B，但是現行支付標準沒有這個代碼（有 09006C）",
+  "quote": "生福利部92年05月23日衛署健保字第0920026078號函辦理; 2.本項每年最多申報三次; 3.內含項目為P2405C,P2412C,09006B,18009A,18001C,09002C,09001C,09044C,0900",
+  "name": "烏腳病完整性門診照護費--完整性門診複診與追蹤及個案管理費(一次)",
+  "lean": "f_2ba5f97c76",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "2f78e3d183",
+  "doc": "service",
+  "where": "P2402C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 18009A，但是現行支付標準沒有這個代碼（有 18009B）",
+  "quote": "05月23日衛署健保字第0920026078號函辦理; 2.本項每年最多申報三次; 3.內含項目為P2405C,P2412C,09006B,18009A,18001C,09002C,09001C,09044C,09005C,0901",
+  "name": "烏腳病完整性門診照護費--完整性門診複診與追蹤及個案管理費(一次)",
+  "lean": "f_2f78e3d183",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "a088bf4e69",
+  "doc": "service",
+  "where": "P2403C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 09006B，但是現行支付標準沒有這個代碼（有 09006C）",
+  "quote": "3.本項限一年內執行P2401C及P2402C合計達三次(含)以上者始得申報,3.照護項目如下:(2405C,P2413C,10003B,09006B,18012A,18001C,09002C,09001C,09044C,0900",
+  "name": "烏腳病完整性門診照護費--門診年度檢查及追蹤照護費(一次)",
+  "lean": "f_a088bf4e69",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "07bb0418af",
+  "doc": "service",
+  "where": "P2403C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 18012A，但是現行支付標準沒有這個代碼（有 18012B）",
+  "quote": "年內執行P2401C及P2402C合計達三次(含)以上者始得申報,3.照護項目如下:(2405C,P2413C,10003B,09006B,18012A,18001C,09002C,09001C,09044C,09005C,0901",
+  "name": "烏腳病完整性門診照護費--門診年度檢查及追蹤照護費(一次)",
+  "lean": "f_07bb0418af",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "0a07682ef9",
+  "doc": "service",
+  "where": "P3417C",
+  "kind": "code-suffix-differs",
+  "tier": "structure",
+  "detail": "引用 01038B，但是現行支付標準沒有這個代碼（有 01038C）",
+  "quote": "腎臟病(以下稱 Early CKD 方案)之個案。2.由原轉診院所或科別申報,每人限申報一次,且不得再申報醫療 服務支付標準(01034B-01038B),且不得重複申報 Early CKD 方 案之「初期慢性腎臟病轉診照護獎勵費(",
+  "name": "末期腎臟病前期(Pre-ESRD)轉診獎勵費",
+  "lean": "f_0a07682ef9",
+  "verdict": "confirmed",
+  "note": "開放資料有相同號碼，但是字尾不同。"
+ },
+ {
+  "id": "84fd0e0b5b",
+  "doc": "service",
+  "where": "P5506B",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 42001A，但是現行支付標準沒有這個代碼",
+  "quote": "人就醫申報(日間照護為包裹給付,本項申報為不計價醫令)。4.參與本計畫之醫學中心,於燒燙傷病患急性期住院期間亦可申報。放寬每日復健治療次數(42001A-42016C)最多各二次,不得與本項併報。",
+  "name": "燒燙傷急性後期物理治療-中度複雜治療",
+  "lean": "f_84fd0e0b5b",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "ea3d48f5bd",
+  "doc": "service",
+  "where": "P5507B",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 42001A，但是現行支付標準沒有這個代碼",
+  "quote": "人就醫申報(日間照護為包裹給付,本項申報為不計價醫令)。4.參與本計畫之醫學中心,於燒燙傷病患急性期住院期間亦可申報。放寬每日復健治療次數(42001A-42016C)最多各二次,不得與本項併報。",
+  "name": "燒燙傷急性後期物理治療-複雜治療",
+  "lean": "f_ea3d48f5bd",
+  "verdict": "confirmed",
+  "note": "開放資料沒有這個號碼的任何字尾。未用公報確認刪除日期。"
+ },
+ {
+  "id": "46ad845de2",
+  "doc": "service",
+  "where": "P8109B",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 01035B，但是現行支付標準沒有這個代碼",
+  "quote": "(Pre-ESRD)之病人照護與衛教計畫」之轉診獎勵費。d.醫療服務支付標準第二部第一章第一節「辦理轉診費_回轉及下轉」(編號01034B及01035B),以及第八部第二章「初期慢性腎臟病轉診照護獎勵費」(編號P4303C)。e.「",
+  "name": "腹膜透析下轉及回轉獎勵費",
+  "lean": "f_46ad845de2",
+  "verdict": "confirmed",
+  "note": "健保署 114/9/1 的修正刪除了這個代碼（行政院公報、轉診支付標準問答輯）。"
+ },
+ {
+  "id": "c5309369a6",
+  "doc": "service",
+  "where": "P8110B",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 01037C，但是現行支付標準沒有這個代碼",
+  "quote": "病前期(Pre-ESRD)之病人照護與衛教計畫」之轉診獎勵費。d.醫療服務支付標準第二部第一章第一節「辦理轉診費_上轉」(編號01036C、01037C)、「辦理轉診費_回轉及下轉」(編號01034B及01035B),以及第八部第二",
+  "name": "腹膜透析平轉獎勵費",
+  "lean": "f_c5309369a6",
+  "verdict": "confirmed",
+  "note": "健保署 114/9/1 的修正刪除了這個代碼（行政院公報、轉診支付標準問答輯）。"
+ },
+ {
+  "id": "1150d33d06",
+  "doc": "service",
+  "where": "P8110B",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 01035B，但是現行支付標準沒有這個代碼",
+  "quote": "d.醫療服務支付標準第二部第一章第一節「辦理轉診費_上轉」(編號01036C、01037C)、「辦理轉診費_回轉及下轉」(編號01034B及01035B),以及第八部第二章「初期慢性腎臟病轉診照護獎勵費」(編號P4303C)。e.「",
+  "name": "腹膜透析平轉獎勵費",
+  "lean": "f_1150d33d06",
+  "verdict": "confirmed",
+  "note": "健保署 114/9/1 的修正刪除了這個代碼（行政院公報、轉診支付標準問答輯）。"
+ },
+ {
+  "id": "5e7b2ab2fe",
+  "doc": "service",
+  "where": "P8111Q",
+  "kind": "code-not-in-force",
+  "tier": "structure",
+  "detail": "引用 01037C，但是現行支付標準沒有這個代碼",
+  "quote": "病前期(Pre-ESRD)之病人照護與衛教計畫」之轉診獎勵費。d.醫療服務支付標準第二部第一章第一節「辦理轉診費_上轉」(編號01036C及01037C),以及第八部第二章「初期慢性腎臟病轉診照護獎勵費」(編號P4303C)。e.「",
+  "name": "腹膜透析上轉獎勵費(限區域醫院或地區醫院或基層院所申報)",
+  "lean": "f_5e7b2ab2fe",
+  "verdict": "confirmed",
+  "note": "健保署 114/9/1 的修正刪除了這個代碼（行政院公報、轉診支付標準問答輯）。"
+ }
+]

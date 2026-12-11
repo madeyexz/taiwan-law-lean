@@ -68,7 +68,31 @@ error. A Lean proof holds for the readings the script gives it: 311 rejected
 candidates are proved too, because the script chose the wrong law or the database split an item
 into two lines.
 
+## Faults in the rule books of the National Health Insurance
+
+[scripts/nhi.py](scripts/nhi.py) reads three documents that cite each other by code and number:
+藥品給付規定 and 特殊材料給付規定 (附件六 and 附件七 of 全民健康保險藥物給付項目及支付標準, which
+exist only as PDF), and 醫療服務給付項目及支付標準 (the fee schedule, open data of the insurer).
+
+- [TaiwanLaw/Nhi.lean](TaiwanLaw/Nhi.lean): codes, sections, dates, and the functions that find
+  citations that point at nothing.
+- [TaiwanLaw/NhiFaults.lean](TaiwanLaw/NhiFaults.lean): generated. The lists that the script read,
+  8 theorems that each give every failed citation of one kind, and one theorem for each
+  structural candidate (40).
+
+The script found 78 candidates. Of the 40 structural candidates, a second reading (by
+an AI model, not a specialist) confirmed 39; 35 of them
+are codes that the notes of the fee schedule cite and that the fee schedule in force does not
+have. The other 38 candidates are differences between two records of one date; 37 are not yet
+reviewed. Lean recomputes the results from the lists. It cannot catch an error that the script
+makes when it reads the PDF text, and 3 pages of the 附表 are scanned images with no text.
+
 ## Sources
+
+- `sources/nhi/`: not in the repository. The two rule books are PDF files from nhi.gov.tw
+  (`drug-full/drug-rules-full.pdf`, `device-full/device-rules-all.pdf`); the fee schedule is
+  `service-items/service-items.csv`, the open data set A21030000I-D20021-001 of info.nhi.gov.tw,
+  which accepts connections only from Taiwan.
 
 - `sources/moj/`: the 1947 Constitution and the current Additional Articles, Chinese and English,
   from the Laws & Regulations Database (law.moj.gov.tw).
