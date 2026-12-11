@@ -119,7 +119,7 @@ check statuses also check the extraction.
 Needs Lean (via [elan](https://github.com/leanprover/elan)) and Python 3.
 
 ```sh
-scripts/build.sh                       # extract, prove, export statuses, write site/data.js
+scripts/build.sh                       # extract, prove, export statuses, write site/*.js
 python3 -m http.server -d site 8000    # open http://localhost:8000
 ```
 

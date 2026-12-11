@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write site/data.js from data/constitution.json, data/timeline.json (made by `lake exe export`),
+"""Write site/statutes.js, site/nhi.js, and site/data.js from data/constitution.json, data/timeline.json (made by `lake exe export`),
 and the statements in TaiwanLaw/Statements/*.lean.
 
 Run from the repository root after `lake build`:
@@ -94,6 +94,27 @@ def main():
                                        encoding="utf-8")
     print(f'{len(data["statements"])} statements, {len(data["timeline"])} timeline entries')
     statutes()
+    nhi()
+
+
+def nhi():
+    """site/nhi.js from data/nhi/ (scripts/nhi.py) and the theorems in TaiwanLaw/NhiFaults.lean."""
+    d = ROOT / "data/nhi"
+    rows = json.loads((d / "candidates.json").read_text(encoding="utf-8"))
+    summary = json.loads((d / "summary.json").read_text(encoding="utf-8"))
+    lean = {m.group(1): m.group(2) for m in re.finditer(r"^theorem (\w+) : (.*) := by decide \+kernel$",
+            (ROOT / "TaiwanLaw/NhiFaults.lean").read_text(encoding="utf-8"), re.M)}
+    for r in rows:
+        assert not r.get("lean") or r["lean"] in lean, r["id"]
+        r["stmt"] = lean.get(r.get("lean"))
+    for c in summary["lean"]["citations"]:
+        c["stmt"] = lean[c["theorem"]]
+    out = {"summary": {k: summary[k] for k in ("lean", "verdicts", "total")},
+           "updated": summary["drug"]["updated"], "items": summary["service"]["items"], "faults": rows}
+    (ROOT / "site/nhi.js").write_text("window.NHI = " + json.dumps(out, ensure_ascii=False) + ";\n",
+                                      encoding="utf-8")
+    print(f"{len(rows)} health insurance candidates, {sum(bool(r.get('lean')) for r in rows)} proved in Lean, "
+          f"{sum(r['verdict'] == 'confirmed' for r in rows)} confirmed by reading")
 
 
 def statutes():

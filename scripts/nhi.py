@@ -889,9 +889,22 @@ def write_lean(out, proof):
                   f"theorem {f['lean']} : {claim} := by decide +kernel", ""]
     o.append("end TaiwanLaw.Nhi")
     LEAN.write_text("\n".join(o) + "\n", encoding="utf-8")
+    name = lambda t: (f"附表{to_cjk(t[0])}" + (f"之{to_cjk(t[1])}" if t[1] else "")
+                      + (f"-{chr(64 + t[2])}" if t[2] else ""))
+    # One entry for each theorem about every citation of one kind: how many different things
+    # the theorem checks, and the ones that fail.
+    citations = [
+        ("fee_missing", len(fee), [x for x in fee if x not in items]),
+        ("device_missing", len(device), [x for x in device if x not in items]),
+        ("class_missing", len(classes), [x for x in classes if x not in proof["classes"]]),
+        ("section_missing", len(refs), [x for x in refs if x not in sections]),
+        ("table_lost", len(table_refs), [name(t) for t in table_refs if not finds(proof["tables"], t)]),
+        ("general_found", len(set(proof["general_refs"])), []),
+        ("orphan_sections", len(sections), orphans),
+        ("backwards_versions", len(proof["versions"]), [r["code"] for r in back]),
+    ]
     return {"theorems": sum("lean" in f for f in out),
-            "codes_cited_by_fee_schedule": len(fee), "codes_cited_by_device_rules": len(device),
-            "sections_cited": len(refs), "appendices_cited": len(table_refs)}
+            "citations": [{"theorem": t, "checked": n, "failed": bad} for t, n, bad in citations]}
 
 
 def main():

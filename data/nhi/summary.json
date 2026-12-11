@@ -408,10 +408,76 @@
  },
  "lean": {
   "theorems": 40,
-  "codes_cited_by_fee_schedule": 817,
-  "codes_cited_by_device_rules": 255,
-  "sections_cited": 16,
-  "appendices_cited": 71
+  "citations": [
+   {
+    "theorem": "fee_missing",
+    "checked": 817,
+    "failed": [
+     "00139C",
+     "00140C",
+     "01035B",
+     "01037C",
+     "01038B",
+     "09006B",
+     "10003A",
+     "18009A",
+     "18012A",
+     "42001A",
+     "47043B",
+     "49014C",
+     "64208B",
+     "75617B",
+     "75621B",
+     "75622B",
+     "75623B",
+     "87417C"
+    ]
+   },
+   {
+    "theorem": "device_missing",
+    "checked": 255,
+    "failed": [
+     "72035B"
+    ]
+   },
+   {
+    "theorem": "class_missing",
+    "checked": 8,
+    "failed": []
+   },
+   {
+    "theorem": "section_missing",
+    "checked": 16,
+    "failed": []
+   },
+   {
+    "theorem": "table_lost",
+    "checked": 71,
+    "failed": [
+     "附表十五"
+    ]
+   },
+   {
+    "theorem": "general_found",
+    "checked": 3,
+    "failed": []
+   },
+   {
+    "theorem": "orphan_sections",
+    "checked": 636,
+    "failed": [
+     "5.4.1.1",
+     "5.4.1.2"
+    ]
+   },
+   {
+    "theorem": "backwards_versions",
+    "checked": 654,
+    "failed": [
+     "E201-4"
+    ]
+   }
+  ]
  },
  "candidates": {
   "drug:missing-parent-section": 1,
