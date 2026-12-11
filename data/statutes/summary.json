@@ -1,0 +1,66 @@
+{
+ "database": "2026/12/4 上午 12:00:00",
+ "laws": 1019,
+ "regulations": 7220,
+ "articles": 161637,
+ "references": {
+  "previous-paragraph": 49584,
+  "item": 34717,
+  "article": 89239,
+  "paragraph": 68101,
+  "previous-item": 2764,
+  "previous-article": 12120,
+  "subitem": 2224
+ },
+ "references_checked": {
+  "previous-paragraph": 49288,
+  "item": 33339,
+  "article": 87459,
+  "paragraph": 66864,
+  "previous-item": 2738,
+  "previous-article": 12052,
+  "subitem": 2165
+ },
+ "faults": {
+  "mentions-repealed-law": 422,
+  "no-paragraph": 158,
+  "repealed-law": 267,
+  "no-article": 181,
+  "deleted-article": 74,
+  "no-item": 162,
+  "chapter-numbering": 4,
+  "circular-definition": 198,
+  "no-previous": 36,
+  "missing-word": 15,
+  "item-numbering": 15,
+  "no-subitem": 14
+ },
+ "faults_by_level": {
+  "law": {
+   "mentions-repealed-law": 108,
+   "no-paragraph": 39,
+   "repealed-law": 84,
+   "no-article": 65,
+   "deleted-article": 28,
+   "no-item": 13,
+   "chapter-numbering": 2,
+   "circular-definition": 74,
+   "no-previous": 4,
+   "missing-word": 1
+  },
+  "order": {
+   "mentions-repealed-law": 314,
+   "no-paragraph": 119,
+   "no-previous": 32,
+   "deleted-article": 46,
+   "circular-definition": 124,
+   "no-item": 149,
+   "no-article": 116,
+   "chapter-numbering": 2,
+   "item-numbering": 15,
+   "repealed-law": 183,
+   "no-subitem": 14,
+   "missing-word": 14
+  }
+ }
+}

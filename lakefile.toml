@@ -1,0 +1,9 @@
+name = "taiwan-law"
+defaultTargets = ["TaiwanLaw"]
+
+[[lean_lib]]
+name = "TaiwanLaw"
+
+[[lean_exe]]
+name = "export"
+root = "Export"

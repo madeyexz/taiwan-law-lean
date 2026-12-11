@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiwan Constitution Lean Formalisation Project</title>
+<style>
+:root {
+  --bg: #0e0f12; --panel: #16181d; --line: #2a2d35; --text: #e9e6dd; --dim: #8b8a85;
+  --orig: #d9d5c9; --tp: #e5534b; --aa1: #5b84ff; --aa97: #2fb67c; --aa99: #8f8f8f;
+  --aa00: #e5a52e; --aa05: #b86bff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif TC", "Songti TC", serif;
+  --sans: -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
+a { color: inherit; }
+header.top { display: flex; align-items: center; gap: 24px; padding: 14px 40px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(14,15,18,.92); backdrop-filter: blur(6px); z-index: 5; }
+.brand { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.brand small { color: var(--dim); font-weight: 400; font-size: 14px; margin-left: 4px; }
+nav { margin-left: auto; display: flex; gap: 20px; font-size: 13px; }
+nav a { text-decoration: none; color: var(--dim); }
+nav a:hover { color: var(--text); }
+#lang { border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; color: var(--text); }
+body.zh .lang-en, body:not(.zh) .lang-zh { display: none; }
+main { max-width: 1240px; margin: 0 auto; padding: 32px 40px 80px; }
+h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 46px); line-height: 1.1; margin: 8px 0 8px; }
+.lede { color: var(--dim); margin: 0 0 28px; max-width: 760px; }
+.lede b { color: var(--text); font-weight: 500; }
+
+/* article map */
+#map { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 18px; row-gap: 10px; }
+.ch-label { font-size: 11px; color: var(--dim); text-align: right; line-height: 1.25; padding-top: 0; }
+.ch-label span { display: block; color: #5e5d59; }
+.bars { display: flex; flex-wrap: wrap; gap: 4px 3px; align-content: flex-start; }
+.bar { max-width: 100%; height: 8px; border-radius: 2px; background: var(--orig); cursor: pointer; transition: background .25s, opacity .25s, box-shadow .25s; }
+.bar:hover { outline: 1px solid #fff; outline-offset: 1px; }
+.bar.sel { outline: 2px solid #fff; outline-offset: 2px; }
+.bar.n { opacity: .18; }
+.bar.s { background: transparent !important; box-shadow: inset 0 0 0 1px var(--c); opacity: .9; }
+.bar.m { background: var(--c); }
+.layer-title { grid-column: 1 / -1; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+.layer-title b { color: var(--text); font-weight: 500; }
+
+/* controls */
+.dock { margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 14px; position: sticky; bottom: 12px; z-index: 4; }
+#tl { width: 100%; height: 74px; display: block; cursor: pointer; touch-action: none; }
+.row { display: flex; align-items: center; gap: 18px; margin-top: 8px; flex-wrap: wrap; }
+#play { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--text); color: var(--bg); font-size: 14px; cursor: pointer; flex: none; }
+.when { font-family: var(--serif); font-size: 22px; min-width: 190px; }
+.when small { display: block; font-family: var(--sans); font-size: 11px; color: var(--dim); }
+#caption { flex: 1; min-width: 260px; font-size: 13px; }
+#caption .layer { color: var(--dim); font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11px; color: var(--dim); margin-top: 10px; }
+.legend i { display: inline-block; width: 16px; height: 6px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.legend i.hollow { background: transparent; box-shadow: inset 0 0 0 1px var(--dim); }
+
+/* side panel */
+#panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--panel); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .25s; z-index: 10; overflow-y: auto; padding: 22px 26px 60px; }
+#panel.open { transform: none; }
+#panel .close { position: absolute; top: 14px; right: 16px; background: none; border: 0; color: var(--dim); font-size: 22px; cursor: pointer; }
+#panel h2 { font-family: var(--serif); font-weight: 500; margin: 0 0 2px; font-size: 26px; }
+#panel .sub { color: var(--dim); font-size: 12px; margin-bottom: 14px; }
+.chip { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--line); margin-right: 6px; }
+.zh { font-family: var(--serif); font-size: 16px; line-height: 1.8; }
+.zh p, .en p { margin: 0 0 8px; }
+.en { color: #bdb9ae; font-size: 13px; }
+h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 22px 0 8px; font-weight: 600; }
+.ref { border-left: 3px solid var(--c); padding: 4px 0 4px 12px; margin-bottom: 10px; font-size: 13px; }
+.ref .zh { font-size: 14px; }
+.ref a { cursor: pointer; text-decoration: underline dotted; }
+
+/* statements */
+section.sts { margin-top: 70px; }
+section h2.big { font-family: var(--serif); font-weight: 500; font-size: 30px; margin: 0 0 6px; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+.filters input { flex: 1; min-width: 220px; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 8px 12px; font: inherit; }
+.filters button { background: var(--panel); border: 1px solid var(--line); color: var(--dim); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: 13px var(--sans); }
+.filters button.on { color: var(--bg); background: var(--text); }
+.st { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; background: #121418; }
+.st .doc { font-size: 14px; }
+.st code { display: block; font: 12px/1.5 var(--mono); color: #c7c2b4; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.st .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: var(--dim); align-items: center; }
+.st .ok { color: #5fd38d; }
+.st .all { color: #9db7ff; border: 1px solid #34406a; border-radius: 8px; padding: 0 6px; }
+.st .meta a { cursor: pointer; text-decoration: underline dotted; }
+.st-sec { font-size: 12px; color: var(--dim); margin: 18px 0 6px; }
+.about { margin-top: 70px; max-width: 760px; color: #c9c5ba; }
+.findings { margin-top: 70px; max-width: 820px; color: #c9c5ba; }
+section { scroll-margin-top: 72px; }
+.findings h3.f { font: 500 21px/1.35 var(--serif); color: var(--text); text-transform: none; letter-spacing: 0; margin: 38px 0 10px; }
+.findings .tw { overflow-x: auto; }
+.findings table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0 14px; }
+.findings th, .findings td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 7px 14px 7px 0; }
+.findings th { color: var(--dim); font-weight: 500; }
+.findings .go { cursor: pointer; text-decoration: underline dotted; color: var(--text); }
+.findings .refs { font-size: 12px; color: var(--dim); }
+.findings .refs .go, .findings .go[onclick^="findStmt"] { font-family: var(--mono); font-size: 12px; }
+.findings .tag { display: inline-block; font-size: 11px; border: 1px solid var(--line); border-radius: 8px; padding: 0 7px; margin-right: 8px; vertical-align: 1px; }
+.findings .tag.lean { color: #9db7ff; border-color: #34406a; }
+.findings .tag.hist { color: #e5a52e; border-color: #5a4520; }
+.findings li { margin-bottom: 6px; }
+.statutes { margin-top: 70px; max-width: 980px; color: #c9c5ba; }
+.statutes h3.f { font: 500 21px/1.35 var(--serif); color: var(--text); text-transform: none; letter-spacing: 0; margin: 38px 0 10px; }
+.statutes .go { cursor: pointer; text-decoration: underline dotted; color: var(--text); }
+.statutes .tw { overflow-x: auto; }
+.statutes table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0 14px; }
+.statutes th, .statutes td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 7px 14px 7px 0; }
+.statutes th { color: var(--dim); font-weight: 500; }
+.statutes td.n, .statutes th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.statutes .big-num { display: flex; gap: 28px; flex-wrap: wrap; margin: 18px 0 22px; }
+.statutes .big-num div { font: 500 30px/1.1 var(--serif); color: var(--text); }
+.statutes .big-num small { display: block; font: 12px/1.4 var(--sans); color: var(--dim); max-width: 220px; margin-top: 4px; }
+.statutes .tag { display: inline-block; font-size: 11px; border: 1px solid var(--line); border-radius: 8px; padding: 0 7px; margin-right: 6px; }
+.statutes .tag.lean { color: #9db7ff; border-color: #34406a; }
+.statutes .tag.ok { color: #5fd38d; border-color: #24553a; }
+.statutes .tag.no { color: #8b8a85; }
+.sf { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; background: #121418; font-size: 13px; }
+.sf.rej { opacity: .6; }
+.sf .head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.sf .head a { color: var(--text); font-weight: 500; }
+.sf .q { font-family: var(--serif); font-size: 15px; margin: 4px 0; }
+.sf .q b { color: #f0c36a; font-weight: 500; }
+.sf .why { color: var(--dim); font-size: 12px; }
+.sf code { display: block; font: 11px/1.5 var(--mono); color: #9a968b; margin-top: 4px; overflow-wrap: anywhere; }
+#sf-more { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 14px; cursor: pointer; font: 13px var(--sans); }
+.about h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--text); }
+@media (max-width: 720px) {
+  header.top, main { padding-left: 16px; padding-right: 16px; }
+  #map { grid-template-columns: minmax(0, 1fr); }
+  .ch-label { text-align: left; }
+  .dock { padding: 8px 12px; }
+  .legend, #caption .layer { display: none; }
+  .row { gap: 4px 10px; margin-top: 2px; }
+  #play { width: 32px; height: 32px; }
+  .when { font-size: 16px; min-width: 0; }
+  #caption { flex-basis: 100%; min-width: 0; font-size: 11px; line-height: 1.3; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Lean 憲法 <small data-zh="臺灣">Taiwan</small></div>
+  <nav><a href="#explore" data-zh="瀏覽">Explore</a><a href="#findings" data-zh="發現">Findings</a><a href="#statutes" data-zh="法規錯誤">Statutes</a><a href="#statements" data-zh="陳述">Statements</a><a href="#about" data-zh="說明">About</a><a id="lang" href="#"></a></nav>
+</header>
+<main>
+  <h1 id="explore" data-zh="臺灣憲法 Lean 形式化計畫">The Taiwan Constitution Lean Formalisation Project</h1>
+  <p class="lede" id="lede"></p>
+  <div id="map"></div>
+  <div class="dock">
+    <svg id="tl"></svg>
+    <div class="row">
+      <button id="play" aria-label="Play">▶</button>
+      <div class="when"><span id="date"></span><small id="counts"></small></div>
+      <div id="caption"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <section class="findings" id="findings">
+  <div class="lang-zh">
+    <h2 class="big">發現</h2>
+    <p class="lede">依字面讀法，Lean 證明了兩個空白。其中一個真的發生過：1997 年修憲以後，大法官出缺時，憲法沒有寫由哪個機關同意補人。大法官在釋字第 470 號中稱這是「修憲之疏失」。另一個空白在歷史上沒有出事，但曾經打開約 6 年 10 個月。</p>
+    <p>每一項先寫 <span class="tag lean">Lean 證明</span>的事，再寫<span class="tag hist">史料</span>的記載。點選定理名稱可以查看該陳述，點選日期可以在地圖上看當天的條文。</p>
+
+    <h3 class="f">大法官同意權的空白真的發生了，大法官稱之為「修憲之疏失」</h3>
+    <p><span class="tag lean">Lean 證明</span>1997 年和 2000 年的增修條文規定，大法官「由總統提名，經國民大會（2000 年起為立法院）同意任命之，自中華民國九十二年起實施」。如果「自九十二年起實施」適用於整句，那麼從 1997 年 7 月到 2003 年，沒有任何機關可以同意大法官。舊的同意規定已經被新條文取代，而監察院的同意權從 1993 年起就停止了。這個讀法是寫進模型的假設；Lean 證明的是：在這個假設下，各版本的條文都沒有留下可以同意的機關。</p>
+    <p class="refs"><a class="go" onclick="findStmt('justice_literal_gap')">justice_literal_gap</a> · <a class="go" onclick="findStmt('justice_consent_bodies')">justice_consent_bodies</a> · <a class="go" onclick="openArticle(79)">第 79 條</a> · <a class="go" onclick="goDate('1997-07-21')">1997-07-21</a></p>
+    <p><span class="tag hist">史料</span>這段期間真的有人出缺。1998 年 7 月大法官城仲模轉任法務部長，8 月司法院副院長呂有文離職。總統府聲請解釋後，大法官在<a href="https://cons.judicial.gov.tw/docdata.aspx?fid=100&amp;id=310651" target="_blank" rel="noopener">釋字第 470 號</a>（1998-11-27）寫道：「現行憲法增修條文漏未規定，要屬修憲之疏失」。2000 年修憲把同意權移到立法院，但仍然留著「自九十二年起實施」，所以同樣的問題又出現了。<a href="https://mojlaw.moj.gov.tw/lawcontentexshow.aspx?id=d%2C541&amp;type=c" target="_blank" rel="noopener">釋字第 541 號</a>（2002-04-04）再補了一次。</p>
+    <p>這句話有四種讀法，其中三種出自大法官：</p>
+    <div class="tw"><table>
+      <tr><th>讀法</th><th>1997 到 2003 年由誰同意</th><th>誰採用</th></tr>
+      <tr><td>字面：整句延到 2003 年</td><td>沒有任何機關</td><td>本計畫的字面模型</td></tr>
+      <tr><td>回到已被取代的 1994 年條文</td><td>國民大會</td><td>第 470 號多數意見（1998）</td></tr>
+      <tr><td>依歷次增修條文的一貫意旨</td><td>立法院</td><td>第 541 號（2002）</td></tr>
+      <tr><td>回到憲法本文第 79 條，但同意權改由國民大會行使</td><td>國民大會</td><td>第 470 號陳計男、施文森不同意見書（先主張由修憲機關解決，情況緊急時的備用方案）</td></tr>
+    </table></div>
+    <p>結果：1999 年 2 月 1 日，國民大會同意的翁岳生、城仲模、黃越欽、謝在全、賴英照就職。2002 年 6 月，立法院同意賴英照再任大法官（<a href="https://cons.judicial.gov.tw/history.aspx?fid=12" target="_blank" rel="noopener">憲法法庭大事紀</a>）。</p>
+
+    <h3 class="f">總統不能視事而副總統缺位時，憲法沒有指定任何人</h3>
+    <p><span class="tag lean">Lean 證明</span>第 49 條處理四種情況：總統缺位、總統副總統均缺位、總統不能視事、總統副總統均不能視事。它沒有處理「一個缺位、一個不能視事」的組合。總統、副總統、行政院院長三人各有三種狀態，共 27 種組合，其中 10 種沒有人可以代行總統職權。即使由行政院副院長代理院長，仍有 8 種沒有人。「總統不能視事、副總統缺位」這個組合，不管行政院院長的狀態如何，都沒有人可以代行。</p>
+    <p class="refs"><a class="go" onclick="findStmt('acting_literal_gaps')">acting_literal_gaps</a> · <a class="go" onclick="findStmt('acting_chain_gaps')">acting_chain_gaps</a> · <a class="go" onclick="findStmt('unable_and_vacant_gap')">unable_and_vacant_gap</a> · <a class="go" onclick="openArticle(49)">第 49 條</a></p>
+    <p><span class="tag hist">史料</span>這個空白只在副總統缺位時才會打開。1992 年以前，憲法沒有補選副總統的規定（<a class="go" onclick="findStmt('vp_vacancy_no_rule_before_1992')">vp_vacancy_no_rule_before_1992</a>），所以副總統一旦缺位，就要空到下一次選舉。依<a href="https://www.president.gov.tw/Page/82" target="_blank" rel="noopener">總統府的歷任副總統名單</a>，1954 年以後副總統缺位過四次：</p>
+    <div class="tw"><table>
+      <tr><th>期間</th><th>原因</th><th>長度</th></tr>
+      <tr><td><a class="go" onclick="goDate('1954-03-10')">1954-03-10</a> 到 1954-05-20</td><td>國民大會罷免李宗仁</td><td>約 2 個月</td></tr>
+      <tr><td><a class="go" onclick="goDate('1965-03-05')">1965-03-05</a> 到 1966-05-20</td><td>陳誠逝世</td><td>約 14 個月</td></tr>
+      <tr><td><a class="go" onclick="goDate('1975-04-05')">1975-04-05</a> 到 1978-05-20</td><td>嚴家淦繼任總統</td><td>約 3 年 1 個月</td></tr>
+      <tr><td><a class="go" onclick="goDate('1988-01-13')">1988-01-13</a> 到 1990-05-20</td><td>李登輝繼任總統</td><td>約 2 年 4 個月</td></tr>
+    </table></div>
+    <p>合計約 6 年 10 個月。如果總統在這段期間生病而不能視事，條文沒有指定任何人代行。1992 年以後，副總統缺位時，總統要在三個月內提名候選人，由國民大會（2000 年起為立法院）補選，所以這個時間窗縮短了，但沒有消失。</p>
+
+    <h3 class="f">修憲的門檻高到朝野一致支持也通不過，罷免卻沒有同意票下限</h3>
+    <p><span class="tag lean">Lean 證明</span>2005 年以後，修憲要先有全體立委至少 9/16 同意，再由公民複決，而且有效同意票要超過選舉人總額的一半。罷免總統則只要求投票人數過半、有效票過半同意，沒有規定同意票的最低數量：有 100 位選舉人、51 人投票、其中 50 票無效時，1 張同意票就能罷免總統。</p>
+    <p class="refs"><a class="go" onclick="findStmt('ly_amend_nine_sixteenths')">ly_amend_nine_sixteenths</a> · <a class="go" onclick="findStmt('referendum_half_of_electors')">referendum_half_of_electors</a> · <a class="go" onclick="findStmt('recall_no_floor')">recall_no_floor</a> · <a class="go" onclick="openArticle(174)">第 174 條</a></p>
+    <p><span class="tag hist">史料</span>唯一一次修憲複決是 2022 年的 18 歲公民權案。立法院以 109 比 0 通過。複決時同意票 5,647,102 張，多於不同意票 5,016,427 張，但門檻是 9,619,697 張（選舉人 19,239,392 人的一半），所以沒有通過（<a href="https://www.cna.com.tw/news/aipl/202211265010.aspx" target="_blank" rel="noopener">中央社</a>）。同意票只占選舉人的 29.35%。依這次 58.97% 的投票率，約 90% 的有效票必須是同意票才能通過。罷免的「沒有下限」只是條文上的性質：2022 年的無效票約占 6%，實際上不會出現 50 張無效票配 1 張同意票的情況。</p>
+
+    <h3 class="f">其他發現比較小</h3>
+    <ul>
+      <li>1992 年的增修條文第 16 條，把新的同意權和彈劾規定延到 <a class="go" onclick="goDate('1993-02-01')">1993-02-01</a> 才生效。</li>
+      <li>1997 年和 1999 年的條文，只允許立法院以內亂或外患罪彈劾總統（<a class="go" onclick="findStmt('impeach_treason_only')">impeach_treason_only</a>）。</li>
+      <li>每一天都有修憲的途徑，沒有一天「沒人能修」（<a class="go" onclick="findStmt('amendment_every_day')">amendment_every_day</a>）。1947 年由國民大會修憲時，至少要全體代表一半同意（<a class="go" onclick="findStmt('na_amend_half')">na_amend_half</a>）。</li>
+      <li>2005 年以後，依原文適用、又提到國民大會的條文，只剩一次性的過渡規定第 175 條（<a class="go" onclick="findStmt('only_175_untouched')">only_175_untouched</a>）。</li>
+      <li>引用檢查也抓到了建模錯誤：1992 年的規則原本引用了已經停止適用的第 91 條（<a class="go" onclick="findStmt('rules_cite_text_in_force')">rules_cite_text_in_force</a>）。</li>
+    </ul>
+
+    <h3 class="f">美國和印度的類似計畫找到同一類問題，大量的錯誤來自一般法律</h3>
+    <div class="tw"><table>
+      <tr><th>計畫</th><th>範圍</th><th>主要發現</th></tr>
+      <tr><td><a href="https://leanvidhan.kuber.studio/" target="_blank" rel="noopener">印度 Leanvidhan</a>（2026-05）</td><td>憲法和 106 次修正，另有 802 部法律</td><td>官方印本有 23 條和修正紀錄不符；2,328 處引用過時或錯誤，其中 37 處由 Lean 證明，其餘由程式或閱讀找到</td></tr>
+      <tr><td><a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">美國 Lexifina</a>（2026-12）</td><td>聯邦法律 302,443 節</td><td>2,365 個邏輯錯誤（數字或規則互相衝突、循環定義），由兩次閱讀確認；Lean 另外證明 26,186 個結構錯誤，例如引用不存在的條文</td></tr>
+      <tr><td><a href="https://lexifina.com/blog/proving-godels-loophole-in-lean" target="_blank" rel="noopener">美國：哥德爾漏洞</a>（2026-12）</td><td>1947 年 12 月的美國憲法</td><td>合法走向獨裁「理論上可能，但極不可能」：每一條路線都要先廢除參議院冗長辯論規則，並掌握 36 個州議會</td></tr>
+      <tr><td>本計畫</td><td>中華民國憲法 1947 到 2005 年所有版本，另有 1,019 部法律和 7,220 部命令</td><td>憲法：一個空白經大法官確認，一個空白曾經打開約 6 年 10 個月。一般法規：868 個錯誤經第二次閱讀確認，其中 600 個由 Lean 證明</td></tr>
+    </table></div>
+    <p>Lean 能證明「條文在哪些情況下沒有寫」，但不能判斷法院會怎麼解讀。大量的錯誤出現在數十萬條一般法律之間的引用。憲法很短，又經過很多人反覆閱讀，所以空白很少，而且都出現在新舊版本交替的時候。這些空白也不是讓少數人奪權的後門：要利用修憲程序，必須先掌握超級多數，而這個門檻本身就是防線。程序規則的限制見<a class="go" href="#about">說明</a>。</p>
+  </div>
+  <div class="lang-en">
+    <h2 class="big">Findings</h2>
+    <p class="lede">On a literal reading, Lean proves two gaps. One really happened: after the 1997 amendment, the text named no body to confirm a new Grand Justice before 2003. The Grand Justices themselves called it “an oversight of the amendment” in Interpretation No. 470. Another gap never caused trouble, but it stood open for about 6 years and 10 months.</p>
+    <p>Each finding first gives what <span class="tag lean">Lean proves</span> about the text, then what the <span class="tag hist">record</span> shows. Click a theorem name to see the statement, or a date to see the text in force on that day.</p>
+
+    <h3 class="f">The gap in confirming justices really happened, and the justices called it an oversight</h3>
+    <p><span class="tag lean">Lean proves</span>The 1997 and 2000 Additional Articles say justices are “nominated by the President and appointed with the consent of the National Assembly (from 2000, the Legislative Yuan), from 2003”. If “from 2003” governs the whole sentence, then from July 1997 to 2003 no body can confirm a justice. The new text replaced the old consent rule, and the Control Yuan lost its consent power in 1993. This reading is an assumption written into the model; what Lean proves is that, under it, no version of the text leaves any body able to consent.</p>
+    <p class="refs"><a class="go" onclick="findStmt('justice_literal_gap')">justice_literal_gap</a> · <a class="go" onclick="findStmt('justice_consent_bodies')">justice_consent_bodies</a> · <a class="go" onclick="openArticle(79)">Article 79</a> · <a class="go" onclick="goDate('1997-07-21')">1997-07-21</a></p>
+    <p><span class="tag hist">Record</span>Seats did fall vacant in that period. In July 1998 Justice Cheng Chung-mo became Minister of Justice, and in August the Vice President of the Judicial Yuan, Lu Yu-wen, left. The Presidential Office asked for an interpretation, and in <a href="https://cons.judicial.gov.tw/en/docdata.aspx?fid=100&amp;id=310651" target="_blank" rel="noopener">Interpretation No. 470</a> (1998-11-27) the justices wrote that the current Additional Articles “fail to provide for this, an oversight of the amendment”. The 2000 amendment moved consent to the Legislative Yuan but kept “from 2003”, so the same question came back. <a href="https://mojlaw.moj.gov.tw/lawcontentexshow.aspx?id=d%2C541&amp;type=c" target="_blank" rel="noopener">Interpretation No. 541</a> (2002-04-04) answered it again.</p>
+    <p>The sentence has four readings, three of them by the justices:</p>
+    <div class="tw"><table>
+      <tr><th>Reading</th><th>Who confirms, 1997 to 2003</th><th>Who took it</th></tr>
+      <tr><td>Literal: the whole sentence waits until 2003</td><td>No body</td><td>This project's literal model</td></tr>
+      <tr><td>Return to the replaced 1994 text</td><td>National Assembly</td><td>Majority in No. 470 (1998)</td></tr>
+      <tr><td>Follow the consistent intent of all the amendments</td><td>Legislative Yuan</td><td>No. 541 (2002)</td></tr>
+      <tr><td>Return to Article 79 of the 1947 text, with the consent passing to the National Assembly</td><td>National Assembly</td><td>Dissent of Justices Chen Chi-nan and Vincent Sze in No. 470 (as a fallback for an urgent case; their first answer is that the amending body must act)</td></tr>
+    </table></div>
+    <p>The result: on 1 February 1999, Weng Yueh-sheng, Cheng Chung-mo, Hwang Tueh-chin, Hsieh Tsay-chuan and Lai In-jaw took office with the National Assembly's consent. In June 2002 the Legislative Yuan confirmed Lai In-jaw as a justice again (<a href="https://cons.judicial.gov.tw/history.aspx?fid=12" target="_blank" rel="noopener">Constitutional Court chronology</a>).</p>
+
+    <h3 class="f">If the president cannot act and the vice presidency is vacant, the text names nobody</h3>
+    <p><span class="tag lean">Lean proves</span>Article 49 covers four cases: the presidency vacant, both offices vacant, the president unable to act, and both unable to act. It does not cover one office vacant and the other unable. With three states each for the president, the vice president and the premier, there are 27 combinations, and in 10 of them nobody may act as president. Even if the vice premier stands in for the premier, 8 remain. When the president cannot act and the vice presidency is vacant, nobody may act, whatever the premier's state.</p>
+    <p class="refs"><a class="go" onclick="findStmt('acting_literal_gaps')">acting_literal_gaps</a> · <a class="go" onclick="findStmt('acting_chain_gaps')">acting_chain_gaps</a> · <a class="go" onclick="findStmt('unable_and_vacant_gap')">unable_and_vacant_gap</a> · <a class="go" onclick="openArticle(49)">Article 49</a></p>
+    <p><span class="tag hist">Record</span>The gap opens only while the vice presidency is vacant. Before 1992 the text had no rule to fill a vacant vice presidency (<a class="go" onclick="findStmt('vp_vacancy_no_rule_before_1992')">vp_vacancy_no_rule_before_1992</a>), so it stayed empty until the next election. The <a href="https://english.president.gov.tw/Page/82" target="_blank" rel="noopener">Presidential Office's list of vice presidents</a> shows four vacancies after 1954:</p>
+    <div class="tw"><table>
+      <tr><th>Period</th><th>Cause</th><th>Length</th></tr>
+      <tr><td><a class="go" onclick="goDate('1954-03-10')">1954-03-10</a> to 1954-05-20</td><td>The National Assembly recalled Li Tsung-jen</td><td>about 2 months</td></tr>
+      <tr><td><a class="go" onclick="goDate('1965-03-05')">1965-03-05</a> to 1966-05-20</td><td>Chen Cheng died</td><td>about 14 months</td></tr>
+      <tr><td><a class="go" onclick="goDate('1975-04-05')">1975-04-05</a> to 1978-05-20</td><td>Yen Chia-kan succeeded as president</td><td>about 3 years 1 month</td></tr>
+      <tr><td><a class="go" onclick="goDate('1988-01-13')">1988-01-13</a> to 1990-05-20</td><td>Lee Teng-hui succeeded as president</td><td>about 2 years 4 months</td></tr>
+    </table></div>
+    <p>That is about 6 years and 10 months in total. Had the president fallen ill in that time, the text named nobody to act. Since 1992 the president must nominate candidates for a vacant vice presidency within three months, so the window is shorter, but it is still there.</p>
+
+    <h3 class="f">Amendment is so hard that cross-party support failed, yet recall has no floor on yes votes</h3>
+    <p><span class="tag lean">Lean proves</span>Since 2005 an amendment needs yes votes from at least 9/16 of all legislators, then a referendum in which valid yes votes exceed half of all electors. A recall of the president needs only a turnout above half and a majority of valid ballots, with no minimum number of yes votes: with 100 electors, 51 ballots and 50 of them invalid, 1 yes vote recalls the president.</p>
+    <p class="refs"><a class="go" onclick="findStmt('ly_amend_nine_sixteenths')">ly_amend_nine_sixteenths</a> · <a class="go" onclick="findStmt('referendum_half_of_electors')">referendum_half_of_electors</a> · <a class="go" onclick="findStmt('recall_no_floor')">recall_no_floor</a> · <a class="go" onclick="openArticle(174)">Article 174</a></p>
+    <p><span class="tag hist">Record</span>The only amendment referendum so far, on a voting age of 18, was held in 2022. The Legislative Yuan passed it 109 to 0. In the referendum 5,647,102 voted yes and 5,016,427 no, but the threshold was 9,619,697 (half of 19,239,392 electors), so it failed (<a href="https://www.taipeitimes.com/News/front/archives/2022/11/27/2003789673" target="_blank" rel="noopener">Taipei Times</a>). Yes votes were 29.35% of electors. At that turnout of 58.97%, about 90% of valid ballots would have had to be yes. The missing floor in recall is a property of the text only: about 6% of 2022 ballots were invalid, far from 50 invalid ballots to 1 yes.</p>
+
+    <h3 class="f">Smaller findings</h3>
+    <ul>
+      <li>Article 16 of the 1992 Additional Articles delayed the new consent and impeachment rules to <a class="go" onclick="goDate('1993-02-01')">1993-02-01</a>.</li>
+      <li>The 1997 and 1999 texts let the Legislative Yuan impeach the president only for insurrection or treason (<a class="go" onclick="findStmt('impeach_treason_only')">impeach_treason_only</a>).</li>
+      <li>On every day there is a way to amend the constitution (<a class="go" onclick="findStmt('amendment_every_day')">amendment_every_day</a>). An amendment by the 1947 National Assembly needs yes votes from at least half of all delegates (<a class="go" onclick="findStmt('na_amend_half')">na_amend_half</a>).</li>
+      <li>Since 2005, the only article that applies as written and still mentions the National Assembly is Article 175, a one-time transitional rule (<a class="go" onclick="findStmt('only_175_untouched')">only_175_untouched</a>).</li>
+      <li>The quote check also caught a modelling error: the 1992 rules first cited Article 91, which was suspended (<a class="go" onclick="findStmt('rules_cite_text_in_force')">rules_cite_text_in_force</a>).</li>
+    </ul>
+
+    <h3 class="f">Similar projects in the US and India find the same kinds of problem, and most errors are in ordinary statutes</h3>
+    <div class="tw"><table>
+      <tr><th>Project</th><th>Scope</th><th>Main findings</th></tr>
+      <tr><td><a href="https://leanvidhan.kuber.studio/" target="_blank" rel="noopener">India, Leanvidhan</a> (2026-05)</td><td>Constitution and 106 amendments, plus 802 Acts</td><td>23 articles of the official print differ from the amendment record; 2,328 references out of date or broken, 37 of them proved in Lean, the rest found by script or reading</td></tr>
+      <tr><td><a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">US, Lexifina</a> (2026-12)</td><td>302,443 sections of federal law</td><td>2,365 logic errors (conflicting figures or rules, circular definitions) confirmed by a second reading; Lean also proves 26,186 structural faults, such as references to missing sections</td></tr>
+      <tr><td><a href="https://lexifina.com/blog/proving-godels-loophole-in-lean" target="_blank" rel="noopener">US, Gödel's loophole</a> (2026-12)</td><td>The US Constitution of December 1947</td><td>A lawful route to dictatorship is “theoretically possible, but strongly implausible”: every route first scraps the Senate filibuster and needs 36 state legislatures</td></tr>
+      <tr><td>This project</td><td>Every version of the ROC Constitution, 1947 to 2005, plus 1,019 laws and 7,220 regulations</td><td>Constitution: one gap confirmed by the Grand Justices, one open for about 6 years and 10 months. Statutes: 868 faults confirmed by a second reading, 600 of them also proved in Lean</td></tr>
+    </table></div>
+    <p>Lean can prove where a text says nothing, but not how a court will read it. Most errors sit in the cross-references among hundreds of thousands of ordinary provisions. A constitution is short and read by many people, so its gaps are few, and they appear where one version replaces another. Nor are they back doors for a minority: using the amendment procedure takes a supermajority first, and that threshold is itself the safeguard. The limits of the procedure rules are under <a class="go" href="#about">About</a>.</p>
+  </div>
+  </section>
+
+
+  <section class="statutes" id="statutes">
+  <div class="lang-zh">
+    <h2 class="big">一般法規的錯誤</h2>
+    <p class="lede">程式讀了全國法規資料庫中已施行的 1,019 部法律和 7,220 部命令，檢查約 25 萬 4 千處「第幾條第幾項第幾款」的引用。<b>868 個錯誤經第二次閱讀確認，其中 600 個另由 Lean 證明。</b>Lean 的證明只說明「依程式解析出的條文結構，這個引用指不到東西」；是否真的有問題，由第二次閱讀判斷。</p>
+  </div>
+  <div class="lang-en">
+    <h2 class="big">Faults in ordinary statutes</h2>
+    <p class="lede">A program read every law (1,019) and regulation (7,220) in force in the Laws &amp; Regulations Database and checked about 254,000 references of the form “article N, paragraph P, item I”. <b>A second reading confirmed 868 faults, and Lean also proves 600 of them.</b> A Lean proof says that the reference points at nothing in the structure the program parses; the second reading decides whether that is a real fault.</p>
+  </div>
+  <div class="big-num" id="sf-nums"></div>
+  <div class="lang-zh">
+    <h3 class="f">值得注意的例子</h3>
+    <ul>
+      <li><b>刑事訴訟法第 284-1 條</b>列出要合議審判的罪，其中第 8 款寫「洗錢防制法第十五條之一」，但洗錢防制法現在沒有這一條。</li>
+      <li><b>民法第 1053 條</b>寫「前條第一款、第二款」，原本指第 1052 條的離婚事由。後來插入了第 1052-1 條（調解離婚），「前條」現在指向一條沒有分款的條文。</li>
+      <li><b>銀行法第 108 條</b>第 4 款寫「與前三項有關的交易」，應為「前三款」。</li>
+      <li><b>兩岸人民關係條例第 65 條</b>引用「民法第一千零七十九條第五項」，但民法第 1079 條現在只有兩項。</li>
+      <li><b>職能治療師法第 37 條</b>處罰違反「第二十二條第三項」的人，但第 22 條只有兩項，所以這部分罰則沒有可以處罰的行為。醫事放射師法第 42 條也一樣。</li>
+      <li><b>性別平等教育法第 27-1 條已經不存在</b>，但 9 部命令仍有 93 處引用它，用來決定誰不得擔任教師、教保人員或教練。</li>
+      <li><b>勞動基準法</b>用「工資」定義「勞工」，又用「勞工」定義「工資」。中高齡者及高齡者就業促進法的「受僱者」和「雇主」也一樣。</li>
+    </ul>
+    <h3 class="f">依種類</h3>
+  </div>
+  <div class="lang-en">
+    <h3 class="f">Notable examples</h3>
+    <ul>
+      <li><b>Code of Criminal Procedure, Art. 284-1</b> lists offences tried by a panel; item 8 cites Article 15-1 of the Money Laundering Control Act, which no longer exists.</li>
+      <li><b>Civil Code, Art. 1053</b> refers to “items 1 and 2 of the preceding article”, meaning the grounds for divorce in Art. 1052. Art. 1052-1 was inserted later, so “the preceding article” is now one with no items.</li>
+      <li><b>Banking Act, Art. 108</b>, item 4, says “the preceding three paragraphs” where it means items.</li>
+      <li><b>Cross-Strait Act, Art. 65</b> cites paragraph 5 of Civil Code Art. 1079, which now has two paragraphs.</li>
+      <li><b>Occupational Therapists Act, Art. 37</b> punishes breaches of paragraph 3 of Art. 22, which has two paragraphs, so that part of the penalty punishes nothing. Medical Radiation Technologists Act Art. 42 has the same fault.</li>
+      <li><b>Article 27-1 of the Gender Equity Education Act no longer exists</b>, but 9 regulations cite it 93 times to decide who may not work as a teacher, preschool educator or coach.</li>
+      <li><b>The Labor Standards Act</b> defines “worker” by “wages” and “wages” by “worker”; the Middle-aged and Elderly Employment Promotion Act does the same with “employee” and “employer”.</li>
+    </ul>
+    <h3 class="f">By kind</h3>
+  </div>
+  <div class="tw" id="sf-kinds"></div>
+  <div class="lang-zh">
+    <h3 class="f">全部候選</h3>
+    <p>每一筆都連到全國法規資料庫的原文。標示 <span class="tag lean">Lean</span> 的，可以在 <code>TaiwanLaw/StatuteFaults.lean</code> 找到同名定理。被否決的候選也列出來，並附上原因。</p>
+  </div>
+  <div class="lang-en">
+    <h3 class="f">Every candidate</h3>
+    <p>Each links to the text in the Laws &amp; Regulations Database. Those marked <span class="tag lean">Lean</span> have a theorem of the same name in <code>TaiwanLaw/StatuteFaults.lean</code>. Rejected candidates are listed too, with the reason.</p>
+  </div>
+  <div class="filters" id="sf-filters"><input id="sf-q"></div>
+  <div id="sf-list"></div>
+  <p><button id="sf-more"></button></p>
+  <div class="lang-zh">
+    <h3 class="f">方法和限制</h3>
+    <p><b>找候選。</b>程式把每一條拆成項、款、目，找出「第 N 條之 M」「第 N 項」「前條」「同條」「本法」「同法」等引用，判斷它指向哪一部法規。只要文字允許多種讀法（例如命令裡的「第五條」可能指命令自己，也可能指前面提到的法律），就列出所有讀法；所有讀法都指不到東西，才算候選。另外也找款目編號錯亂、章次跳號、提到已廢止的法規，以及兩個名詞互相定義。</p>
+    <p><b>Lean 證明。</b><code>TaiwanLaw/StatuteFaults.lean</code> 由程式產生，記錄被引用法規的條號、已刪除的條文、每條有幾項幾款幾目，以及每個候選的所有讀法。Lean 的 <code>fault</code> 函式和程式的檢查一樣；每個定理說「所有讀法都失敗，而且第一個讀法的失敗種類正確」，由 Lean 核心以 <code>decide</code> 驗證。確認且證明的 600 個錯誤中，364 個用到被引用條文的項、款、目結構；204 個只用到「被引用的法規已廢止」；32 個只用到引用本身的數字，例如第一項就寫「前項」，或款號跳號。Lean 的資料由同一個程式解析而來，所以 Lean 找不出解析錯誤。提到已廢止的法規、循環定義和漏字需要理解文意，所以只由閱讀確認。</p>
+    <p><b>第二次閱讀。</b>每個候選都由 AI 模型依原文和被引用條文再讀一次，判斷是真的錯誤，還是程式讀錯（例如找錯法規、把附件的項次當成條文的項）、刻意引用舊法的過渡條款，或資料不足。這不是律師的意見。同一處錯誤在條文中引用幾次就算幾筆，例如中央研究院院士選舉辦法第 5 條的三款各算一筆；去掉重複後，868 筆是 656 處。另有 3 個漏字或錯字候選（「第一百四十三之四第三項」「第二十二之四第一項」「笫三條」）是我直接判讀，沒有經過第二次閱讀。被否決的 678 筆中，有 311 筆 Lean 證明成立，但程式選錯了讀法；這說明 Lean 只能保證「在這些讀法下」沒有錯。</p>
+    <p><b>沒有涵蓋的。</b>數字互相衝突（例如兩條規定不同的期限）和規則互相矛盾，需要理解條文的意思，本計畫沒有系統地找。資料庫的換行偶爾把一款拆成兩項，或把兩項併成一行。程式略過句號之後的「前項」「前款」，閱讀否決了拆行和併行的候選；牙體技術師法第 56 條等 6 筆是對照英文版或文意後否決的，但仍可能留下少數格式造成的誤判。</p>
+    <p><b>尚未施行的條文。</b>資料庫印出的是最新條文，包括施行日期還沒到或「由行政院定之」的修正。程式依每部法規的施行日期說明，略過這些條文；整部尚未施行的 10 部法律和 31 部命令都不檢查。</p>
+  </div>
+  <div class="lang-en">
+    <h3 class="f">Method and limits</h3>
+    <p><b>Candidates.</b> The program splits each article into paragraphs, items and sub-items, finds references such as “Article N-M”, “paragraph N”, “the preceding article”, “this Act” and “the same Act”, and works out which law each points at. When the words allow more than one reading (a bare “Article 5” in a regulation may be its own article or one of a law named earlier), it lists every reading, and a reference is a candidate only when every reading points at nothing. It also finds misnumbered items and chapters, mentions of repealed laws, and pairs of terms defined by each other.</p>
+    <p><b>Lean.</b> The program writes <code>TaiwanLaw/StatuteFaults.lean</code>: the article numbers of each cited law, its deleted articles, the paragraphs, items and sub-items of each cited article, and every reading of each candidate. The Lean function <code>fault</code> does the same check as the program; each theorem says that every reading fails and the first fails in the stated way, and the Lean kernel verifies it with <code>decide</code>. Of the 600 confirmed and proved faults, 364 use the paragraphs, items and sub-items of the cited article; 204 use only the fact that the cited law is repealed; 32 use only the numbers in the reference itself, such as “the preceding paragraph” written in paragraph 1, or a skipped item number. The program that finds the faults also parses the data Lean reads, so Lean cannot catch a parsing error. Mentions of repealed laws, circular definitions and missing words depend on meaning, so only the reading confirms them.</p>
+    <p><b>Second reading.</b> An AI model read each candidate with the citing and cited text and decided whether it is a real fault, a misreading by the program (the wrong law, an item of an attachment), a deliberate reference in a transitional clause, or undecidable from the text. This is not a lawyer's opinion. A fault counts once for each reference to it, so the three items of Article 5 of the Academia Sinica academician election rules count three times; without repeats, the 868 are 656 places. Three missing-word candidates (第一百四十三之四第三項, 第二十二之四第一項, 笫三條) I judged myself, without the second reading. Of the 678 rejected, Lean proves 311: the program chose the wrong readings, which shows that a Lean proof holds only for the readings it is given.</p>
+    <p><b>Not covered.</b> Conflicting numbers (two articles setting different deadlines) and contradictory rules depend on meaning; this project does not search for them systematically. Line breaks in the database sometimes split one item into two paragraphs or join two paragraphs into one line. The program skips “the preceding paragraph” after a full stop in the same line, and the reading rejected split and joined lines, six of them (such as Article 56 of the Dental Technicians Act) after comparing the English text or the meaning, but a few formatting artefacts may remain.</p>
+    <p><b>Text not yet in force.</b> The database prints the newest text, including amendments whose effective date has not come or is left to the Executive Yuan. The program reads each law's effective-date note and skips those articles; 10 laws and 31 regulations not yet in force at all are not checked.</p>
+  </div>
+  </section>
+
+  <section class="sts" id="statements">
+    <h2 class="big" data-zh="陳述">Statements</h2>
+    <p class="lede" id="st-lede"></p>
+    <div class="filters" id="filters"><input id="q" placeholder="Search statements, e.g. 立法院, 47, impeach"></div>
+    <div id="st-list"></div>
+  </section>
+
+  <section class="about" id="about">
+  <div class="lang-zh">
+    <h2>運作方式</h2>
+    <p>臺灣從未改寫 1947 年的《中華民國憲法》。之後的文件疊在原文上面，規定哪些條文停止適用，或只部分適用：<b>動員戡亂時期臨時條款</b>（1948–1991）和<b>中華民國憲法增修條文</b>（1991–2005，共七個版本）。每個新版本都全文取代前一個版本。</p>
+    <p>Lean 模型儲存了 1947 年原文、兩種文件的每個版本，以及每一條所停止適用（「停止適用」）或排除（「不適用…之規定」「不受…之限制」）的憲法條文。模型中的函式可算出任一日期有效的版本，也包括被釋字第 499 號宣告失效的 1999 年修憲：自 2000 年 3 月 24 日起，恢復適用 1997 年條文。</p>
+    <p>本頁每一則陳述都是一個 Lean 定理。其中 247 則由 Lean 核心以 <code>decide</code> 證明：Lean 依儲存的條文計算該陳述，只有為真時才接受。其餘 23 則用 <code>simp</code>、<code>omega</code> 等證明步驟，或已證明的引理。地圖上的顏色也來自同一個模型（<code>lake exe export</code>）。</p>
+    <p><b>程序規則。</b>修憲、總統繼任與代行、彈劾、罷免、同意權這五套程序，寫成了 Lean 規則，每個版本一套，每條規則都附上所依據的條文。Lean 檢查兩件事：引用的文字確實在該版本的有效條文中，以及增修條文中關於這些程序的段落都被規則引用。在此基礎上，標示「∀ 所有情況」的陳述對每一天、每種票數或每種缺位組合都成立，因此能找出條文的空白，例如總統不能視事而副總統缺位時，條文沒有指定代行者。</p>
+    <p><b>限制。</b>Lean 檢查條文文字和條文中寫明的引用，但不檢查法院如何解釋條文。除了釋字第 499 號，大法官解釋和憲法法庭判決都不在模型中。模型以公布日為生效日；條文中「自某年起實施」的規定，也從公布日起算入有效條文。陳述引用的是具有法律效力的中文條文。</p>
+    <p><b>資料來源。</b>1947 年原文和現行增修條文（中英文）取自法務部全國法規資料庫（law.moj.gov.tw），較早的版本取自中文維基文庫。依著作權法第 9 條，法律不得為著作權之標的。</p>
+  </div>
+  <div class="lang-en">
+    <h2>How it works</h2>
+    <p>Taiwan never rewrites the 1947 Constitution of the Republic of China. Later instruments sit on top of it and say which of its articles stop applying or apply only in part: the <b>Temporary Provisions</b> (動員戡亂時期臨時條款, 1948–1991) and the <b>Additional Articles</b> (憲法增修條文, seven versions, 1991–2005). Each version replaces the one before it in full.</p>
+    <p>The Lean model stores the 1947 text, every version of both instruments, and for each of their articles the 1947 articles it suspends (“停止適用”) or overrides (“不適用…之規定”, “不受…之限制”). A function computes which version is in force on any date, including the 1999 amendment that Judicial Yuan Interpretation No. 499 voided on 24 March 2000, after which the 1997 text applied again.</p>
+    <p>Each statement on this page is a Lean theorem. 247 are proved by <code>decide</code> in the Lean kernel: Lean evaluates them against the stored text and accepts them only if they are true. The other 23 use tactics such as <code>simp</code> and <code>omega</code>, or lemmas already proved. The colors on the map come from the same model (<code>lake exe export</code>).</p>
+    <p><b>Procedure rules.</b> Five procedures (amendment, presidential succession, impeachment, recall, and confirmation of nominees) are Lean rules, one set per version, each citing its text. Lean checks that every quote is in the text in force and that every paragraph of the Additional Articles about these procedures is cited. Statements marked “∀ every case” then hold for every day, vote count, or combination of vacancies, which is how they find gaps, such as no one named to act when the president cannot act and the vice presidency is vacant.</p>
+    <p><b>Limits.</b> Lean checks the text and the references written in it. It does not check what courts say the text means; the Constitutional Court's interpretations are not in the model, except No. 499. Statements quote the Chinese text, which is the authoritative version.</p>
+    <p><b>Sources.</b> The 1947 text and the current Additional Articles, in Chinese and English, come from the Laws &amp; Regulations Database of the Ministry of Justice (law.moj.gov.tw). Earlier versions come from Chinese Wikisource. Laws are not protected by copyright in Taiwan (Copyright Act, Article 9).</p>
+  </div>
+  </section>
+</main>
+<aside id="panel"><button class="close" aria-label="Close">×</button><div id="panel-body"></div></aside>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+const ZH = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'zh') === 'zh';
+const L = (en, zh) => ZH ? zh : en;
+document.body.classList.toggle('zh', ZH);
+document.documentElement.lang = L('en', 'zh-Hant-TW');
+document.title = L('Taiwan Constitution Lean Formalisation Project', '臺灣憲法 Lean 形式化計畫');
+if (ZH) document.querySelectorAll('[data-zh]').forEach(e => { e.textContent = e.dataset.zh; });
+const langBtn = document.getElementById('lang');
+langBtn.textContent = L('中文', 'EN');
+langBtn.onclick = ev => { ev.preventDefault(); localStorage.setItem('lang', ZH ? 'en' : 'zh'); history.replaceState(null, '', location.pathname + location.hash); location.reload(); };
+const art = n => L(`Article ${n}`, `第 ${n} 條`);
+const NTH = ['一', '二', '三', '四', '五', '六', '七'];
+const insLabel = i => !ZH ? i.label : i.kind === 'temporary' ? `動員戡亂時期臨時條款（${i.promulgated.slice(0, 4)}）`
+  : `第${NTH[D.instruments.filter(x => x.kind === 'additional').indexOf(i)]}次增修條文（${i.promulgated.slice(0, 4)}）${i.id === 'AA1999' ? '，經釋字第 499 號宣告失效' : ''}`;
+const layerArt = (id, n) => id.startsWith('TP') ? L(`Provision ${n}`, `臨時條款第 ${n} 條`) : L(`Additional Article ${n}`, `增修條文第 ${n} 條`);
+const evLabel = ev => L(ev.label, ev.zh);
+const C = D.constitution, TL = D.timeline, INS = Object.fromEntries(D.instruments.map(i => [i.id, i]));
+const ERA = {
+  orig: { c: 'var(--orig)', label: L('1947 text, as written', '1947 年原文') },
+  tp:   { c: 'var(--tp)',   label: L('1948–72, Temporary Provisions', '1948–72 臨時條款') },
+  aa1:  { c: 'var(--aa1)',  label: L('1991–94, 1st to 3rd amendments', '1991–94 第一至三次修憲') },
+  aa97: { c: 'var(--aa97)', label: L('1997, 4th amendment', '1997 第四次修憲') },
+  aa99: { c: 'var(--aa99)', label: L('1999, 5th amendment (voided)', '1999 第五次修憲（已失效）') },
+  aa00: { c: 'var(--aa00)', label: L('2000, 6th amendment', '2000 第六次修憲') },
+  aa05: { c: 'var(--aa05)', label: L('2005, 7th amendment', '2005 第七次修憲') },
+};
+const eraOf = id => id.startsWith('TP') ? 'tp' : ({ AA1991: 'aa1', AA1992: 'aa1', AA1994: 'aa1', AA1997: 'aa97', AA1999: 'aa99', AA2000: 'aa00', AA2005: 'aa05' })[id];
+const CH_EN = ['General Provisions', 'Rights and Duties of the People', 'The National Assembly', 'The President', 'Administration (Executive Yuan)', 'Legislation (Legislative Yuan)', 'Judiciary (Judicial Yuan)', 'Examination (Examination Yuan)', 'Control (Control Yuan)', 'Powers of the Central and Local Governments', 'Local Government System', 'Election, Recall, Initiative and Referendum', 'Fundamental National Policies', 'Enforcement and Amendment'];
+const STATUS = ZH ? { n: '尚未施行', o: '依原文適用', m: '部分排除', s: '停止適用' } : { n: 'not yet in force', o: 'applies as written', m: 'modified', s: 'suspended' };
+
+const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+const iso = d => new Date(d * 864e5).toISOString().slice(0, 10);
+const fmt = d => { const t = new Date(d * 864e5); return ZH ? `${t.getUTCFullYear()} 年 ${t.getUTCMonth() + 1} 月 ${t.getUTCDate()} 日` : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+const START = day('1946-07-01'), END = day('2027-06-30'), TODAY = day('2026-12-10');
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+let cur = day('2005-06-10'), selected = null;
+
+/* the entry of the Lean export in force on a day */
+function entryIdx(d) { let k = 0; TL.forEach((e, i) => { if (day(e.date) <= d) k = i; }); return k; }
+const layer = e => e.temporary || e.additional;
+
+/* the amendment that wrote an article's current status: walk back while the status and the kind of instrument stay the same */
+function originEra(i, n) {
+  const st = TL[i].status[n - 1];
+  if (st === 'o' || st === 'n') return 'orig';
+  let j = i;
+  while (j > 0 && TL[j - 1].status[n - 1] === st && (TL[j - 1].temporary === '') === (TL[i].temporary === '')) j--;
+  return eraOf(layer(TL[j]));
+}
+/* the version in which an article of the layer first had its current text */
+function textEra(id, no) {
+  const kind = INS[id].kind, seq = D.instruments.filter(x => x.kind === kind && x.id !== 'AA1999');
+  const same = (a, b) => a && b && a.paras.join() === b.paras.join();
+  let k = seq.findIndex(x => x.id === id);
+  if (k < 0) return eraOf(id);
+  while (k > 0 && same(seq[k - 1].articles.find(a => a.no === no), INS[id].articles.find(a => a.no === no))) k--;
+  return eraOf(seq[k].id);
+}
+const textLen = a => a.paras.join('').length;
+const width = a => Math.min(1000, Math.round(8 + textLen(a) * 0.85));
+
+/* ---------- map ---------- */
+const map = document.getElementById('map');
+const barsC = {};
+C.chapters.forEach((ch, k) => {
+  const next = C.chapters[k + 1] ? C.chapters[k + 1].first : 176;
+  const lab = document.createElement('div');
+  lab.className = 'ch-label';
+  const t = ch.title.replace(/\s/g, '').match(/^(第.+?章)(.*)$/);
+  lab.innerHTML = ZH ? `${esc(t[2])}<span>${t[1]} · 第 ${ch.first}–${next - 1} 條</span>` : `${CH_EN[k]}<span>${esc(t[1] + t[2])} · Art. ${ch.first}–${next - 1}</span>`;
+  const bars = document.createElement('div');
+  bars.className = 'bars';
+  C.articles.filter(a => a.no >= ch.first && a.no < next).forEach(a => {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    b.style.width = width(a) + 'px';
+    b.title = art(a.no);
+    b.onclick = () => openArticle(a.no);
+    bars.append(b);
+    barsC[a.no] = b;
+  });
+  map.append(lab, bars);
+});
+const layerTitle = document.createElement('div'); layerTitle.className = 'layer-title';
+const layerLab = document.createElement('div'); layerLab.className = 'ch-label';
+const layerBars = document.createElement('div'); layerBars.className = 'bars';
+map.append(layerTitle, layerLab, layerBars);
+
+/* ---------- timeline ---------- */
+const svg = document.getElementById('tl');
+const NS = 'http://www.w3.org/2000/svg';
+function drawTimeline() {
+  const W = svg.clientWidth, H = 74, x = d => (d - START) / (END - START) * W;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let h = '';
+  for (let y = 1950; y <= 2025; y += 5) {
+    const X = x(day(`${y}-01-01`));
+    h += `<line x1="${X}" x2="${X}" y1="50" y2="${y % 10 ? 53 : 56}" stroke="#3a3d45"/>`;
+    if (y % 10 === 0) h += `<text x="${X}" y="70" fill="#6f6e69" font-size="10" text-anchor="middle">${y}</text>`;
+  }
+  h += `<line x1="0" x2="${W}" y1="50" y2="50" stroke="#3a3d45"/>`;
+  D.events.forEach(ev => {
+    const i = TL.findIndex(e => e.date === ev.date);
+    let changed = 3;
+    if (i > 0) changed = [...TL[i].status].filter((s, n) => s !== TL[i - 1].status[n]).length;
+    const ln = ev.id && INS[ev.id] ? INS[ev.id].articles.length : 0;
+    const hgt = Math.min(44, 6 + changed * 1.6 + ln * 0.9);
+    const col = ev.kind === 'void' ? 'var(--aa99)' : ev.id ? ERA[eraOf(ev.id)].c : 'var(--orig)';
+    h += `<rect x="${x(day(ev.date)) - 1.5}" y="${50 - hgt}" width="3" height="${hgt}" fill="${col}" opacity=".9"><title>${ev.date}: ${esc(evLabel(ev))}</title></rect>`;
+  });
+  const X = x(cur);
+  h += `<line x1="${X}" x2="${X}" y1="2" y2="50" stroke="#fff" stroke-width="1.5"/><circle cx="${X}" cy="50" r="6" fill="#fff"/>`;
+  svg.innerHTML = h;
+}
+function scrubTo(ev) {
+  const r = svg.getBoundingClientRect();
+  cur = Math.round(START + Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * (END - START));
+  cur = Math.min(cur, TODAY);
+  render();
+}
+svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); stop(); scrubTo(e); });
+svg.addEventListener('pointermove', e => { if (e.buttons) scrubTo(e); });
+
+/* ---------- play ---------- */
+let timer = null;
+const playBtn = document.getElementById('play');
+function stop() { clearInterval(timer); timer = null; playBtn.textContent = '▶'; }
+playBtn.onclick = () => {
+  if (timer) return stop();
+  if (cur >= TODAY - 30) cur = day('1947-01-01');
+  playBtn.textContent = '❚❚';
+  timer = setInterval(() => { cur = Math.min(TODAY, cur + 120); render(); if (cur >= TODAY) stop(); }, 40);
+};
+
+/* ---------- render ---------- */
+function render() {
+  const i = entryIdx(cur), e = TL[i];
+  const before = cur < day(TL[0].date);
+  const counts = { o: 0, m: 0, s: 0, n: 0 };
+  C.articles.forEach(a => {
+    const st = before ? 'n' : e.status[a.no - 1];
+    counts[st]++;
+    const b = barsC[a.no];
+    b.className = 'bar ' + st + (selected === a.no ? ' sel' : '');
+    b.style.setProperty('--c', ERA[originEra(i, a.no)].c);
+    b.title = `${art(a.no)}: ${STATUS[st]}`;
+  });
+  document.getElementById('date').textContent = fmt(cur);
+  document.getElementById('counts').textContent = before || counts.n ? L('Constitution not yet in force', '憲法尚未施行')
+    : L(`${counts.o} as written · ${counts.m} modified · ${counts.s} suspended`, `${counts.o} 條依原文 · ${counts.m} 條部分排除 · ${counts.s} 條停止適用`);
+  const lay = before ? '' : layer(e);
+  const evs = D.events.filter(ev => day(ev.date) <= cur);
+  const last = evs[evs.length - 1];
+  document.getElementById('caption').innerHTML = (last ? esc(evLabel(last)) + L('.', '。') : L('Before the Constitution.', '憲法尚未公布。')) +
+    `<div class="layer">${lay ? L('In force on top of the 1947 text: ' + (lay.startsWith('TP') ? 'Temporary Provisions' : 'Additional Articles') + ` (${INS[lay].promulgated.slice(0, 4)} version, ${INS[lay].articles.length} ${lay.startsWith('TP') ? 'provisions' : 'articles'})`, `疊加在 1947 年原文上：${insLabel(INS[lay])}，共 ${INS[lay].articles.length} 條`) : L('Only the 1947 text.', '只有 1947 年原文。')}</div>`;
+  layerBars.innerHTML = '';
+  if (lay) {
+    const Ly = INS[lay];
+    layerTitle.innerHTML = ZH ? `<b>有效的${Ly.kind === 'temporary' ? '臨時條款' : '增修條文'}</b>，顏色表示每條現行文字由哪個版本寫成` : `<b>${Ly.kind === 'temporary' ? 'Temporary Provisions' : 'Additional Articles'}</b> in force, colored by the version that wrote each article's current text`;
+    layerLab.innerHTML = `${Ly.kind === 'temporary' ? '動員戡亂時期臨時條款' : '憲法增修條文'}<span>${Ly.id} · ${L('promulgated', '公布')} ${Ly.promulgated}</span>`;
+    Ly.articles.forEach(a => {
+      const b = document.createElement('div');
+      b.className = 'bar m' + (selected === lay + ':' + a.no ? ' sel' : '');
+      b.style.width = width(a) + 'px';
+      b.style.setProperty('--c', ERA[textEra(lay, a.no)].c);
+      b.title = layerArt(lay, a.no);
+      b.onclick = () => openLayer(lay, a.no);
+      layerBars.append(b);
+    });
+  } else {
+    layerTitle.innerHTML = L('<b>No Temporary Provisions or Additional Articles</b> in force on this date', '這一天<b>沒有</b>有效的臨時條款或增修條文');
+    layerLab.innerHTML = '';
+  }
+  drawTimeline();
+  history.replaceState(null, '', '#' + iso(cur));
+  if (document.getElementById('panel').classList.contains('open')) refreshPanel();
+}
+
+/* ---------- panel ---------- */
+const panel = document.getElementById('panel'), pbody = document.getElementById('panel-body');
+panel.querySelector('.close').onclick = () => { panel.classList.remove('open'); selected = null; render(); };
+let panelFn = null;
+function refreshPanel() { if (panelFn) pbody.innerHTML = panelFn(); }
+const paras = (ps, cls) => `<div class="${cls}">${ps.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+const stmtCard = s => `<div class="st"><div class="doc">${esc(L(s.doc, s.doc_zh) || s.doc_zh)}</div><code>theorem ${esc(s.name)} : ${esc(s.lean)}</code>
+  <div class="meta"><span class="ok">✓ ${L('checked by the Lean kernel', '已由 Lean 核心驗證')}</span>${/∀|Regime\.all|Situation\.all/.test(s.lean) ? `<span class="all">∀ ${L('every case', '所有情況')}</span>` : ''}<span>${esc(s.file)}:${s.line}</span>${s.dates.map(d => `<a onclick="goDate('${d}')">${d}</a>`).join('')}</div></div>`;
+
+function openArticle(n) {
+  selected = n;
+  panelFn = () => {
+    const a = C.articles[n - 1], i = entryIdx(cur), e = TL[i];
+    const st = cur < day(TL[0].date) ? 'n' : e.status[n - 1];
+    const ch = C.chapters.filter(c => c.first <= n).pop();
+    const lay = layer(e);
+    const refs = lay && st !== 'n' ? INS[lay].articles.filter(x => x.refs.some(r => r.article === n)) : [];
+    const hist = TL.map((t, k) => ({ t, k })).filter(({ t, k }) => k === 0 || t.status[n - 1] !== TL[k - 1].status[n - 1]);
+    const sts = D.statements.filter(s => s.articles.includes(n));
+    return `<h2>${L(`Article ${n} <span style="color:var(--dim);font-size:18px">第${n}條</span>`, `第 ${n} 條`)}</h2>
+      <div class="sub">${L('1947 Constitution · ' + esc(CH_EN[C.chapters.indexOf(ch)]), '中華民國憲法 · ' + esc(ch.title.replace(/\s/g, '')))}</div>
+      <span class="chip" style="border-color:${ERA[originEra(i, n)].c}">${fmt(cur)}${L(': ', '：')}${STATUS[st]}</span>
+      ${paras(a.paras, 'zh')}${a.en.length && !ZH ? paras(a.en, 'en') : ''}
+      ${refs.length ? `<h3>${L('What changes it on this date', '這一天改變它的條文')}</h3>` + refs.map(x => `<div class="ref" style="--c:${ERA[textEra(lay, x.no)].c}">
+        <a onclick="openLayer('${lay}',${x.no})">${ZH ? layerArt(lay, x.no) : (lay.startsWith('TP') ? 'Temporary Provisions, provision' : 'Additional Articles, Article') + ' ' + x.no}</a> (${INS[lay].promulgated.slice(0, 4)}) · ${x.refs.find(r => r.article === n).kind === 'suspend' ? L('suspends it', '停止適用本條') : L('overrides it in part', '部分排除本條')}
+        ${paras(x.paras.filter(p => p.includes(cnNum(n) + '條') || x.paras.length === 1), 'zh')}</div>`).join('') : ''}
+      <h3>${L('History', '沿革')}</h3>${hist.map(({ t }) => `<div style="font-size:13px"><a style="cursor:pointer;text-decoration:underline dotted" onclick="goDate('${t.date}')">${t.date}</a> · ${STATUS[t.status[n - 1]]}${layer(t) ? ` <span style="color:var(--dim)">(${ZH ? insLabel(INS[layer(t)]) : layer(t)})</span>` : ''}</div>`).join('')}
+      <h3>${L('Lean statements about this article', '關於本條的 Lean 陳述')} (${sts.length})</h3>${sts.map(stmtCard).join('') || `<div style="color:var(--dim);font-size:13px">${L('None yet.', '尚無。')}</div>`}`;
+  };
+  refreshPanel(); panel.classList.add('open'); render();
+}
+function openLayer(id, no) {
+  selected = id + ':' + no;
+  panelFn = () => {
+    const Ly = INS[id], a = Ly.articles.find(x => x.no === no);
+    const era = ERA[textEra(id, no)];
+    return `<h2>${layerArt(id, no)}</h2>
+      <div class="sub">${esc(insLabel(Ly))} · ${L('promulgated', '公布')} ${Ly.promulgated}${a.title ? ' · ' + esc(a.title) : ''}</div>
+      <span class="chip" style="border-color:${era.c}">${L(`current text since the ${era.label.split(',')[0]} version`, `現行文字始於 ${era.label}`)}</span>
+      ${paras(a.paras, 'zh')}${a.en && a.en.length && !ZH ? paras(a.en, 'en') : ''}
+      ${a.refs.length ? `<h3>${L('Articles of the 1947 text it changes', '它改變的憲法原文條文')}</h3>` + a.refs.map(r => `<span class="chip"><a style="cursor:pointer" onclick="openArticle(${r.article})">${L('Art. ' + r.article, '第 ' + r.article + ' 條')}</a> · ${r.kind === 'suspend' ? L('suspends', '停止適用') : L('overrides', '部分排除')}</span>`).join(' ') : ''}`;
+  };
+  refreshPanel(); panel.classList.add('open'); render();
+}
+function cnNum(n) {
+  const d = '〇一二三四五六七八九';
+  const h = Math.floor(n / 100), t = Math.floor(n % 100 / 10), u = n % 10;
+  let s = h ? d[h] + '百' : '';
+  if (t) s += (t === 1 && !h ? '' : d[t]) + '十'; else if (h && u) s += '零';
+  return s + (u ? d[u] : '');
+}
+function goDate(s) { stop(); cur = day(s); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function findStmt(name) {
+  topic = null; filters.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+  qBox.value = name; listStatements();
+  document.getElementById('statements').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ---------- statements ---------- */
+const topics = [...new Set(D.statements.map(s => s.topic))];
+const topicName = t => L(t, D.statements.find(s => s.topic === t).topic_zh);
+let topic = null;
+const filters = document.getElementById('filters');
+topics.forEach(t => {
+  const b = document.createElement('button'); b.textContent = topicName(t); b.dataset.t = t;
+  b.onclick = () => { topic = topic === t ? null : t; [...filters.querySelectorAll('button')].forEach(x => x.classList.toggle('on', x.dataset.t === topic)); listStatements(); };
+  filters.append(b);
+});
+const qBox = document.getElementById('q');
+qBox.placeholder = L(qBox.placeholder, '搜尋陳述，例如 立法院、47、彈劾');
+qBox.oninput = listStatements;
+function listStatements() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  let sec = '', html = '';
+  D.statements.filter(s => (!topic || s.topic === topic) && (!q || (s.name + s.doc + s.doc_zh + s.lean + s.section + s.section_zh + s.articles.join(' ')).toLowerCase().includes(q)))
+    .forEach(s => { const k = L(s.topic + ' · ' + s.section, s.topic_zh + ' · ' + s.section_zh); if (k !== sec) { sec = k; html += `<div class="st-sec">${esc(k)}</div>`; } html += stmtCard(s); });
+  document.getElementById('st-list').innerHTML = html || `<div style="color:var(--dim)">${L('No statement matches.', '沒有符合的陳述。')}</div>`;
+}
+
+/* ---------- static text ---------- */
+const nAA = D.instruments.filter(i => i.kind === 'additional').length, nTP = D.instruments.filter(i => i.kind === 'temporary').length;
+document.getElementById('lede').innerHTML = ZH ? `《中華民國憲法》的每一條，以及 ${nTP} 個版本的臨時條款和 ${nAA} 次修憲自 1947 年以來如何改變它。<b>${D.statements.length} 則關於條文的陳述</b>已由 Lean 驗證。拖曳時間軸，或點選任一條文。` : `Every article of the Constitution of the Republic of China (Taiwan), and how ${nTP} versions of the Temporary Provisions and ${nAA} amendments changed it since 1947. <b>${D.statements.length} statements</b> about the text are checked in Lean. Drag the timeline or click an article.`;
+document.getElementById('st-lede').textContent = ZH ? `${D.statements.length} 個定理。每一則引用某日有效的條文，或某條的適用狀態，並由 Lean 核心依儲存的條文驗證。` : `${D.statements.length} theorems. Each one quotes the text in force on a date, or the status of an article, and the Lean kernel checks it against the stored text.`;
+document.getElementById('legend').innerHTML = Object.values(ERA).map(e => `<span><i style="background:${e.c}"></i>${e.label}</span>`).join('') + `<span><i class="hollow"></i>${L('outline: suspended', '空心：停止適用')}</span>`;
+
+function fromHash() { const h = location.hash.slice(1); if (/^\d{4}-\d{2}-\d{2}$/.test(h) && day(h) !== cur) { cur = day(h); return true; } }
+fromHash();
+addEventListener('hashchange', () => { if (fromHash()) render(); });
+addEventListener('resize', drawTimeline);
+listStatements();
+render();
+</script>
+<script src="statutes.js"></script>
+<script>
+(() => {
+  const S = window.STATUTES, F = S.faults;
+  const KIND = {
+    'repealed-law': ['引用已廢止法規的條文', 'Cites an article of a repealed law'],
+    'mentions-repealed-law': ['把已廢止的法規當成現行法', 'Treats a repealed law as in force'],
+    'no-article': ['引用不存在的條', 'Cites an article that does not exist'],
+    'deleted-article': ['引用已刪除的條', 'Cites a deleted article'],
+    'no-paragraph': ['引用不存在的項', 'Cites a paragraph that does not exist'],
+    'no-item': ['引用不存在的款', 'Cites an item that does not exist'],
+    'no-subitem': ['引用不存在的目', 'Cites a sub-item that does not exist'],
+    'no-previous': ['「前項」「前款」前面沒有東西', '“Preceding paragraph” with none before it'],
+    'item-numbering': ['款或目的編號錯亂', 'Items numbered out of order'],
+    'chapter-numbering': ['章節跳號', 'Chapters numbered out of order'],
+    'circular-definition': ['兩個名詞互相定義', 'Two terms defined by each other'],
+    'missing-word': ['引用漏字（如「第三十六第三項」）', 'A word missing from a reference'],
+  };
+  const kl = k => KIND[k] ? (ZH ? KIND[k][0] : KIND[k][1]) : k;
+  const N = x => x.toLocaleString('en');
+  const conf = F.filter(f => f.verdict === 'confirmed'), both = conf.filter(f => f.lean);
+  document.getElementById('sf-nums').innerHTML = [
+    [N(conf.length), L('faults confirmed by a second reading', '個錯誤經第二次閱讀確認')],
+    [N(both.length), L('of them also proved in Lean', '個同時由 Lean 證明')],
+    [N(new Set(conf.map(f => f.pcode)).size), L('laws and regulations with a confirmed fault', '部法規至少有一個確認的錯誤')],
+    [N(F.length), L('candidates found by the program', '個程式找到的候選')],
+  ].map(([n, t]) => `<div>${n}<small>${t}</small></div>`).join('');
+  const kinds = Object.keys(KIND).filter(k => F.some(f => f.kind === k));
+  const cnt = (k, p) => F.filter(f => f.kind === k && p(f)).length;
+  kinds.sort((a, b) => cnt(b, f => f.verdict === 'confirmed') - cnt(a, f => f.verdict === 'confirmed'));
+  document.getElementById('sf-kinds').innerHTML = `<table><tr><th>${L('Kind', '種類')}</th><th class="n">${L('Candidates', '候選')}</th><th class="n">${L('Confirmed', '確認')}</th><th class="n">${L('Confirmed and proved in Lean', '確認且 Lean 證明')}</th></tr>` +
+    kinds.map(k => `<tr><td><a class="go" onclick="sfKind('${k}')">${kl(k)}</a></td><td class="n">${N(cnt(k, () => true))}</td><td class="n">${N(cnt(k, f => f.verdict === 'confirmed'))}</td><td class="n">${KIND[k] && F.some(f => f.kind === k && f.lean) ? N(cnt(k, f => f.verdict === 'confirmed' && f.lean)) : '—'}</td></tr>`).join('') +
+    `<tr><th>${L('Total', '合計')}</th><th class="n">${N(F.length)}</th><th class="n">${N(conf.length)}</th><th class="n">${N(both.length)}</th></tr></table>`;
+  const q = document.getElementById('sf-q');
+  q.placeholder = L('Search laws, articles or text, e.g. 民法, 個人資料保護法', '搜尋法規、條號或文字，例如 民法、個人資料保護法');
+  const VIEWS = [['confirmed', L('Confirmed', '已確認')], ['lean', L('Confirmed and in Lean', '確認且 Lean 證明')], ['rejected', L('Rejected', '已否決')], ['all', L('All', '全部')]];
+  let view = 'confirmed', kind = null, shown = 40;
+  const fl = document.getElementById('sf-filters');
+  VIEWS.forEach(([v, t]) => { const b = document.createElement('button'); b.textContent = t; b.dataset.v = v; b.onclick = () => { view = v; shown = 40; draw(); }; fl.append(b); });
+  const kb = document.createElement('button'); fl.append(kb);
+  kb.onclick = () => { kind = null; shown = 40; draw(); };
+  window.sfKind = k => { kind = k; view = 'all'; shown = 40; draw(); document.getElementById('sf-filters').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  q.oninput = () => { shown = 40; draw(); };
+  const url = f => `https://law.moj.gov.tw/LawClass/${f.art && /^第 [\d-]+ 條$/.test(f.art) ? `LawSingle.aspx?pcode=${f.pcode}&flno=${f.art.match(/[\d-]+/)[0]}` : `LawAll.aspx?pcode=${f.pcode}`}`;
+  const mark = f => { const qt = esc(f.quote || ''), tk = f.token && esc(f.token); return tk && qt.includes(tk) ? qt.replace(tk, `<b>${tk}</b>`) : qt; };
+  function draw() {
+    fl.querySelectorAll('button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    kb.style.display = kind ? '' : 'none';
+    kb.textContent = kind ? `${kl(kind)} ×` : '';
+    kb.classList.toggle('on', !!kind);
+    const t = q.value.trim();
+    const rows = F.filter(f => (view === 'all' || (view === 'lean' ? f.verdict === 'confirmed' && f.lean : f.verdict === view))
+      && (!kind || f.kind === kind)
+      && (!t || [f.law, f.art, f.detail, f.quote, f.reason, f.id].some(x => x && x.includes(t))));
+    document.getElementById('sf-list').innerHTML = rows.slice(0, shown).map(f => `<div class="sf${f.verdict === 'rejected' ? ' rej' : ''}">
+      <div class="head"><a href="${url(f)}" target="_blank" rel="noopener">《${esc(f.law)}》${f.art ? esc(f.art) : ''}</a><span class="tag">${kl(f.kind)}</span>${f.lean ? '<span class="tag lean">Lean</span>' : ''}${f.verdict === 'confirmed' ? `<span class="tag ok">${L('confirmed', '確認')}</span>` : `<span class="tag no">${L('rejected', '否決')}</span>`}</div>
+      ${f.quote ? `<div class="q">…${mark(f)}…</div>` : ''}
+      <div>${esc(f.detail)}</div>
+      ${f.reason ? `<div class="why">${L('Second reading', '第二次閱讀')}：${esc(f.reason)}</div>` : ''}
+      ${f.lean ? `<code>theorem ${f.lean} : ${esc(f.stmt)}</code>` : ''}</div>`).join('') || `<p class="lede">${L('No match.', '沒有符合的項目。')}</p>`;
+    const more = document.getElementById('sf-more');
+    more.style.display = rows.length > shown ? '' : 'none';
+    more.textContent = L(`Show more (${N(rows.length - shown)} left)`, `顯示更多（還有 ${N(rows.length - shown)} 筆）`);
+  }
+  document.getElementById('sf-more').onclick = () => { shown += 80; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>
