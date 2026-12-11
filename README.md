@@ -87,6 +87,15 @@ have. The other 38 candidates are differences between two records of one date; 3
 reviewed. Lean recomputes the results from the lists. It cannot catch an error that the script
 makes when it reads the PDF text, and 3 pages of the 附表 are scanned images with no text.
 
+## Two kinds of reference
+
+[TaiwanLaw/ReferenceKinds.lean](TaiwanLaw/ReferenceKinds.lean) defines 構成要件準用
+(Rechtsgrundverweisung) and 法律效果準用 (Rechtsfolgenverweisung), proves when the two readings
+of a reference give different results, and records four provisions of 民法 with the same words,
+「依關於不當得利之規定」, that the Supreme Court and writers put in different kinds. One theorem
+says that no rule that reads only the words can give these classifications. The checkers in this
+repository read only words and structure, so they do not classify references.
+
 ## Sources
 
 - `sources/nhi/`: not in the repository. The two rule books are PDF files from nhi.gov.tw
