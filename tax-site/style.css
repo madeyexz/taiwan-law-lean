@@ -10,7 +10,7 @@ button:disabled{opacity:.4;cursor:default}
 button:not(:disabled):hover,.download:hover{background:#e5eaf3;color:var(--blue)}
 button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:white}
 header{border-bottom:1px solid var(--line)}
-header .wrap,nav,.brand,.chartHead,.sectionTitle,.bar,footer,.sources,#pages{display:flex;align-items:center;gap:20px}
+header .wrap,nav,.brand,.chartHead,.bar,footer,.sources,#pages{display:flex;align-items:center;gap:20px}
 header .wrap{height:80px}
 .brand{margin-right:auto;font:700 23px var(--serif);gap:13px;letter-spacing:.02em}
 .brand svg{width:34px;color:var(--blue)}
@@ -33,7 +33,7 @@ figure{min-width:0;background:#fffefa;border:1px solid #ccd1d8;border-radius:10p
 .chartHead h2{font:700 19px var(--serif)}
 #modes{display:flex;border:1px solid var(--line);border-radius:5px}
 #modes button{font-size:13px;padding:7px 11px;border:0;border-radius:4px}
-.quiet,figcaption,.sectionTitle span,.law,.target,footer{font-size:13px;color:var(--muted);line-height:1.6}
+.quiet,figcaption,.law,.target,footer{font-size:13px;color:var(--muted);line-height:1.6}
 #modeNote{margin-top:10px}
 #plot{cursor:crosshair;touch-action:pan-y;margin:4px 0 9px}
 #plot svg{display:block;width:100%;overflow:visible}
@@ -60,7 +60,14 @@ figcaption .negative{color:var(--red)}
 .block{padding:55px 0 10px}
 .label{margin-bottom:10px;font-size:12px}
 h2{font:700 36px/1.35 var(--serif)}
-.sectionTitle{align-items:baseline;flex-wrap:wrap;gap:16px}
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:28px 0 40px}
+.highlights a{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:2px solid currentColor}
+.highlights b{font:700 21px/1.45 var(--serif);color:var(--ink);text-wrap:balance}
+.highlights span{font-size:15px;line-height:1.75;color:#37475a}
+.highlights em,.flow a{margin-top:auto;font-weight:600;font-size:14px;line-height:1.6;font-style:normal}
+.flow a{display:inline-block;margin-top:10px}
+#results>h3{font:700 24px/1.4 var(--serif);margin:0;scroll-margin-top:24px}
+#results .bar{margin-top:14px}
 .block>p{margin:14px 0 24px}
 .bar,#groups{margin:24px 0 16px}
 .bar>div,#groups{display:flex;gap:7px;flex-wrap:wrap}
@@ -69,7 +76,7 @@ small{font:13px monospace;opacity:.8}
 button small{margin-left:4px}
 input[type=search]{min-width:240px;background:#fffefa}
 details,.row{border-bottom:1px solid var(--line);scroll-margin-top:20px}
-details:first-child,.row:first-child,#method details{border-top:1px solid var(--line)}
+details:first-child,.row:first-child,#method details:first-of-type{border-top:1px solid var(--line)}
 summary{display:flex;gap:22px;align-items:center;list-style:none;padding:20px 12px;line-height:1.65}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'+';font:22px Arial;color:var(--blue);margin-left:auto}
@@ -97,7 +104,6 @@ pre{padding:18px;background:#edf1f6;font:14px/1.65 monospace;overflow:auto;borde
 article{border-top:2px solid var(--blue);padding-top:15px}
 article b{color:var(--blue)}article p{font-size:15px;margin-top:10px}
 .sources{margin:26px 0;flex-wrap:wrap;font-size:14px}
-#prompt{white-space:pre-line;margin-top:24px}
 footer{border-top:1px solid var(--ink);padding:26px 0}
 @media(max-width:1050px){
   .wrap{width:92%}.lead{grid-template-columns:38% 1fr;gap:4%}figure{padding:20px}.chartHead{gap:10px}nav{gap:18px}header .wrap{gap:12px}
@@ -106,7 +112,8 @@ footer{border-top:1px solid var(--ink);padding:26px 0}
 @media(max-width:850px){
   header .wrap{flex-wrap:wrap;height:auto;padding:16px 0;row-gap:18px}nav{order:4;width:100%;justify-content:space-between;font-size:14px}
   .lead{grid-template-columns:1fr;gap:28px;padding:34px 0}.story p{max-width:570px}.story br:first-of-type{display:none}
-  #stats a{font-size:12px}#stats b{font-size:31px}.sectionTitle{gap:7px}.law{display:none}
+  #stats a{font-size:12px}#stats b{font-size:31px}.law{display:none}
+  .highlights{grid-template-columns:1fr;gap:20px}.highlights a{gap:6px;padding-top:12px}.highlights b{font-size:19px}
   .inside{padding:0 16px 24px}.bar{gap:12px}summary{padding:18px 6px;gap:12px}
   .target{max-width:36%}summary b{font-size:16px}
 }

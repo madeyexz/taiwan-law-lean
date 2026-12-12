@@ -40,7 +40,6 @@ assert sorted(data['proofs']) == sorted(p for case in data['cases'] for p in cas
 assert {code for code, _, core, law, *_ in data['index'] if core and law} <= {
     code for case in data['cases'] for code, *_ in case['refs']}
 
-data['audit'] = Path('data/tax/audit.md').read_text()
 (site / 'research.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 (site / 'tax-scan.jsonl').write_bytes(Path('.lake/tax-scan.jsonl').read_bytes())
 with zipfile.ZipFile(site / 'tax-lean.zip', 'w', zipfile.ZIP_DEFLATED) as z:

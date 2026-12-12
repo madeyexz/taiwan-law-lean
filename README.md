@@ -16,7 +16,8 @@ with elan, Python 3 and gzip to rebuild the data and source archive in `tax-site
 December 4, 2026 snapshot. Serve that directory over HTTP. Lean checks the supplied text and models,
 not the legal interpretation. See [the audit prompt](data/tax/audit.md) for the research questions.
 
-Open `#round3` for the new cases or `#stale` for the four groups of stale citations.
+Open `#results` to search all cases by topic, `#stale` to compare stale citations, or `#method`
+to see what Lean proves and how to reproduce the checks.
 `TaxScan.lean` reads 41,385 articles. It checks 6,247 direct references and tries 9,489 more
 using declared aliases or provisional local targets. In `tax-site/tax-scan.jsonl`, `lint` contains
 additional structure and content flags, `patterns` finds rate or connective wording, and

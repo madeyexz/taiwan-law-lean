@@ -21,18 +21,18 @@ const { cases, proofs, signals, index, points, invoices, counts } = data
 const names = new Map(index.map(([code, title]) => [code, title]))
 const lawURL = (code, n) => `https://law.moj.gov.tw/LawClass/${n ? 'LawSingle' : 'LawAll'}.aspx?pcode=${code}${n ? '&flno='+n : ''}`
 const cite = (code, n) => `<a href="${lawURL(code,n)}" target="_blank" rel="noopener">${esc(names.get(code))} §${n} ↗</a>`
-$('#prompt').textContent = data.audit
+const direct = index.reduce((n,r) => n+r[5],0)
 const totals = [
   [index.length, t('納入掃描的法規','Instruments scanned'), 'laws'],
-  [index.reduce((n,r) => n+r[5],0), t('直接引用比對','Direct citations'), 'refs'],
-  [index.filter(r => r[2] && r[3]).length, t('選取條款建模的法律','Acts with rules modeled'), 'method'],
+  [index.reduce((n,r) => n+r[4],0), t('掃描條文','Articles scanned'), 'laws'],
+  [direct + counts.extra, t('引用比對次數','Citation checks'), 'refs'],
   [cases.length, t('研究案例','Case studies'), 'results'],
   [Object.keys(proofs).length+signals.length, t('Lean 定理','Lean theorems'), 'method']
 ]
 $('#stats').innerHTML = totals.map(([n,title,id]) => `<a href="#${id}"><b>${fmt(n)}</b>${title}</a>`).join('')
 $('#scanSummary').textContent = t(
-  `第三輪另比對 ${fmt(counts.extra)} 次簡稱或推定的本法引用，並抽查 ${counts.history} 個舊版本，其中 ${counts.structured} 個能比對項、款。Lean 列出 ${counts.lint} 筆結構與用語警訊、${counts.revisions} 筆疑似移位及 ${counts.patterns} 筆舊稅率或連接詞線索。這些紀錄會重疊，含誤報。`,
-  `Round 3 adds ${fmt(counts.extra)} alias or provisional local checks and ${counts.history} historical editions (${counts.structured} with paragraph structure). Lean flagged ${counts.lint} structural or wording issues, ${counts.revisions} possible moves and ${counts.patterns} rate or connective patterns. These overlap and include false positives.`)
+  `共比對 ${fmt(direct)} 次直接引用、${fmt(counts.extra)} 次簡稱或推定的法規內部引用。抽查 ${counts.history} 個舊版本，其中 ${counts.structured} 個能比對項、款。原始資料另列 ${counts.lint} 筆結構與用語警訊、${counts.revisions} 筆疑似移位及 ${counts.patterns} 筆舊稅率或連接詞線索。這些紀錄會重疊，含誤報，未逐筆建立定理。`,
+  `Lean checked ${fmt(direct)} direct references and ${fmt(counts.extra)} aliases or inferred local references. Of ${counts.history} historical editions, ${counts.structured} preserve paragraph structure. The raw data also lists ${counts.lint} structural or wording flags, ${counts.revisions} possible moves and ${counts.patterns} rate or connective patterns. These can overlap and include false positives. Only selected flags have proofs.`)
 
 // Each row has the input, then [taxable base, tax in cents, net change in cents] per scenario.
 let mode = 0
@@ -107,8 +107,9 @@ function choices(id, options, select) {
     select(i)
   })
 }
-const kinds = {all:t('全部','All'),round3:t('第三輪','Round 3'),round2:t('第二輪','Round 2'),stale:t('引用錯位','Stale links'),cliff:t('門檻效應','Discontinuities'),reading:t('解讀差異','Readings'),control:t('對照驗證','Controls'),proposal:t('修法實驗','Proposal')}
-const matchesKind = (filter,k,i) => filter==='all' || filter===k || (filter==='round2' && i>=30 && i<53) || (filter==='round3' && i>=53)
+const kinds = {all:t('全部','All'),stale:t('引用錯位','Stale citations'),cliff:t('門檻效應','Thresholds'),reading:t('解讀差異','Readings'),control:t('對照驗證','Controls'),proposal:t('修法假設','Proposal')}
+const topics = Object.keys(kinds)
+cases.sort((a,b) => topics.indexOf(a.kind) - topics.indexOf(b.kind))
 function invoiceBand() {
   const first = invoices.indexOf(false), last = invoices.lastIndexOf(false)
   const yes = t('符合','Pass')
@@ -121,11 +122,11 @@ const empty = `<p>${t('沒有符合的結果。請換個關鍵字或篩選條件
 let kind='all'
 function renderCases() {
   const q = $('#search').value.trim().toLowerCase()
-  $('#cases').innerHTML = cases.map(({kind:k,title,body,ids,refs,archive},i) => {
-    if (!matchesKind(kind,k,i)) return ''
+  $('#cases').innerHTML = cases.map(({kind:k,title,body,ids,refs,archive}) => {
+    if (kind!=='all' && kind!==k) return ''
     const laws = refs.map(([c,n])=>`${names.get(c)} 第${n}條`)
     if (![...title,...body,...ids,...laws].join(' ').toLowerCase().includes(q)) return ''
-    return `<details id="${ids[0]}"><summary><small>${String(i+1).padStart(2,'0')}</small><span class="tag ${k}">${kinds[k]}</span><b>${pick(title)}</b><span class="law">${laws[0]}</span></summary>
+    return `<details id="${ids[0]}"><summary><span class="tag ${k}">${kinds[k]}</span><b>${pick(title)}</b><span class="law">${laws[0]}</span></summary>
       <div class="inside"><p>${pick(body)}</p>
       ${ids[0]==='invoice_gap' ? invoiceBand() : ''}
       ${archive ? `<blockquote class="archive"><a href="${archive.url}" target="_blank" rel="noopener">${t('舊版','Historical')} · ${archive.date.replace(/(....)(..)(..)/,'$1-$2-$3')} · §${archive.article} ↗</a><br>${esc(archive.quote)}</blockquote>` : ''}
@@ -134,7 +135,7 @@ function renderCases() {
       <a href="#${ids[0]}">${t('本案連結','Permalink')} #</a>　<a href="tax-lean.zip" download>${t('下載定義與證明','Source and proofs')} ↓</a></div></details>`
   }).join('') || empty
 }
-choices('#types', Object.entries(kinds).map(([k,v])=>`${v} <small>${cases.filter((c,i)=>matchesKind(k,c.kind,i)).length}</small>`), i=>{kind=Object.keys(kinds)[i]; renderCases()})
+choices('#types', topics.map(k=>`${kinds[k]} <small>${k==='all' ? cases.length : cases.filter(c=>c.kind===k).length}</small>`), i=>{kind=topics[i]; renderCases()})
 $('#search').oninput = renderCases
 renderCases()
 
@@ -196,10 +197,14 @@ choices('#scope',[t('全部','All'),t('核心法律','Core acts'),t('核心命�
 $('#lookup').oninput=()=>catalog()
 catalog()
 function navigate(id) {
-  if (id==='round2' || id==='round3' || id==='stale') {
+  if (/^round[23]$/.test(id)) {
+    history.replaceState(null, '', '#results')
+    id='results'
+  }
+  if (topics.includes(id)) {
     $('#search').value=''
-    $('#types').children[Object.keys(kinds).indexOf(id)].click()
-    $('#results').scrollIntoView()
+    $('#types').children[topics.indexOf(id)].click()
+    $('#results h3').scrollIntoView()
     return
   }
   if (cases.some(c=>c.ids[0]===id) && !document.getElementById(id)) {$('#search').value=''; $('#types button').click()}
