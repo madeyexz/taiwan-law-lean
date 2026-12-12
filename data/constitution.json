@@ -2327,10 +2327,6 @@
       {
        "article": 28,
        "kind": "override"
-      },
-      {
-       "article": 29,
-       "kind": "override"
       }
      ]
     },
@@ -2470,10 +2466,6 @@
      "refs": [
       {
        "article": 28,
-       "kind": "override"
-      },
-      {
-       "article": 29,
        "kind": "override"
       }
      ]
