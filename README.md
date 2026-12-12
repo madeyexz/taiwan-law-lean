@@ -1,12 +1,39 @@
 # Taiwan Constitution Lean Formalisation Project
 
 The Constitution of the Republic of China (Taiwan) in Lean 4: the 1947 text, all 5 versions of the
-Temporary Provisions (1948–1972), and all 7 versions of the Additional Articles (1991–2005), with
-**270 statements** about the text that the Lean kernel checks. A website shows which articles
-apply, change, or stop applying on any date.
+Temporary Provisions (1948–1972), all 7 versions of the Additional Articles (1991–2005), and the
+holdings of all 813 interpretations of the Grand Justices (1949–2021), with **297 statements**
+that the Lean kernel checks. A website shows which articles apply, change, or stop applying on
+any date.
 
-It also checks every law and regulation in force in Taiwan for references that point at nothing:
-868 faults confirmed by a second reading, 600 of them proved in Lean.
+It also has a Lean model of how the articles of ordinary laws are divided and cited. Lean reads
+the text of the Laws & Regulations Database with its own parser and proves 1,531 candidate faults
+from that text. An AI model read each candidate again and confirmed 868 of them.
+
+## What each tool does
+
+| Part | Finds the problem | Decides if it is real | What Lean does |
+| --- | --- | --- | --- |
+| Constitution and its 12 later versions, 270 statements | A Lean model and rules that I wrote from the text | The record (interpretations, news) | 21 statements are proved for every date or every vote count. 2 are proved for every state of one office holder. 247 are computed by the kernel from the stored text, which is a lookup. |
+| Interpretations No. 1 to 813, 27 statements | Lean reads the articles that each holding names (`cites`) | The holdings | Every citation is checked against the text model. Five interpretations (No. 85, 419, 470, 499, 541) are rules that quote their holdings. 8 statements are proved for every date or every size of assembly. The other 808 are text and citations only: their meaning is not modelled. |
+| Statutes, structural faults (600 confirmed) | Python script | Second reading by an AI model | Lean has the text of the cited articles and reads paragraphs, items and sub-items with its own parser. Each fault is proved from that text. The script still decides what the citing sentence points at. |
+| Statutes, circular definitions (9), mentions of repealed laws (244), missing words (15) | Python script | Second reading by an AI model | Each one is a theorem about the text of the citing article. |
+| Health insurance rule books (39 confirmed) | Python script | Second reading by an AI model | The kernel recomputes each fault from the lists that the script writes. The sources are PDF, and Lean does not read them. |
+| Two kinds of reference | Definitions that I wrote | Secondary sources | 6 theorems about the definitions. The classifications are data. |
+
+Limits that stay:
+
+- A Python script can compute everything that `decide` proves. What Lean adds is theorems for
+  every case (every date, every vote count, every law, every location), a second parser that is
+  proved to agree with the script on 750 articles, and a small kernel that checks all of it.
+- Lean does not decide that a fault is real. The second reading does, and it is an AI model.
+- Judgments of the Constitutional Court (from 2022) and decisions of other courts are not in the
+  model. The reasons (理由書) of the interpretations are not stored.
+- Precedents (判例) are not in the model. The precedent system ended on 4 July 2019 (Court
+  Organization Act, Article 57-1): precedents with no full judgment text stopped applying, and
+  the others have the same effect as ordinary judgments.
+- The model is about text, structure and procedure. It does not model what most laws mean.
+- No lawyer reviewed the results.
 
 **Website:** https://taiwan-law-lean.ian-xiao.workers.dev/
 
@@ -21,7 +48,7 @@ the version before it in full.
 - [TaiwanLaw/Timeline.lean](TaiwanLaw/Timeline.lean): which version is in force on a date, and the
   status of each 1947 article (as written, modified, suspended). Judicial Yuan Interpretation
   No. 499 voids the 1999 amendment on 24 March 2000, and the 1997 text applies again.
-- [TaiwanLaw/Statements/](TaiwanLaw/Statements): the statements, by topic. 247 of the 270 are proved
+- [TaiwanLaw/Statements/](TaiwanLaw/Statements): the statements, by topic. 265 of the 297 are proved
   by `decide +kernel`, so the kernel evaluates them against the data and no compiled code is
   trusted; the rest use tactics such as `simp` and `omega`, or lemmas already proved.
   Text is stored as Unicode code points (`zh!"總統"`) because the kernel is slow on UTF-8 strings.
@@ -37,9 +64,25 @@ the version before it in full.
   one named to act when the president cannot act and the vice presidency is vacant, and no body
   that can confirm a justice from 1997 to 2003 on a literal reading.
 
-What Lean checks: the text in force and the references written in it. What it does not check:
-what courts say the text means. Constitutional Court interpretations are not modelled, except
-No. 499. The Chinese text is authoritative; English is the official translation where one exists.
+- [TaiwanLaw/Interpretations.lean](TaiwanLaw/Interpretations.lean): the interpretations of the
+  Grand Justices. `cites` reads the articles of the constitution that a holding names. Four
+  interpretations are rules here: No. 85 (the total of the National Assembly), No. 419 (the vice
+  president as premier), No. 470 and No. 541 (who confirms a justice before 2003). No. 499 is in
+  `Timeline.lean`.
+- [TaiwanLaw/InterpretationData.lean](TaiwanLaw/InterpretationData.lean): generated by
+  [scripts/interpretations.py](scripts/interpretations.py) from the pages of the Ministry of
+  Justice (`scripts/fetch_interpretations.sh sources/jy`). It has the 813 holdings, and a theorem
+  that Lean and the script read the same 754 citations from them.
+- [TaiwanLaw/Statements/Interpretations.lean](TaiwanLaw/Statements/Interpretations.lean): every
+  citation names an article that exists; one holding (No. 589) cites an article that was
+  suspended on that day; with No. 470 and No. 541, the days from 1997 to 2003 on which no body
+  can confirm a justice are exactly two periods, and the second one exists because the body that
+  No. 470 names could no longer meet after the amendment of 2000.
+
+What Lean checks: the text in force, the references written in it, and the rules above. What it
+does not check: whether a quote means what a rule says. Of the 813 interpretations, five are
+rules; the others are text and citations. The Chinese text is authoritative; English is the
+official translation where one exists.
 
 ## Faults in ordinary statutes
 
@@ -50,23 +93,49 @@ reference is a candidate only when every reading points at nothing: a repealed l
 deleted article, or a paragraph, item or sub-item the article does not have. It also finds
 misnumbered items and chapters, mentions of repealed laws, and terms defined by each other.
 
-- [TaiwanLaw/Statutes.lean](TaiwanLaw/Statutes.lean): the structure of a law and `fault`, the same
-  check as `check_loc` in the script.
-- [TaiwanLaw/StatuteFaults.lean](TaiwanLaw/StatuteFaults.lean): generated. The structure of each
-  cited law and one theorem per structural candidate (911), proved by `decide +kernel`.
+- [TaiwanLaw/StatuteText.lean](TaiwanLaw/StatuteText.lean): Lean reads the text. Chinese numerals,
+  the paragraphs, items and sub-items of an article, lists of definitions, clauses, and chains of
+  locators such as 第二十三條第二項. It is written separately from the script.
+- [TaiwanLaw/StatuteNumerals.lean](TaiwanLaw/StatuteNumerals.lean): reading a numeral gives back
+  the number, for every number below 10,000.
+- [TaiwanLaw/Statutes.lean](TaiwanLaw/Statutes.lean): a law, the locations a reference can point
+  at, and `fault`. `proved_sound`, `fault_art_none_iff` and `fault_para_iff` say what a proved
+  fault means for every law and every location.
+- [TaiwanLaw/StatuteFaults/](TaiwanLaw/StatuteFaults): generated. `Data.lean` has the text of 750
+  articles as the database prints them (218,175 characters). `Part1.lean` to `Part4.lean` have
+  560 theorems that Lean and the script read the same structure from each law, and one theorem
+  for each of 1,531 candidates, all proved by `decide +kernel`.
 - [scripts/statutes_review.py](scripts/statutes_review.py): writes dossiers for a second reading
   and merges the verdicts into `data/statutes/reviews.json`.
 
 The database prints the newest text of each law, including amendments not yet in force; the script
 reads `LawEffectiveNote` and skips those articles, and laws not yet in force at all.
 
-Of 1,546 candidates, the second reading (by an AI model, not a lawyer) confirmed 868; Lean also
-proves 600 of these. Of the 600, 364 use the structure of the cited article, 204 use only the fact
-that the cited law is repealed, and 32 use only numbers in the citing text (前項 in paragraph 1, a
-skipped item number). The same script parses the data Lean reads, so Lean cannot catch a parsing
-error. A Lean proof holds for the readings the script gives it: 311 rejected
-candidates are proved too, because the script chose the wrong law or the database split an item
-into two lines.
+Of 1,546 candidates, the second reading (by an AI model, not a lawyer) confirmed 868, and Lean
+proves each of the 868 from the text. Of the 600 structural faults, 364 use the structure of the
+cited article, 204 use only the fact that the cited law is repealed, and 32 use only the citing
+article (前項 in paragraph 1, a skipped item number).
+
+What a theorem says, by kind:
+
+- Structure: every reading of the reference fails on the text of the cited law, and the first
+  reading fails in the stated way. The readings come from the script; Lean does not read the
+  citing sentence.
+- Circular definition: Lean reads the list of definitions of the law, and each of two terms is in
+  the words that define the other. `circular_no_order` proves, for every list of definitions,
+  that such terms cannot be put in an order in which each is defined by earlier terms only.
+- Mention of a repealed law: the database marks the law as repealed, and a clause of the article
+  has its name and no transitional word (修正前, 仍適用, 自…施行). Lean does not check that the
+  name is not part of a longer name.
+- Missing word: the text in the article is not a chain of locators, and it becomes one when one
+  character is put in or changed.
+
+A proof holds for the readings and the words it is given: 663 rejected candidates are proved too,
+because the script chose the wrong law, the database split an item into two lines, or the words
+are true and not a fault (terms that use each other without harm, a repealed law named on
+purpose). The 15 candidates with no theorem are circular definitions that are not in a list.
+As a test, I gave Lean 12 false statements of these kinds (a paragraph that exists, a wrong kind
+of fault, a wrong structure for a text, a term that is not defined), and it rejected each one.
 
 ## Faults in the rule books of the National Health Insurance
 

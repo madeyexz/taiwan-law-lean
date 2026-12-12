@@ -130,7 +130,24 @@ section { scroll-margin-top: 72px; }
 .sf code { display: block; font: 11px/1.5 var(--mono); color: #9a968b; margin-top: 4px; overflow-wrap: anywhere; }
 #sf-more, #nhi-more { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 6px 14px; cursor: pointer; font: 13px var(--sans); }
 .about h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--text); }
+.about h3.f { font: 500 21px/1.35 var(--serif); color: var(--text); text-transform: none; letter-spacing: 0; margin: 38px 0 10px; }
+.about .tw { overflow-x: auto; }
+.about table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13px; margin: 6px 0 14px; }
+.about th, .about td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 7px 14px 7px 0; }
+.about th { color: var(--dim); font-weight: 500; }
 @media (max-width: 720px) {
+  .about table, .about tbody, .about tr, .about td { display: block; min-width: 0; }
+  .about tr:first-child { display: none; }
+  .about tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .about td { border: 0; padding: 2px 0; }
+  .about td:first-child { color: var(--text); font-weight: 500; }
+  .about td:not(:first-child):not([colspan])::before { color: var(--dim); }
+  .about .lang-zh td:nth-child(2):not([colspan])::before { content: "找出問題："; }
+  .about .lang-zh td:nth-child(3)::before { content: "判斷是否成立："; }
+  .about .lang-zh td:nth-child(4)::before { content: "Lean："; }
+  .about .lang-en td:nth-child(2):not([colspan])::before { content: "Finds the problem: "; }
+  .about .lang-en td:nth-child(3)::before { content: "Decides if it is real: "; }
+  .about .lang-en td:nth-child(4)::before { content: "Lean: "; }
   header.top, main { padding-left: 16px; padding-right: 16px; }
   header.top { flex-wrap: wrap; gap: 4px 16px; padding-top: 10px; padding-bottom: 10px; }
   nav { margin-left: 0; flex-wrap: wrap; gap: 4px 14px; }
@@ -186,6 +203,10 @@ section { scroll-margin-top: 72px; }
     </table></div>
     <p>結果：1999 年 2 月 1 日，國民大會同意的翁岳生、城仲模、黃越欽、謝在全、賴英照就職。2002 年 6 月，立法院同意賴英照再任大法官（<a href="https://cons.judicial.gov.tw/history.aspx?fid=12" target="_blank" rel="noopener">憲法法庭大事紀</a>）。</p>
 
+    <p><span class="tag lean">Lean 證明</span>把釋字第 470 號和第 541 號寫成規則以後，從 1997 年 7 月 21 日到 2003 年，沒有機關能同意大法官的日子恰好是兩段。第一段到釋字第 470 號公布的前一天（1998 年 11 月 26 日）為止。第二段從 2000 年 4 月 25 日到 2002 年 4 月 3 日：釋字第 470 號指定國民大會，但 2000 年的修憲規定，國民大會只在修憲、領土變更或彈劾時才選出，所以解釋指定的機關無法為同意權集會。這個陳述對期間內的每一天成立。</p>
+    <p><span class="tag hist">史料</span>釋字第 541 號的理由書寫了同一件事：「國民大會已無司法院院長、副院長及大法官之同意任命權，國民大會代表亦無從為此而選舉與集會」。</p>
+    <p class="refs"><a class="go" onclick="findStmt('justices_days_without_a_body')">justices_days_without_a_body</a> · <a class="go" onclick="findStmt('justices_470_cannot_work_after_2000')">justices_470_cannot_work_after_2000</a> · <a class="go" onclick="findStmt('holding_470')">holding_470</a> · <a class="go" onclick="goDate('2000-04-25')">2000-04-25</a></p>
+
     <h3 class="f">總統不能視事而副總統缺位時，憲法沒有指定任何人</h3>
     <p><span class="tag lean">Lean 證明</span>第 49 條處理四種情況：總統缺位、總統副總統均缺位、總統不能視事、總統副總統均不能視事。它沒有處理「一個缺位、一個不能視事」的組合。總統、副總統、行政院院長三人各有三種狀態，共 27 種組合，其中 10 種沒有人可以代行總統職權。即使由行政院副院長代理院長，仍有 8 種沒有人。「總統不能視事、副總統缺位」這個組合，不管行政院院長的狀態如何，都沒有人可以代行。</p>
     <p class="refs"><a class="go" onclick="findStmt('acting_literal_gaps')">acting_literal_gaps</a> · <a class="go" onclick="findStmt('acting_chain_gaps')">acting_chain_gaps</a> · <a class="go" onclick="findStmt('unable_and_vacant_gap')">unable_and_vacant_gap</a> · <a class="go" onclick="openArticle(49)">第 49 條</a></p>
@@ -210,6 +231,9 @@ section { scroll-margin-top: 72px; }
       <li>1997 年和 1999 年的條文，只允許立法院以內亂或外患罪彈劾總統（<a class="go" onclick="findStmt('impeach_treason_only')">impeach_treason_only</a>）。</li>
       <li>每一天都有修憲的途徑，沒有一天「沒人能修」（<a class="go" onclick="findStmt('amendment_every_day')">amendment_every_day</a>）。1947 年由國民大會修憲時，至少要全體代表一半同意（<a class="go" onclick="findStmt('na_amend_half')">na_amend_half</a>）。</li>
       <li>2005 年以後，依原文適用、又提到國民大會的條文，只剩一次性的過渡規定第 175 條（<a class="go" onclick="findStmt('only_175_untouched')">only_175_untouched</a>）。</li>
+      <li>釋字第 589 號（2005 年）引用憲法第 93 條說明監察委員的任期，但當天有效的增修條文第 7 條已規定第 91 條至第 93 條停止適用。813 號解釋文的 754 處引用中，這是唯一引用已停止適用條文的一處（<a class="go" onclick="findStmt('citation_of_suspended_article')">citation_of_suspended_article</a>）。</li>
+      <li>釋字第 85 號（1960 年）：以應選名額 3,045 人計算，1954 年實際報到的 1,578 位代表不到三分之二，無法修憲；依第 85 號的算法就可以。對任何規模的國民大會都成立（<a class="go" onclick="findStmt('amendment_needs_two_thirds_able')">amendment_needs_two_thirds_able</a>、<a class="go" onclick="findStmt('amendment_with_85_always_possible')">amendment_with_85_always_possible</a>）。</li>
+      <li>釋字第 419 號（1996 年）：同一人兼任副總統和行政院院長時，沒有任何組合是由行政院院長代行總統職權（<a class="go" onclick="findStmt('same_person_premier_never_acts')">same_person_premier_never_acts</a>）。</li>
       <li>引用檢查也抓到了建模錯誤：1992 年的規則原本引用了已經停止適用的第 91 條（<a class="go" onclick="findStmt('rules_cite_text_in_force')">rules_cite_text_in_force</a>）。</li>
     </ul>
 
@@ -219,7 +243,7 @@ section { scroll-margin-top: 72px; }
       <tr><td><a href="https://leanvidhan.kuber.studio/" target="_blank" rel="noopener">印度 Leanvidhan</a>（2026-05）</td><td>憲法和 106 次修正，另有 802 部法律</td><td>官方印本有 23 條和修正紀錄不符；2,328 處引用過時或錯誤，其中 37 處由 Lean 證明，其餘由程式或閱讀找到</td></tr>
       <tr><td><a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">美國 Lexifina</a>（2026-12）</td><td>聯邦法律 302,443 節</td><td>2,365 個邏輯錯誤（數字或規則互相衝突、循環定義），由兩次閱讀確認；Lean 另外證明 26,186 個結構錯誤，例如引用不存在的條文</td></tr>
       <tr><td><a href="https://lexifina.com/blog/proving-godels-loophole-in-lean" target="_blank" rel="noopener">美國：哥德爾漏洞</a>（2026-12）</td><td>1947 年 12 月的美國憲法</td><td>合法走向獨裁「理論上可能，但極不可能」：每一條路線都要先廢除參議院冗長辯論規則，並掌握 36 個州議會</td></tr>
-      <tr><td>本計畫</td><td>中華民國憲法 1947 到 2005 年所有版本，另有 1,019 部法律和 7,220 部命令</td><td>憲法：一個空白經大法官確認，一個空白曾經打開約 6 年 10 個月。一般法規：868 個錯誤經第二次閱讀確認，其中 600 個由 Lean 證明</td></tr>
+      <tr><td>本計畫</td><td>中華民國憲法 1947 到 2005 年所有版本、813 號大法官解釋，另有 1,019 部法律和 7,220 部命令</td><td>憲法：一個空白經大法官確認，一個空白曾經打開約 6 年 10 個月。大法官解釋：加上釋字第 470 號和第 541 號以後，第一個空白仍有兩段期間。一般法規：Python 程式找出候選，Lean 從條文原文證明，AI 第二次閱讀確認 868 個錯誤</td></tr>
     </table></div>
     <p>Lean 能證明「條文在哪些情況下沒有寫」，但不能判斷法院會怎麼解讀。大量的錯誤出現在數十萬條一般法律之間的引用。憲法很短，又經過很多人反覆閱讀，所以空白很少，而且都出現在新舊版本交替的時候。這些空白也不是讓少數人奪權的後門：要利用修憲程序，必須先掌握超級多數，而這個門檻本身就是防線。程序規則的限制見<a class="go" href="#about">說明</a>。</p>
   </div>
@@ -241,6 +265,10 @@ section { scroll-margin-top: 72px; }
       <tr><td>Return to Article 79 of the 1947 text, with the consent passing to the National Assembly</td><td>National Assembly</td><td>Dissent of Justices Chen Chi-nan and Vincent Sze in No. 470 (as a fallback for an urgent case; their first answer is that the amending body must act)</td></tr>
     </table></div>
     <p>The result: on 1 February 1999, Weng Yueh-sheng, Cheng Chung-mo, Hwang Tueh-chin, Hsieh Tsay-chuan and Lai In-jaw took office with the National Assembly's consent. In June 2002 the Legislative Yuan confirmed Lai In-jaw as a justice again (<a href="https://cons.judicial.gov.tw/history.aspx?fid=12" target="_blank" rel="noopener">Constitutional Court chronology</a>).</p>
+
+    <p><span class="tag lean">Lean proves</span>With No. 470 and No. 541 written as rules, the days from 21 July 1997 until 2003 on which no body can confirm a justice are exactly two periods. The first ends on the day before No. 470 (26 November 1998). The second is from 25 April 2000 until 3 April 2002: No. 470 names the National Assembly, but the amendment of 2000 elects a National Assembly only for an amendment, a change of territory or an impeachment, so the body that the interpretation names cannot meet for a vote of consent. The statement holds for every day of the period.</p>
+    <p><span class="tag hist">Record</span>The reasons of No. 541 say the same: the National Assembly no longer has the power to confirm, and its delegates cannot be elected or meet for this purpose (國民大會代表亦無從為此而選舉與集會).</p>
+    <p class="refs"><a class="go" onclick="findStmt('justices_days_without_a_body')">justices_days_without_a_body</a> · <a class="go" onclick="findStmt('justices_470_cannot_work_after_2000')">justices_470_cannot_work_after_2000</a> · <a class="go" onclick="findStmt('holding_470')">holding_470</a> · <a class="go" onclick="goDate('2000-04-25')">2000-04-25</a></p>
 
     <h3 class="f">If the president cannot act and the vice presidency is vacant, the text names nobody</h3>
     <p><span class="tag lean">Lean proves</span>Article 49 covers four cases: the presidency vacant, both offices vacant, the president unable to act, and both unable to act. It does not cover one office vacant and the other unable. With three states each for the president, the vice president and the premier, there are 27 combinations, and in 10 of them nobody may act as president. Even if the vice premier stands in for the premier, 8 remain. When the president cannot act and the vice presidency is vacant, nobody may act, whatever the premier's state.</p>
@@ -266,6 +294,9 @@ section { scroll-margin-top: 72px; }
       <li>The 1997 and 1999 texts let the Legislative Yuan impeach the president only for insurrection or treason (<a class="go" onclick="findStmt('impeach_treason_only')">impeach_treason_only</a>).</li>
       <li>On every day there is a way to amend the constitution (<a class="go" onclick="findStmt('amendment_every_day')">amendment_every_day</a>). An amendment by the 1947 National Assembly needs yes votes from at least half of all delegates (<a class="go" onclick="findStmt('na_amend_half')">na_amend_half</a>).</li>
       <li>Since 2005, the only article that applies as written and still mentions the National Assembly is Article 175, a one-time transitional rule (<a class="go" onclick="findStmt('only_175_untouched')">only_175_untouched</a>).</li>
+      <li>Interpretation No. 589 (2005) cites Article 93 for the term of the members of the Control Yuan, but Additional Article 7 in force on that day says that Articles 91 to 93 stop applying. Of the 754 citations in the 813 holdings, this is the only one of a suspended article (<a class="go" onclick="findStmt('citation_of_suspended_article')">citation_of_suspended_article</a>).</li>
+      <li>Interpretation No. 85 (1960): counted against 3,045 seats, the 1,578 delegates who reported in 1954 are fewer than two thirds and cannot amend the constitution; counted as No. 85 says, they can. This holds for an assembly of any size (<a class="go" onclick="findStmt('amendment_needs_two_thirds_able')">amendment_needs_two_thirds_able</a>, <a class="go" onclick="findStmt('amendment_with_85_always_possible')">amendment_with_85_always_possible</a>).</li>
+      <li>Interpretation No. 419 (1996): when one person is vice president and premier, the premier acts for the president in no combination (<a class="go" onclick="findStmt('same_person_premier_never_acts')">same_person_premier_never_acts</a>).</li>
       <li>The quote check also caught a modelling error: the 1992 rules first cited Article 91, which was suspended (<a class="go" onclick="findStmt('rules_cite_text_in_force')">rules_cite_text_in_force</a>).</li>
     </ul>
 
@@ -275,7 +306,7 @@ section { scroll-margin-top: 72px; }
       <tr><td><a href="https://leanvidhan.kuber.studio/" target="_blank" rel="noopener">India, Leanvidhan</a> (2026-05)</td><td>Constitution and 106 amendments, plus 802 Acts</td><td>23 articles of the official print differ from the amendment record; 2,328 references out of date or broken, 37 of them proved in Lean, the rest found by script or reading</td></tr>
       <tr><td><a href="https://lexifina.com/blog/logical-errors-in-us-law" target="_blank" rel="noopener">US, Lexifina</a> (2026-12)</td><td>302,443 sections of federal law</td><td>2,365 logic errors (conflicting figures or rules, circular definitions) confirmed by a second reading; Lean also proves 26,186 structural faults, such as references to missing sections</td></tr>
       <tr><td><a href="https://lexifina.com/blog/proving-godels-loophole-in-lean" target="_blank" rel="noopener">US, Gödel's loophole</a> (2026-12)</td><td>The US Constitution of December 1947</td><td>A lawful route to dictatorship is “theoretically possible, but strongly implausible”: every route first scraps the Senate filibuster and needs 36 state legislatures</td></tr>
-      <tr><td>This project</td><td>Every version of the ROC Constitution, 1947 to 2005, plus 1,019 laws and 7,220 regulations</td><td>Constitution: one gap confirmed by the Grand Justices, one open for about 6 years and 10 months. Statutes: 868 faults confirmed by a second reading, 600 of them also proved in Lean</td></tr>
+      <tr><td>This project</td><td>Every version of the ROC Constitution, 1947 to 2005, and 813 interpretations of the Grand Justices, plus 1,019 laws and 7,220 regulations</td><td>Constitution: one gap confirmed by the Grand Justices, one open for about 6 years and 10 months. Interpretations: with No. 470 and No. 541, the first gap still has two periods. Statutes: a Python script finds candidates, Lean proves them from the text of the articles, and a second reading by an AI model confirms 868 faults</td></tr>
     </table></div>
     <p>Lean can prove where a text says nothing, but not how a court will read it. Most errors sit in the cross-references among hundreds of thousands of ordinary provisions. A constitution is short and read by many people, so its gaps are few, and they appear where one version replaces another. Nor are they back doors for a minority: using the amendment procedure takes a supermajority first, and that threshold is itself the safeguard. The limits of the procedure rules are under <a class="go" href="#about">About</a>.</p>
   </div>
@@ -285,11 +316,11 @@ section { scroll-margin-top: 72px; }
   <section class="statutes" id="statutes">
   <div class="lang-zh">
     <h2 class="big">一般法規的錯誤</h2>
-    <p class="lede">程式讀了全國法規資料庫中已施行的 1,019 部法律和 7,220 部命令，檢查約 25 萬 4 千處「第幾條第幾項第幾款」的引用。<b>868 個錯誤經第二次閱讀確認，其中 600 個另由 Lean 證明。</b>Lean 的證明只說明「依程式解析出的條文結構，這個引用指不到東西」；是否真的有問題，由第二次閱讀判斷。</p>
+    <p class="lede">程式讀了全國法規資料庫中已施行的 1,019 部法律和 7,220 部命令，檢查約 25 萬 4 千處「第幾條第幾項第幾款」的引用。<b>AI 模型把每個候選再讀一次，確認了 868 個錯誤，Lean 再從條文原文證明每一個。</b>Lean 存有被引用條文在資料庫中的原文，用自己的解析器讀出項、款、目。9 組循環定義、244 處提到已廢止法規的地方和 15 個漏字，現在也各有一個定理。引用的句子指向哪一部法規的哪一條，仍由 Python 程式判斷；錯誤是否成立，仍由 AI 閱讀判斷。詳見<a class="go" href="#about">誰做了什麼</a>。</p>
   </div>
   <div class="lang-en">
     <h2 class="big">Faults in ordinary statutes</h2>
-    <p class="lede">A program read every law (1,019) and regulation (7,220) in force in the Laws &amp; Regulations Database and checked about 254,000 references of the form “article N, paragraph P, item I”. <b>A second reading confirmed 868 faults, and Lean also proves 600 of them.</b> A Lean proof says that the reference points at nothing in the structure the program parses; the second reading decides whether that is a real fault.</p>
+    <p class="lede">A program read every law (1,019) and regulation (7,220) in force in the Laws &amp; Regulations Database and checked about 254,000 references of the form “article N, paragraph P, item I”. <b>An AI model read each candidate again and confirmed 868 faults, and Lean proves each of them from the text of the articles.</b> Lean has the text of the cited articles as the database prints it, and reads paragraphs, items and sub-items with its own parser. The 9 circular definitions, the 244 mentions of repealed laws and the 15 missing words now have a theorem each. The Python script still decides which article of which law a citing sentence points at, and the AI reading still decides that a fault is real. See <a class="go" href="#about">what each tool does</a>.</p>
   </div>
   <div class="big-num" id="sf-nums"></div>
   <div class="lang-zh">
@@ -321,11 +352,11 @@ section { scroll-margin-top: 72px; }
   <div class="tw" id="sf-kinds"></div>
   <div class="lang-zh">
     <h3 class="f">全部候選</h3>
-    <p>每一筆都連到全國法規資料庫的原文。標示 <span class="tag lean">Lean</span> 的，可以在 <code>TaiwanLaw/StatuteFaults.lean</code> 找到同名定理。被否決的候選也列出來，並附上原因。</p>
+    <p>每一筆都連到全國法規資料庫的原文。標示 <span class="tag lean">Lean</span> 的，可以在 <code>TaiwanLaw/StatuteFaults/</code> 找到同名定理。被否決的候選也列出來，並附上原因。</p>
   </div>
   <div class="lang-en">
     <h3 class="f">Every candidate</h3>
-    <p>Each links to the text in the Laws &amp; Regulations Database. Those marked <span class="tag lean">Lean</span> have a theorem of the same name in <code>TaiwanLaw/StatuteFaults.lean</code>. Rejected candidates are listed too, with the reason.</p>
+    <p>Each links to the text in the Laws &amp; Regulations Database. Those marked <span class="tag lean">Lean</span> have a theorem of the same name in <code>TaiwanLaw/StatuteFaults/</code>. Rejected candidates are listed too, with the reason.</p>
   </div>
   <div class="filters" id="sf-filters"><input id="sf-q"></div>
   <div id="sf-list"></div>
@@ -333,16 +364,16 @@ section { scroll-margin-top: 72px; }
   <div class="lang-zh">
     <h3 class="f">方法和限制</h3>
     <p><b>找候選。</b>程式把每一條拆成項、款、目，找出「第 N 條之 M」「第 N 項」「前條」「同條」「本法」「同法」等引用，判斷它指向哪一部法規。只要文字允許多種讀法（例如命令裡的「第五條」可能指命令自己，也可能指前面提到的法律），就列出所有讀法；所有讀法都指不到東西，才算候選。另外也找款目編號錯亂、章次跳號、提到已廢止的法規，以及兩個名詞互相定義。</p>
-    <p><b>Lean 證明。</b><code>TaiwanLaw/StatuteFaults.lean</code> 由程式產生，記錄被引用法規的條號、已刪除的條文、每條有幾項幾款幾目，以及每個候選的所有讀法。Lean 的 <code>fault</code> 函式和程式的檢查一樣；每個定理說「所有讀法都失敗，而且第一個讀法的失敗種類正確」，由 Lean 核心以 <code>decide</code> 驗證。確認且證明的 600 個錯誤中，364 個用到被引用條文的項、款、目結構；204 個只用到「被引用的法規已廢止」；32 個只用到引用本身的數字，例如第一項就寫「前項」，或款號跳號。Lean 的資料由同一個程式解析而來，所以 Lean 找不出解析錯誤。提到已廢止的法規、循環定義和漏字需要理解文意，所以只由閱讀確認。</p>
-    <p><b>第二次閱讀。</b>每個候選都由 AI 模型依原文和被引用條文再讀一次，判斷是真的錯誤，還是程式讀錯（例如找錯法規、把附件的項次當成條文的項）、刻意引用舊法的過渡條款，或資料不足。這不是律師的意見。同一處錯誤在條文中引用幾次就算幾筆，例如中央研究院院士選舉辦法第 5 條的三款各算一筆；去掉重複後，868 筆是 656 處。另有 3 個漏字或錯字候選（「第一百四十三之四第三項」「第二十二之四第一項」「笫三條」）是我直接判讀，沒有經過第二次閱讀。被否決的 678 筆中，有 311 筆 Lean 證明成立，但程式選錯了讀法；這說明 Lean 只能保證「在這些讀法下」沒有錯。</p>
+    <p><b>Lean 從原文證明。</b><code>TaiwanLaw/StatuteFaults/Data.lean</code> 由程式產生，存有 750 條條文在資料庫中的原文（約 21 萬 8 千字），以及每部法規的名稱、是否廢止和條號。Lean 用自己的解析器（<code>TaiwanLaw/StatuteText.lean</code>）讀中文數字，並把每一條拆成項、款、目。這個解析器和 Python 程式分開寫；560 個定理證明兩者對每一部法規讀出的結構相同，所以任何一個讀錯，定理就不成立。</p><p><b>每個定理說什麼。</b>結構錯誤：引用的所有讀法在被引用法規的原文上都失敗，而且第一個讀法的失敗種類正確。循環定義：Lean 從定義清單讀出兩個名詞，各自的定義都用到對方。提到已廢止的法規：資料庫標示該法規已廢止，而且條文有一個子句寫了它的名稱，又沒有「修正前」「仍適用」等過渡用語。漏字：條文中的那段文字不是合法的條、項、款寫法，補上或改掉一個字就是。確認的 600 個結構錯誤中，364 個用到被引用條文的項、款、目；204 個只用到「被引用的法規已廢止」；32 個只用到引用條文本身，例如第一項就寫「前項」，或款號跳號。</p><p><b>對所有情況成立的定理。</b>中文數字從 0 到 9,999 都讀得對。互相定義的名詞，無法排出「每個名詞只用前面的名詞定義」的順序。對條的引用沒有錯誤，恰好等於「法規有效、條號存在、條文未刪除」。Lean 沒有某條的原文時，不會回報錯誤。這些定理不依賴資料。</p><p><b>Lean 沒有做的事。</b>引用的句子有哪些讀法，由 Python 程式決定；Lean 沒有讀引用的句子。Lean 也不檢查名稱是否只是更長名稱的一部分。凡是 <code>decide</code> 能證明的事，Python 也能算出來；Lean 增加的是對所有情況的定理、第二個獨立的解析器，以及由一個很小的核心檢查。我另外給了 Lean 12 個故意寫錯的陳述，它全部拒絕。</p>
+    <p><b>第二次閱讀。</b>每個候選都由 AI 模型依原文和被引用條文再讀一次，判斷是真的錯誤，還是程式讀錯（例如找錯法規、把附件的項次當成條文的項）、刻意引用舊法的過渡條款，或資料不足。這不是律師的意見。同一處錯誤在條文中引用幾次就算幾筆，例如中央研究院院士選舉辦法第 5 條的三款各算一筆；去掉重複後，868 筆是 656 處。另有 3 個漏字或錯字候選（「第一百四十三之四第三項」「第二十二之四第一項」「笫三條」）是我直接判讀，沒有經過第二次閱讀。被否決的 678 筆中，有 663 筆的 Lean 定理也成立：程式選錯了讀法，或文字上的事實成立但不算錯誤（例如兩個名詞互相提到而沒有造成問題，或條文刻意提到已廢止的法規）。所以 Lean 的定理只保證文字和結構上的事實，不保證那是錯誤。其餘 15 筆是不在定義清單中的循環定義候選，沒有定理。</p>
     <p><b>沒有涵蓋的。</b>數字互相衝突（例如兩條規定不同的期限）和規則互相矛盾，需要理解條文的意思，本計畫沒有系統地找。資料庫的換行偶爾把一款拆成兩項，或把兩項併成一行。程式略過句號之後的「前項」「前款」，閱讀否決了拆行和併行的候選；牙體技術師法第 56 條等 6 筆是對照英文版或文意後否決的，但仍可能留下少數格式造成的誤判。</p>
     <p><b>尚未施行的條文。</b>資料庫印出的是最新條文，包括施行日期還沒到或「由行政院定之」的修正。程式依每部法規的施行日期說明，略過這些條文；整部尚未施行的 10 部法律和 31 部命令都不檢查。</p>
   </div>
   <div class="lang-en">
     <h3 class="f">Method and limits</h3>
     <p><b>Candidates.</b> The program splits each article into paragraphs, items and sub-items, finds references such as “Article N-M”, “paragraph N”, “the preceding article”, “this Act” and “the same Act”, and works out which law each points at. When the words allow more than one reading (a bare “Article 5” in a regulation may be its own article or one of a law named earlier), it lists every reading, and a reference is a candidate only when every reading points at nothing. It also finds misnumbered items and chapters, mentions of repealed laws, and pairs of terms defined by each other.</p>
-    <p><b>Lean.</b> The program writes <code>TaiwanLaw/StatuteFaults.lean</code>: the article numbers of each cited law, its deleted articles, the paragraphs, items and sub-items of each cited article, and every reading of each candidate. The Lean function <code>fault</code> does the same check as the program; each theorem says that every reading fails and the first fails in the stated way, and the Lean kernel verifies it with <code>decide</code>. Of the 600 confirmed and proved faults, 364 use the paragraphs, items and sub-items of the cited article; 204 use only the fact that the cited law is repealed; 32 use only the numbers in the reference itself, such as “the preceding paragraph” written in paragraph 1, or a skipped item number. The program that finds the faults also parses the data Lean reads, so Lean cannot catch a parsing error. Mentions of repealed laws, circular definitions and missing words depend on meaning, so only the reading confirms them.</p>
-    <p><b>Second reading.</b> An AI model read each candidate with the citing and cited text and decided whether it is a real fault, a misreading by the program (the wrong law, an item of an attachment), a deliberate reference in a transitional clause, or undecidable from the text. This is not a lawyer's opinion. A fault counts once for each reference to it, so the three items of Article 5 of the Academia Sinica academician election rules count three times; without repeats, the 868 are 656 places. Three missing-word candidates (第一百四十三之四第三項, 第二十二之四第一項, 笫三條) I judged myself, without the second reading. Of the 678 rejected, Lean proves 311: the program chose the wrong readings, which shows that a Lean proof holds only for the readings it is given.</p>
+    <p><b>Lean proves from the text.</b> The program writes <code>TaiwanLaw/StatuteFaults/Data.lean</code>: the text of 750 articles as the database prints them (about 218,000 characters), and the name, the status and the article numbers of each law. Lean reads Chinese numerals and splits each article into paragraphs, items and sub-items with its own parser (<code>TaiwanLaw/StatuteText.lean</code>). The parser is written separately from the Python program; 560 theorems prove that the two read the same structure from each law, so an error in one of them shows as a theorem that does not hold.</p><p><b>What each theorem says.</b> Structure: every reading of the reference fails on the text of the cited law, and the first reading fails in the stated way. Circular definition: Lean reads two terms from the list of definitions, and each is in the words that define the other. Mention of a repealed law: the database marks the law as repealed, and a clause of the article has its name and no transitional word (修正前, 仍適用). Missing word: the text in the article is not a chain of locators, and it becomes one when one character is put in or changed. Of the 600 confirmed structural faults, 364 use the paragraphs, items and sub-items of the cited article; 204 use only the fact that the cited law is repealed; 32 use only the citing article, such as “the preceding paragraph” written in paragraph 1, or a skipped item number.</p><p><b>Theorems for every case.</b> Chinese numerals from 0 to 9,999 are read correctly. Terms that define each other cannot be put in an order in which each term is defined by earlier terms only. A reference to an article has no fault exactly when the law is in force, the article number exists, and the article is not deleted. When Lean has no text of an article, it reports no fault. These theorems do not depend on the data.</p><p><b>What Lean does not do.</b> The Python program decides which readings a citing sentence has; Lean does not read the citing sentence. Lean does not check that a name is not part of a longer name. A Python script can compute everything that <code>decide</code> proves; what Lean adds is the theorems for every case, a second parser, and a check by a small kernel. As a test, I gave Lean 12 false statements, and it rejected each one.</p>
+    <p><b>Second reading.</b> An AI model read each candidate with the citing and cited text and decided whether it is a real fault, a misreading by the program (the wrong law, an item of an attachment), a deliberate reference in a transitional clause, or undecidable from the text. This is not a lawyer's opinion. A fault counts once for each reference to it, so the three items of Article 5 of the Academia Sinica academician election rules count three times; without repeats, the 868 are 656 places. Three missing-word candidates (第一百四十三之四第三項, 第二十二之四第一項, 笫三條) I judged myself, without the second reading. Of the 678 rejected, 663 have a Lean theorem that holds too: the program chose the wrong readings, or the fact about the text is true and is not a fault (two terms that use each other without harm, a repealed law named on purpose). A Lean theorem is a fact about text and structure; it does not say that the fact is a fault. The other 15 are circular-definition candidates outside a list of definitions, and have no theorem.</p>
     <p><b>Not covered.</b> Conflicting numbers (two articles setting different deadlines) and contradictory rules depend on meaning; this project does not search for them systematically. Line breaks in the database sometimes split one item into two paragraphs or join two paragraphs into one line. The program skips “the preceding paragraph” after a full stop in the same line, and the reading rejected split and joined lines, six of them (such as Article 56 of the Dental Technicians Act) after comparing the English text or the meaning, but a few formatting artefacts may remain.</p>
     <p><b>Text not yet in force.</b> The database prints the newest text, including amendments whose effective date has not come or is left to the Executive Yuan. The program reads each law's effective-date note and skips those articles; 10 laws and 31 regulations not yet in force at all are not checked.</p>
   </div>
@@ -421,7 +452,7 @@ section { scroll-margin-top: 72px; }
   <section class="statutes" id="refs">
   <div class="lang-zh">
     <h2 class="big">要件準用和效果準用</h2>
-    <p class="lede">法條常常不自己寫出結果，而是寫「準用」或「依關於…之規定」。學說把這種引用分成兩種。<b>構成要件準用</b>（Rechtsgrundverweisung）：事實也必須符合被引用規定的要件。<b>法律效果準用</b>（Rechtsfolgenverweisung）：本條的要件已經足夠，只借用被引用規定的效果。<b>本計畫的檢查程式不區分這兩種，而且 Lean 證明：只看文字不可能區分。</b></p>
+    <p class="lede">法條常常不自己寫出結果，而是寫「準用」或「依關於…之規定」。學說把這種引用分成兩種。<b>構成要件準用</b>（Rechtsgrundverweisung）：事實也必須符合被引用規定的要件。<b>法律效果準用</b>（Rechtsfolgenverweisung）：本條的要件已經足夠，只借用被引用規定的效果。<b>本計畫的檢查程式不區分這兩種。依文獻記錄的分類，Lean 證明：只看文字的規則不可能區分。</b>這個證明很短：有兩條規定用語相同，分類卻不同。</p>
     <div class="tw"><table>
       <tr><th>條文</th><th>文字</th><th>分類</th><th>來源</th></tr>
       <tr><td>民法第 197 條第 2 項</td><td>依關於不當得利之規定</td><td>要件準用</td><td>最高法院 110 年度台上字第 3048 號、106 年度台上字第 1062 號</td></tr>
@@ -436,7 +467,7 @@ section { scroll-margin-top: 72px; }
   </div>
   <div class="lang-en">
     <h2 class="big">References to elements and to consequences</h2>
-    <p class="lede">A provision often does not state its own result. It says that other rules apply (準用, 依關於…之規定). Doctrine separates two kinds. <b>Reference to the elements</b> (構成要件準用, Rechtsgrundverweisung): the facts must also meet the elements of the rules referred to. <b>Reference to the consequences</b> (法律效果準用, Rechtsfolgenverweisung): the elements of the provision itself are sufficient, and only the consequences come from the other rules. <b>The checkers of this project do not separate the two kinds, and Lean proves that no rule that reads only the words can.</b></p>
+    <p class="lede">A provision often does not state its own result. It says that other rules apply (準用, 依關於…之規定). Doctrine separates two kinds. <b>Reference to the elements</b> (構成要件準用, Rechtsgrundverweisung): the facts must also meet the elements of the rules referred to. <b>Reference to the consequences</b> (法律效果準用, Rechtsfolgenverweisung): the elements of the provision itself are sufficient, and only the consequences come from the other rules. <b>The checkers of this project do not separate the two kinds. From the classifications that the sources record, Lean proves that no rule that reads only the words can.</b> The proof is short: two provisions have the same words and different kinds.</p>
     <div class="tw"><table>
       <tr><th>Provision</th><th>Words</th><th>Kind</th><th>Source</th></tr>
       <tr><td>Civil Code, Art. 197 para. 2</td><td>依關於不當得利之規定</td><td>Elements</td><td>Supreme Court, 110 Tai-Shang 3048 and 106 Tai-Shang 1062</td></tr>
@@ -460,22 +491,50 @@ section { scroll-margin-top: 72px; }
 
   <section class="about" id="about">
   <div class="lang-zh">
-    <h2>運作方式</h2>
+    <h2>誰做了什麼</h2>
+    <p><b>Lean 的模型現在有三個部分：</b>憲法和它的所有增修版本、813 號大法官解釋的解釋文，以及一般法規的條文結構和引用。健保給付規定只有重算。下表寫明每一部分由誰找出問題、由誰判斷、Lean 做了什麼。</p>
+    <div class="tw"><table>
+      <tr><th>部分</th><th>誰找出問題</th><th>誰判斷是否成立</th><th>Lean 做了什麼</th></tr>
+      <tr><td>憲法、5 個版本的臨時條款、7 個版本的增修條文（270 則陳述）</td><td>我依條文寫的 Lean 模型和程序規則</td><td>史料（大法官解釋、官方紀錄、新聞）</td><td>21 則對每一天或每種票數證明；2 則對行政院院長的每種狀態證明；247 則由核心依儲存的條文計算，等於查表</td></tr>
+      <tr><td>大法官解釋第 1 到 813 號（27 則陳述）</td><td>Lean 從解釋文讀出引用的憲法條文</td><td>解釋文</td><td>754 處引用逐一對照條文模型。釋字第 85、419、470、499、541 號寫成規則，每條規則引用解釋文。8 則對每一天或每種規模的國民大會證明。其餘 808 號只有文字和引用，沒有把意思寫成規則</td></tr>
+      <tr><td>一般法規：結構錯誤（確認 600 個）</td><td>Python 程式</td><td>AI 模型的第二次閱讀</td><td>Lean 存有被引用條文的原文，用自己的解析器讀出項、款、目，再從原文證明每一筆。引用的句子指向哪裡，仍由程式判斷</td></tr>
+      <tr><td>一般法規：循環定義（9 組）、提到已廢止的法規（244 個）、漏字（15 個）</td><td>Python 程式</td><td>AI 模型的第二次閱讀</td><td>每一筆都是關於條文原文的定理</td></tr>
+      <tr><td>健保給付規定（確認 39 個）</td><td>Python 程式</td><td>AI 模型的第二次閱讀</td><td>核心依程式產生的清單，重算每一筆。來源是 PDF，Lean 沒有讀原文</td></tr>
+      <tr><td>兩種準用</td><td>我寫的定義</td><td>二手文獻</td><td>6 個關於定義的定理；分類本身是資料</td></tr>
+      <tr><td>憲法法庭判決（2022 年起）、一般法院的判決和判例</td><td colspan="3">沒有納入模型</td></tr>
+    </table></div>
+    <p><b>仍然存在的限制。</b>凡是 <code>decide</code> 能證明的事，Python 也能算出來。Lean 增加的是對所有情況的定理（每一天、每種票數、每一部法規）、一個和程式分開寫並證明結果相同的解析器，以及由一個很小的核心檢查。Lean 不判斷錯誤是否成立。模型處理文字、結構和程序，沒有處理大多數法律的意思。沒有律師審閱過這些結果。</p>
+    <h3 class="f">憲法模型如何運作</h3>
     <p>臺灣從未改寫 1947 年的《中華民國憲法》。之後的文件疊在原文上面，規定哪些條文停止適用，或只部分適用：<b>動員戡亂時期臨時條款</b>（1948–1991）和<b>中華民國憲法增修條文</b>（1991–2005，共七個版本）。每個新版本都全文取代前一個版本。</p>
     <p>Lean 模型儲存了 1947 年原文、兩種文件的每個版本，以及每一條所停止適用（「停止適用」）或排除（「不適用…之規定」「不受…之限制」）的憲法條文。模型中的函式可算出任一日期有效的版本，也包括被釋字第 499 號宣告失效的 1999 年修憲：自 2000 年 3 月 24 日起，恢復適用 1997 年條文。</p>
-    <p>本頁每一則陳述都是一個 Lean 定理。其中 247 則由 Lean 核心以 <code>decide</code> 證明：Lean 依儲存的條文計算該陳述，只有為真時才接受。其餘 23 則用 <code>simp</code>、<code>omega</code> 等證明步驟，或已證明的引理。地圖上的顏色也來自同一個模型（<code>lake exe export</code>）。</p>
+    <p>本頁每一則陳述都是一個 Lean 定理。其中 265 則由 Lean 核心以 <code>decide</code> 證明：Lean 依儲存的條文計算該陳述，只有為真時才接受。這等於查表，用 Python 比對文字也能做到。其餘 32 則用 <code>simp</code>、<code>omega</code> 等證明步驟，或已證明的引理；其中 29 則對每一天、每種票數或每種規模的國民大會成立，不能用列舉算出來。地圖上的顏色也來自同一個模型（<code>lake exe export</code>）。</p>
     <p><b>程序規則。</b>修憲、總統繼任與代行、彈劾、罷免、同意權這五套程序，寫成了 Lean 規則，每個版本一套，每條規則都附上所依據的條文。Lean 檢查兩件事：引用的文字確實在該版本的有效條文中，以及增修條文中關於這些程序的段落都被規則引用。在此基礎上，標示「∀ 所有情況」的陳述對每一天、每種票數或每種缺位組合都成立，因此能找出條文的空白，例如總統不能視事而副總統缺位時，條文沒有指定代行者。</p>
-    <p><b>限制。</b>Lean 檢查條文文字和條文中寫明的引用，但不檢查法院如何解釋條文。除了釋字第 499 號，大法官解釋和憲法法庭判決都不在模型中。模型以公布日為生效日；條文中「自某年起實施」的規定，也從公布日起算入有效條文。陳述引用的是具有法律效力的中文條文。</p>
-    <p><b>資料來源。</b>1947 年原文和現行增修條文（中英文）取自法務部全國法規資料庫（law.moj.gov.tw），較早的版本取自中文維基文庫。依著作權法第 9 條，法律不得為著作權之標的。</p>
+    <p><b>大法官解釋。</b>Lean 儲存了釋字第 1 到 813 號的解釋文（約 25 萬字）。Lean 的函式從解釋文讀出「憲法第 N 條」和「憲法增修條文第 N 條」；Python 程式另外寫了同樣的讀法，Lean 證明兩者從 813 號解釋文讀出的 754 處引用完全相同。然後 Lean 對照條文模型：每一處引用的條文都存在，而且只有釋字第 589 號引用了當天已停止適用的條文。影響五套程序的解釋寫成了規則：釋字第 85 號（國民大會代表總額）、第 419 號（副總統兼任行政院院長）、第 470 號和第 541 號（2003 年以前由誰同意大法官）、第 499 號（1999 年修憲失效）。每條規則引用解釋文，Lean 檢查引用的文字確實在解釋文中。</p>
+    <p><b>限制。</b>規則是否正確表達條文或解釋文的意思，Lean 無法檢查。813 號解釋中只有 5 號寫成規則；其餘 808 號只有文字和引用。解釋的理由書沒有儲存。憲法法庭判決（2022 年起）和一般法院的判決、判例不在模型中。判例制度已在 2019 年 7 月 4 日結束（法院組織法第 57 條之 1）：沒有裁判全文的判例停止適用，其餘判例的效力和一般判決相同。模型以公布日為生效日；條文中「自某年起實施」的規定，也從公布日起算入有效條文。陳述引用的是具有法律效力的中文條文。</p>
+    <p><b>資料來源。</b>1947 年原文和現行增修條文（中英文）取自法務部全國法規資料庫（law.moj.gov.tw），較早的版本取自中文維基文庫。解釋文取自法務部主管法規查詢系統（mojlaw.moj.gov.tw）。依著作權法第 9 條，法律不得為著作權之標的。</p>
   </div>
   <div class="lang-en">
-    <h2>How it works</h2>
+    <h2>What each tool does</h2>
+    <p><b>The Lean model now has three parts:</b> the constitution and all its later versions, the holdings of 813 interpretations of the Grand Justices, and the structure and the references of ordinary laws. The health insurance rule books have a recheck only. The table says, for each part, who finds the problem, who decides, and what Lean does.</p>
+    <div class="tw"><table>
+      <tr><th>Part</th><th>Finds the problem</th><th>Decides if it is real</th><th>What Lean does</th></tr>
+      <tr><td>Constitution, 5 versions of the Temporary Provisions, 7 versions of the Additional Articles (270 statements)</td><td>A Lean model and procedure rules that I wrote from the text</td><td>The record (interpretations, official records, news)</td><td>21 statements are proved for every date or every vote count; 2 are proved for every state of the premier; 247 are computed by the kernel from the stored text, which is a lookup</td></tr>
+      <tr><td>Interpretations No. 1 to 813 (27 statements)</td><td>Lean reads the articles of the constitution that each holding names</td><td>The holdings</td><td>Each of 754 citations is checked against the text model. No. 85, 419, 470, 499 and 541 are rules, and each rule quotes its holding. 8 statements are proved for every date or every size of the National Assembly. The other 808 are text and citations only; their meaning is not a rule</td></tr>
+      <tr><td>Statutes: structural faults (600 confirmed)</td><td>Python script</td><td>Second reading by an AI model</td><td>Lean has the text of the cited articles, reads paragraphs, items and sub-items with its own parser, and proves each fault from the text. The script still decides what a citing sentence points at</td></tr>
+      <tr><td>Statutes: circular definitions (9), mentions of repealed laws (244), missing words (15)</td><td>Python script</td><td>Second reading by an AI model</td><td>Each one is a theorem about the text of the article</td></tr>
+      <tr><td>Health insurance rule books (39 confirmed)</td><td>Python script</td><td>Second reading by an AI model</td><td>The kernel recomputes each fault from the lists that the script writes. The sources are PDF, and Lean does not read them</td></tr>
+      <tr><td>Two kinds of reference</td><td>Definitions that I wrote</td><td>Secondary sources</td><td>6 theorems about the definitions; the classifications are data</td></tr>
+      <tr><td>Judgments of the Constitutional Court (from 2022), judgments and precedents of other courts</td><td colspan="3">Not in the model</td></tr>
+    </table></div>
+    <p><b>Limits that stay.</b> A Python script can compute everything that <code>decide</code> proves. What Lean adds is theorems for every case (every date, every vote count, every law), a parser that is written separately from the script and proved to give the same result, and a check by a small kernel. Lean does not decide that a fault is real. The model is about text, structure and procedure; it does not model what most laws mean. No lawyer reviewed the results.</p>
+    <h3 class="f">How the model of the constitution works</h3>
     <p>Taiwan never rewrites the 1947 Constitution of the Republic of China. Later instruments sit on top of it and say which of its articles stop applying or apply only in part: the <b>Temporary Provisions</b> (動員戡亂時期臨時條款, 1948–1991) and the <b>Additional Articles</b> (憲法增修條文, seven versions, 1991–2005). Each version replaces the one before it in full.</p>
     <p>The Lean model stores the 1947 text, every version of both instruments, and for each of their articles the 1947 articles it suspends (“停止適用”) or overrides (“不適用…之規定”, “不受…之限制”). A function computes which version is in force on any date, including the 1999 amendment that Judicial Yuan Interpretation No. 499 voided on 24 March 2000, after which the 1997 text applied again.</p>
-    <p>Each statement on this page is a Lean theorem. 247 are proved by <code>decide</code> in the Lean kernel: Lean evaluates them against the stored text and accepts them only if they are true. The other 23 use tactics such as <code>simp</code> and <code>omega</code>, or lemmas already proved. The colors on the map come from the same model (<code>lake exe export</code>).</p>
+    <p>Each statement on this page is a Lean theorem. 265 are proved by <code>decide</code> in the Lean kernel: Lean evaluates them against the stored text and accepts them only if they are true. This is a lookup, and a Python script that compares text can do it too. The other 32 use tactics such as <code>simp</code> and <code>omega</code>, or lemmas already proved; 29 of them hold for every date, every vote count or every size of the National Assembly, which no enumeration can compute. The colors on the map come from the same model (<code>lake exe export</code>).</p>
     <p><b>Procedure rules.</b> Five procedures (amendment, presidential succession, impeachment, recall, and confirmation of nominees) are Lean rules, one set per version, each citing its text. Lean checks that every quote is in the text in force and that every paragraph of the Additional Articles about these procedures is cited. Statements marked “∀ every case” then hold for every day, vote count, or combination of vacancies, which is how they find gaps, such as no one named to act when the president cannot act and the vice presidency is vacant.</p>
-    <p><b>Limits.</b> Lean checks the text and the references written in it. It does not check what courts say the text means; the Constitutional Court's interpretations are not in the model, except No. 499. Statements quote the Chinese text, which is the authoritative version.</p>
-    <p><b>Sources.</b> The 1947 text and the current Additional Articles, in Chinese and English, come from the Laws &amp; Regulations Database of the Ministry of Justice (law.moj.gov.tw). Earlier versions come from Chinese Wikisource. Laws are not protected by copyright in Taiwan (Copyright Act, Article 9).</p>
+    <p><b>Interpretations.</b> Lean stores the holdings of Interpretations No. 1 to 813 (about 250,000 characters). A Lean function reads “憲法第 N 條” and “憲法增修條文第 N 條” from each holding; a Python program does the same reading, written separately, and Lean proves that the two read the same 754 citations from the 813 holdings. Lean then checks the citations against the text model: every cited article exists, and only No. 589 cites an article that was suspended on that day. The interpretations that change the five procedures are rules: No. 85 (the total of the National Assembly), No. 419 (the vice president as premier), No. 470 and No. 541 (who confirms a justice before 2003), and No. 499 (the 1999 amendment is void). Each rule quotes its holding, and Lean checks that the quote is in the holding.</p>
+    <p><b>Limits.</b> Lean cannot check that a rule says what the text or the holding means. Of the 813 interpretations, 5 are rules; the other 808 are text and citations only. The reasons (理由書) are not stored. Judgments of the Constitutional Court (from 2022) and judgments and precedents of other courts are not in the model. The precedent system (判例) ended on 4 July 2019 (Court Organization Act, Article 57-1): precedents with no full judgment text stopped applying, and the others have the same effect as ordinary judgments. Statements quote the Chinese text, which is the authoritative version.</p>
+    <p><b>Sources.</b> The 1947 text and the current Additional Articles, in Chinese and English, come from the Laws &amp; Regulations Database of the Ministry of Justice (law.moj.gov.tw). Earlier versions come from Chinese Wikisource. The holdings come from the Ministry of Justice (mojlaw.moj.gov.tw). Laws are not protected by copyright in Taiwan (Copyright Act, Article 9).</p>
   </div>
   </section>
 </main>
@@ -743,8 +802,8 @@ function listStatements() {
 
 /* ---------- static text ---------- */
 const nAA = D.instruments.filter(i => i.kind === 'additional').length, nTP = D.instruments.filter(i => i.kind === 'temporary').length;
-document.getElementById('lede').innerHTML = ZH ? `《中華民國憲法》的每一條，以及 ${nTP} 個版本的臨時條款和 ${nAA} 次修憲自 1947 年以來如何改變它。<b>${D.statements.length} 則關於條文的陳述</b>已由 Lean 驗證。拖曳時間軸，或點選任一條文。` : `Every article of the Constitution of the Republic of China (Taiwan), and how ${nTP} versions of the Temporary Provisions and ${nAA} amendments changed it since 1947. <b>${D.statements.length} statements</b> about the text are checked in Lean. Drag the timeline or click an article.`;
-document.getElementById('st-lede').textContent = ZH ? `${D.statements.length} 個定理。每一則引用某日有效的條文，或某條的適用狀態，並由 Lean 核心依儲存的條文驗證。` : `${D.statements.length} theorems. Each one quotes the text in force on a date, or the status of an article, and the Lean kernel checks it against the stored text.`;
+document.getElementById('lede').innerHTML = ZH ? `《中華民國憲法》的每一條，以及 ${nTP} 個版本的臨時條款和 ${nAA} 次修憲自 1947 年以來如何改變它，以及 813 號大法官解釋。<b>${D.statements.length} 則陳述</b>已由 Lean 驗證。拖曳時間軸，或點選任一條文。` : `Every article of the Constitution of the Republic of China (Taiwan), and how ${nTP} versions of the Temporary Provisions and ${nAA} amendments changed it since 1947, with 813 interpretations of the Grand Justices. <b>${D.statements.length} statements</b> are checked in Lean. Drag the timeline or click an article.`;
+document.getElementById('st-lede').textContent = ZH ? `${D.statements.length} 個定理。每一則都是關於條文、程序規則或大法官解釋的陳述，由 Lean 核心依儲存的文字驗證。` : `${D.statements.length} theorems. Each one is a statement about the text, the procedure rules or the interpretations, and the Lean kernel checks it against the stored text.`;
 document.getElementById('legend').innerHTML = Object.values(ERA).map(e => `<span><i style="background:${e.c}"></i>${e.label}</span>`).join('') + `<span><i class="hollow"></i>${L('outline: suspended', '空心：停止適用')}</span>`;
 
 function fromHash() { const h = location.hash.slice(1); if (/^\d{4}-\d{2}-\d{2}$/.test(h) && day(h) !== cur) { cur = day(h); return true; } }
@@ -776,16 +835,16 @@ render();
   const N = x => x.toLocaleString('en');
   const conf = F.filter(f => f.verdict === 'confirmed'), both = conf.filter(f => f.lean);
   document.getElementById('sf-nums').innerHTML = [
-    [N(conf.length), L('faults confirmed by a second reading', '個錯誤經第二次閱讀確認')],
-    [N(both.length), L('of them also proved in Lean', '個同時由 Lean 證明')],
+    [N(conf.length), L('faults confirmed by a second reading (an AI model)', '個錯誤經 AI 第二次閱讀確認')],
+    [N(both.length), L('of them proved by Lean from the text', '個由 Lean 從條文原文證明')],
     [N(new Set(conf.map(f => f.pcode)).size), L('laws and regulations with a confirmed fault', '部法規至少有一個確認的錯誤')],
     [N(F.length), L('candidates found by the program', '個程式找到的候選')],
   ].map(([n, t]) => `<div>${n}<small>${t}</small></div>`).join('');
   const kinds = Object.keys(KIND).filter(k => F.some(f => f.kind === k));
   const cnt = (k, p) => F.filter(f => f.kind === k && p(f)).length;
   kinds.sort((a, b) => cnt(b, f => f.verdict === 'confirmed') - cnt(a, f => f.verdict === 'confirmed'));
-  document.getElementById('sf-kinds').innerHTML = `<table><tr><th>${L('Kind', '種類')}</th><th class="n">${L('Candidates', '候選')}</th><th class="n">${L('Confirmed', '確認')}</th><th class="n">${L('Confirmed and proved in Lean', '確認且 Lean 證明')}</th></tr>` +
-    kinds.map(k => `<tr><td><a class="go" onclick="sfKind('${k}')">${kl(k)}</a></td><td class="n">${N(cnt(k, () => true))}</td><td class="n">${N(cnt(k, f => f.verdict === 'confirmed'))}</td><td class="n">${KIND[k] && F.some(f => f.kind === k && f.lean) ? N(cnt(k, f => f.verdict === 'confirmed' && f.lean)) : '—'}</td></tr>`).join('') +
+  document.getElementById('sf-kinds').innerHTML = `<table><tr><th>${L('Kind', '種類')}</th><th class="n">${L('Candidates', '候選')}</th><th class="n">${L('Confirmed', '確認')}</th><th class="n">${L('Confirmed and proved from the text', '確認且 Lean 從原文證明')}</th></tr>` +
+    kinds.map(k => `<tr><td><a class="go" onclick="sfKind('${k}')">${kl(k)}</a></td><td class="n">${N(cnt(k, () => true))}</td><td class="n">${N(cnt(k, f => f.verdict === 'confirmed'))}</td><td class="n">${KIND[k] && F.some(f => f.kind === k && f.lean) ? N(cnt(k, f => f.verdict === 'confirmed' && f.lean)) : L('no theorem', '無定理')}</td></tr>`).join('') +
     `<tr><th>${L('Total', '合計')}</th><th class="n">${N(F.length)}</th><th class="n">${N(conf.length)}</th><th class="n">${N(both.length)}</th></tr></table>`;
   const q = document.getElementById('sf-q');
   q.placeholder = L('Search laws, articles or text, e.g. 民法, 個人資料保護法', '搜尋法規、條號或文字，例如 民法、個人資料保護法');
@@ -853,8 +912,8 @@ render();
   const st = F.filter(f => f.tier === 'structure'), conf = st.filter(f => f.verdict === 'confirmed');
   const cites = S.summary.lean.citations;
   document.getElementById('nhi-nums').innerHTML = [
-    [N(conf.length), L('structural faults confirmed by a second reading', '個結構錯誤經第二次閱讀確認')],
-    [N(conf.filter(f => f.lean).length), L('of them also proved in Lean', '個同時由 Lean 證明')],
+    [N(conf.length), L('structural faults confirmed by a second reading (an AI model)', '個結構錯誤經 AI 第二次閱讀確認')],
+    [N(conf.filter(f => f.lean).length), L('of them recomputed by the Lean kernel', '個由 Lean 核心重新計算')],
     [N(conf.filter(f => f.doc === 'service').length), L('of them in the notes of the fee schedule', '個在支付標準的備註')],
     [N(cites.slice(0, 6).reduce((a, c) => a + c.checked, 0)), L('different cited codes, sections and appendices compared in Lean', '個不同的被引用代碼、節次和附表由 Lean 比對')],
   ].map(([n, t]) => `<div>${n}<small>${t}</small></div>`).join('');

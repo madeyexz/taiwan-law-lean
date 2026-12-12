@@ -35,6 +35,18 @@
   "item-numbering": 15,
   "no-subitem": 14
  },
+ "lean": {
+  "articles": 750,
+  "characters": 218175,
+  "laws": 560,
+  "theorems": 1531,
+  "by_kind": {
+   "structure": 911,
+   "circular-definition": 183,
+   "mentions-repealed-law": 422,
+   "missing-word": 15
+  }
+ },
  "faults_by_level": {
   "law": {
    "mentions-repealed-law": 108,

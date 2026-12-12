@@ -5,7 +5,8 @@
   "President": "總統",
   "The five Yuan": "五院",
   "Rights, local government, policy, amendment": "人權、地方制度、基本國策、修憲",
-  "Procedures: every day, every vote": "程序：每一天、每種票數"
+  "Procedures: every day, every vote": "程序：每一天、每種票數",
+  "Interpretations of the Grand Justices": "大法官解釋"
  },
  "sections": {
   "1947: the constitution takes effect": "1947：憲法施行",
@@ -47,7 +48,12 @@
   "Recall of the president": "罷免總統",
   "Confirmation of nominees": "同意權",
   "Vacancy and inability": "缺位與不能視事",
-  "References to the National Assembly after 2005": "2005 年後仍提到國民大會的條文"
+  "References to the National Assembly after 2005": "2005 年後仍提到國民大會的條文",
+  "What the holdings cite": "解釋文引用了哪些條文",
+  "The rules quote the holdings": "規則引用的解釋文",
+  "Who confirms a justice, 1997 to 2003": "1997 到 2003 年由誰同意大法官",
+  "The total of the National Assembly (No. 85)": "國民大會代表總額（釋字第 85 號）",
+  "The vice president as premier (No. 419)": "副總統兼任行政院院長（釋字第 419 號）"
  },
  "docs": {
   "not_in_force_before_dec_1947": "憲法於 1947 年 1 月 1 日公布，但到 1947 年 12 月 25 日才施行。",
@@ -319,6 +325,33 @@
   "by_election_three_months": "1994 年起，總統、副總統均缺位時由人民補選，而第 49 條之後的第 51 條仍限制行政院院長代行不得逾三個月；條文沒有另訂補選期限。",
   "by_election_bodies": "總統、副總統均缺位時，1994 年起改由人民補選。",
   "na_mentioned_since_2005": "2005 年 6 月 10 日起，每一天仍有五條有效條文提到國民大會。",
-  "only_175_untouched": "其中四條已被增修條文部分排除。第 175 條（憲法施行之準備程序）是唯一沒有被後來條文觸及的一條。"
+  "only_175_untouched": "其中四條已被增修條文部分排除。第 175 條（憲法施行之準備程序）是唯一沒有被後來條文觸及的一條。",
+  "interpretations_complete": "Lean 儲存了 813 號解釋的解釋文，從釋字第 1 號到第 813 號，依序排列。",
+  "interpretations_in_date_order": "解釋依日期排列：從 1949 年 1 月 6 日到 2021 年 12 月 24 日。",
+  "citations_exist": "解釋文提到的每一條憲法條文都存在：是 1947 年原文的第 1 到 175 條，或是解釋當天以前公布的某個增修條文版本中的條文。",
+  "citation_counts": "813 號解釋文中，有 385 號提到憲法條文，共 754 次。",
+  "citation_of_suspended_article": "只有一號解釋文引用了當天已停止適用的原文條文。釋字第 589 號（2005 年 1 月 28 日）引用第 93 條，說明監察委員任期六年。當天有效的增修條文第 7 條自己規定了同樣的任期，並規定第 91 條至第 93 條停止適用。",
+  "citations_of_replaced_versions": "有兩號解釋文引用的增修條文條文，不在當天有效的版本中。釋字第 470 號適用 1994 年版第 4 條，這一條已被 1997 年版取代。釋字第 481 號處理依 1992 年版第 17 條制定的法律。",
+  "citations_of_procedure_articles": "解釋文提到五套程序相關條文的解釋：國民大會職權（第 27、30 條）、繼任（第 49、51 條）、行政院院長（第 55 條）、大法官（第 79 條）、彈劾（第 100 條）和修憲（第 174 條）。",
+  "rule_dates": "寫成規則的五號解釋，日期和規則使用的日期相同。",
+  "holding_85": "釋字第 85 號：國民大會代表總額，以能應召集會的代表人數計算。",
+  "holding_419": "釋字第 419 號：副總統兼任行政院院長，會影響憲法關於繼任和代行的設計。",
+  "holding_470": "釋字第 470 號：增修條文漏未規定，屬修憲之疏失；應適用 1994 年版增修條文第 4 條的程序。",
+  "holding_470_points_at_national_assembly": "釋字第 470 號所適用的 1994 年版第 4 條，把同意權交給國民大會。",
+  "holding_499": "釋字第 499 號：1999 年的修憲自解釋公布之日起失效，1997 年的條文繼續適用。",
+  "holding_541": "釋字第 541 號：增修條文未設規定；應由立法院同意。",
+  "justices_nobody_before_470": "從 1997 年 7 月 21 日到 1998 年 11 月 26 日，條文和解釋都沒有指定同意大法官的機關。",
+  "justices_470_works": "從釋字第 470 號到 2000 年 4 月 24 日，由國民大會同意，而且國民大會可以集會。在 1997 年條文、1999 年條文，以及釋字第 499 號使 1999 年條文失效之後，這一點都成立。",
+  "justices_470_cannot_work_after_2000": "從 2000 年 4 月 25 日到 2002 年 4 月 3 日，釋字第 470 號指定的仍是國民大會，但 2000 年的條文只在修憲、領土變更或彈劾時才選出國民大會。解釋指定的機關無法為同意權集會。",
+  "justices_541_works": "從釋字第 541 號到 2002 年 12 月 31 日，由立法院同意，而且立法院可以集會。",
+  "justices_days_without_a_body": "把解釋算進去以後，從 1997 年 7 月 21 日到 2003 年，沒有機關能同意大法官的日子恰好是兩段：釋字第 470 號之前，以及 2000 年條文公布後到釋字第 541 號之前。",
+  "total_rule_from_85": "從 1960 年 2 月 12 日起的每一天，總額都以能應召集會的代表人數計算。",
+  "amendment_needs_two_thirds_able": "對任何規模的國民大會和兩種總額算法都成立：能出席的代表不到總額的三分之二時，沒有任何表決能依第 174 條第 1 款修憲。",
+  "amendment_1960_by_seats": "以應選名額計算，1960 年的國民大會無法修憲：1,578 位代表不到 3,045 個名額的三分之二。",
+  "amendment_1960_with_85": "依釋字第 85 號計算，同一個國民大會可以修憲。",
+  "amendment_with_85_always_possible": "依釋字第 85 號的總額，不論國民大會多大，只要能出席的代表全部同意，就能修憲。",
+  "premier_acts_in_two_cases": "在 27 種組合中，條文讓行政院院長代行總統職權的只有兩種：總統和副總統都不能視事，或兩個職位都缺位。",
+  "same_person_premier_never_acts": "同一人兼任副總統和行政院院長時，沒有任何組合是由行政院院長代行總統職權：第 49 條指定的第二個人選消失了。",
+  "same_person_gaps": "同一人兼任副總統和行政院院長時，9 種組合中有 3 種沒有人可以代行，即使由行政院副院長代理院長也一樣。"
  }
 }

@@ -10,8 +10,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["Procedures", "Timeline", "NationalAssembly", "President", "Yuan", "Other"]
-TOPICS = {"Procedures": "Procedures: every day, every vote", "Timeline": "Which text is in force", "NationalAssembly": "National Assembly",
+FILES = ["Procedures", "Interpretations", "Timeline", "NationalAssembly", "President", "Yuan", "Other"]
+TOPICS = {"Procedures": "Procedures: every day, every vote", "Interpretations": "Interpretations of the Grand Justices", "Timeline": "Which text is in force", "NationalAssembly": "National Assembly",
           "President": "President", "Yuan": "The five Yuan", "Other": "Rights, local government, policy, amendment"}
 
 
@@ -25,7 +25,7 @@ PROC_ARTICLES = {"acting_": [49], "unable_and": [49], "vacant_and": [49], "by_el
 def date_names():
     """d1994 -> 1994-08-01, from TaiwanLaw/Timeline.lean."""
     out = {}
-    src = "".join((ROOT / f"TaiwanLaw/{f}.lean").read_text(encoding="utf-8") for f in ["Timeline", "Rules"])
+    src = "".join((ROOT / f"TaiwanLaw/{f}.lean").read_text(encoding="utf-8") for f in ["Timeline", "Rules", "Interpretations"])
     for m in re.finditer(r"def (d\w+) : Date := ⟨(\d+), (\d+), (\d+)⟩", src):
         out[m.group(1)] = f"{int(m.group(2)):04d}-{int(m.group(3)):02d}-{int(m.group(4)):02d}"
     return out
@@ -119,13 +119,13 @@ def nhi():
 
 def statutes():
     """site/statutes.js from data/statutes/ (scripts/statutes.py, statutes_review.py) and the
-    theorems in TaiwanLaw/StatuteFaults.lean."""
+    theorems in TaiwanLaw/StatuteFaults/."""
     d = ROOT / "data/statutes"
     faults = json.loads((d / "faults.json").read_text(encoding="utf-8"))
     reviews = json.loads((d / "reviews.json").read_text(encoding="utf-8"))
     summary = json.loads((d / "summary.json").read_text(encoding="utf-8"))
     lean = {m.group(1): m.group(2) for m in re.finditer(r"^theorem (\w+) : (.*) := by decide \+kernel$",
-            (ROOT / "TaiwanLaw/StatuteFaults.lean").read_text(encoding="utf-8"), re.M)}
+            "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "TaiwanLaw/StatuteFaults").glob("Part*.lean"))), re.M)}
     rows = []
     for f in faults:
         r = reviews.get(f["id"], {})

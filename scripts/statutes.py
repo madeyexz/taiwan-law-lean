@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract import cn_num  # noqa: E402
+from extract import cn_num, lean_str  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "sources/moj-statutes"
@@ -681,7 +681,7 @@ def wording_faults(i, l):
     for a in l["articles"]:
         for m in MISSING.finditer(a["raw"]):
             yield {"src": i, "art": art_label(a["key"]), "para": None, "item": None, "kind": "missing-word",
-                   "quote": a["raw"][max(0, m.start() - 12):m.end() + 6],
+                   "quote": a["raw"][max(0, m.start() - 12):m.end() + 6], "bad": m.group(0),
                    "detail": f"「{m.group(0)}」把「第」寫成「笫」" if m.group(0).startswith("笫")
                    else f"「{m.group(0)}」少了「條」字"}
 
@@ -706,13 +706,13 @@ def numbering_faults(i, l):
             if labels and labels != list(range(1, len(labels) + 1)) and not joined:
                 yield {"src": i, "art": art_label(a["key"]), "para": pi + 1, "item": None, "kind": "item-numbering",
                        "labels": labels, "detail": "款的編號是 " + "、".join(map(str, labels)),
-                       "readings": [(None, ("labels", labels))]}
+                       "readings": [(i, ("ilabels", *a["key"], pi + 1))]}
             for ii, it in enumerate(p["items"]):
                 if it["subs"] and it["subs"] != list(range(1, len(it["subs"]) + 1)):
                     yield {"src": i, "art": art_label(a["key"]), "para": pi + 1, "item": ii + 1,
                            "kind": "item-numbering", "labels": it["subs"],
                            "detail": "目的編號是 " + "、".join(map(str, it["subs"])),
-                           "readings": [(None, ("labels", it["subs"]))]}
+                           "readings": [(i, ("slabels", *a["key"], pi + 1, ii + 1))]}
     keys = [a["key"] for a in l["articles"]]
     for k, c in Counter(keys).items():
         if c > 1:
@@ -767,7 +767,7 @@ def repealed_mentions(i, l, laws, names):
                     if TRANSITION.search(clause):
                         continue
                     yield {"src": i, "art": art_label(a["key"]), "para": None, "item": None,
-                           "kind": "mentions-repealed-law", "target": j,
+                           "kind": "mentions-repealed-law", "target": j, "written": text[s:e],
                            "quote": text[max(0, s - 12):e + 8], "detail": f"《{laws[j]['name']}》已廢止"}
 
 
@@ -819,7 +819,7 @@ def main():
         if seen[f["id"]] > 1:
             f["id"] += f"-{seen[f['id']]}"
     OUT.mkdir(parents=True, exist_ok=True)
-    write_lean(faults, laws)
+    lean = write_lean(faults, laws)
     keep = ("id", "law", "level", "pcode", "art", "para", "item", "kind", "detail", "quote", "token", "target_name",
             "target_pcode", "tart", "tpara", "titem", "tsub", "kind_ref", "claimed", "actual", "labels", "term", "lean")
     rows = [{k: f[k] for k in keep if f.get(k) is not None} for f in faults]
@@ -829,7 +829,7 @@ def main():
                "regulations": sum(l["level"] == "order" for l in inforce),
                "articles": sum(len(l["articles"]) for l in inforce),
                "references": dict(nrefs), "references_checked": dict(checked),
-               "faults": dict(Counter(f["kind"] for f in rows)),
+               "faults": dict(Counter(f["kind"] for f in rows)), "lean": lean,
                "faults_by_level": {lv: dict(Counter(f["kind"] for f in rows if f["level"] == lv)) for lv in ("law", "order")}}
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
@@ -838,7 +838,8 @@ def main():
 
 # ---------------------------------------------------------------- Lean
 
-LEAN = ROOT / "TaiwanLaw/StatuteFaults.lean"
+LEAN = ROOT / "TaiwanLaw/StatuteFaults"
+LEAN_PARTS = 4  # the theorems are in this many files, which Lean checks at the same time
 KINDS = {"repealed-law": "repealedLaw", "no-article": "noArticle", "deleted-article": "deletedArticle",
          "no-paragraph": "noParagraph", "no-item": "noItem", "no-subitem": "noSubitem",
          "no-previous": "noPrevious", "item-numbering": "itemNumbering", "chapter-numbering": "chapterNumbering"}
@@ -863,35 +864,75 @@ def lean_loc(loc):
     tag, *v = loc
     if tag == "a":
         return f".art {v[0]} {v[1]} {b(v[2])}"
-    if tag in ("p", "i", "s"):
-        return {"p": ".para", "i": ".item", "s": ".sub"}[tag] + "".join(f" {x}" for x in v)
+    if tag in ("p", "i", "s", "ilabels", "slabels"):
+        return {"p": ".para", "i": ".item", "s": ".sub", "ilabels": ".itemLabels", "slabels": ".subLabels"}[tag] \
+            + "".join(f" {x}" for x in v)
     if tag == "prev":
         return f".prev {v[0]} {v[1]}"
-    if tag == "labels":
-        return f".labels [{', '.join(map(str, v[0]))}]"
     return f".chapter [{', '.join(map(tup, v[0]))}] {tup(v[1])}"
 
 
+LINE_MACRO = "zt!"
+
+
+def zh(text, macro="zh!"):
+    """A Lean `Text` literal. Control characters are written as escapes. `zt!` is the packed
+    form for the lines of an article."""
+    out = text.replace("\\", "\\\\").replace('"', '\\"')
+    return macro + '"' + "".join(c if ord(c) >= 32 else f"\\x{ord(c):02x}" for c in out) + '"'
+
+
+def raw_lines(a):
+    """The lines of an article as the database prints them, without blank lines at the end."""
+    lines = a["raw"].replace("\r\n", "\n").split("\n")
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return lines
+
+
+def good_locator(bad):
+    """第二十三第二項 -> 第二十三條第二項; 笫三條 -> 第三條."""
+    if bad.startswith("笫"):
+        return "第" + bad[1:]
+    m = re.match(rf"第{NUM}", bad)
+    return bad[:m.end()] + "條" + bad[m.end():]
+
+
 def write_lean(faults, laws):
-    """TaiwanLaw/StatuteFaults.lean: one theorem for each structural fault, and the structure of
-    the laws the theorems need."""
+    """TaiwanLaw/StatuteFaults/: the text of the articles that the proofs read (Data.lean), a
+    theorem that Lean reads the same structure from each as this script, and one theorem for each
+    fault (Part1.lean to Part4.lean)."""
     proved = [f for f in faults if f["kind"] in KINDS]
-    shapes = defaultdict(set)
+    circular = [f for f in faults if f["kind"] == "circular-definition" and f.get("def_arts")]
+    mentions = [f for f in faults if f["kind"] == "mentions-repealed-law"]
+    wording = [f for f in faults if f["kind"] == "missing-word"]
+    need = defaultdict(set)  # law index -> the articles whose text a proof reads
     for f in proved:
         for j, loc in f["readings"]:
-            if j is not None and loc[0] in ("p", "i", "s"):
-                shapes[j].add((loc[1], loc[2]))
             if j is not None:
-                shapes[j]
-    name = {j: f"law_{laws[j]['pcode']}" for j in shapes}
+                need[j]
+                if loc[0] in ("a", "p", "i", "s", "ilabels", "slabels"):
+                    need[j].add((loc[1], loc[2]))
+    for f in circular:
+        need[f["src"]].update(f["def_arts"])
+    for f in mentions:
+        need[f["src"]].add(art_key(f["art"]))
+        need[f["target"]]
+    for f in wording:
+        need[f["src"]].add(art_key(f["art"]))
+    name = {j: f"law_{laws[j]['pcode']}" for j in need}
     assert len(set(name.values())) == len(name)
-    out = ["-- Written by scripts/statutes.py from the Laws & Regulations Database. Do not edit.",
-           "import TaiwanLaw.Statutes", "", "namespace TaiwanLaw.Statutes", ""]
-    for j in sorted(shapes, key=name.get):
+    note = "-- Written by scripts/statutes.py from the Laws & Regulations Database. Do not edit."
+    out = [note, "import TaiwanLaw.Statutes", "", "set_option maxRecDepth 100000", "",
+           "namespace TaiwanLaw.Statutes", ""]
+    thms = []  # each theorem, as lines
+    pairs = lambda ks: "[" + ", ".join(f"({a}, {b})" for a, b in ks) + "]"
+    read = Counter()
+    for j in sorted(need, key=name.get):
         l = laws[j]
         out.append(f"/-- 《{l['name']}》 -/")
         if l["repealed"]:
-            out += [f"def {name[j]} : Law := {{ repealed := true }}", ""]
+            out += [f"noncomputable def {name[j]} : Law := {{ name := {zh(l['name'])}, repealed := true }}", ""]
             continue
         keys = sorted({a["key"] for a in l["articles"]})
         base = [n_ for n_, k in keys if k == 0]
@@ -901,27 +942,64 @@ def write_lean(faults, laws):
                 runs[-1][1] = x
             else:
                 runs.append([x, x])
-        pairs = lambda ks: "[" + ", ".join(f"({a}, {b})" for a, b in ks) + "]"
-        shp = []
-        for key in sorted(shapes[j]):
+        texts, shapes = [], []
+        for key in sorted(need[j]):
             a = find_article(l, key)
-            if a and not a["deleted"]:
-                ps = "[" + ", ".join("[" + ", ".join(str(len(it["subs"])) for it in p["items"]) + "]"
-                                     for p in a["paras"]) + "]"
-                shp.append(f"({pairs([key])[1:-1]}, {ps})")
-        out += [f"def {name[j]} : Law where",
+            if a:
+                lines = raw_lines(a)
+                texts.append(f"    (({key[0]}, {key[1]}), [" + ",\n      ".join(zh(x, LINE_MACRO) for x in lines) + "])")
+                shape = "[" + ", ".join("[" + ", ".join(str(len(it["subs"])) for it in p["items"]) + "]"
+                                        for p in a["paras"]) + "]"
+                shapes.append(f"(({key[0]}, {key[1]}), {'true' if a['table'] else 'false'}, {shape})")
+                read["articles"] += 1
+                read["characters"] += sum(map(len, lines))
+        out += [f"noncomputable def {name[j]} : Law where",
+                f"  name := {zh(l['name'])}",
                 f"  runs := {pairs(runs)}",
                 f"  inserted := {pairs([k for k in keys if k[1]])}",
-                f"  deleted := {pairs(sorted({a['key'] for a in l['articles'] if a['deleted']}))}",
-                f"  shapes := [{', '.join(shp)}]", ""]
+                "  texts := [" + (",\n".join(texts).lstrip() if texts else "") + "]", ""]
+        if shapes:
+            # Lean reads the same paragraphs, items and sub-items from the text as parse_article.
+            thms.append([f"/-- Lean reads the same paragraphs, items and sub-items from 《{l['name']}》 as the script. -/",
+                         f"theorem parse_{l['pcode']} : {name[j]}.texts.map (fun (k, ls) => (k, (parse ls).table, (parse ls).shape)) =",
+                         f"    [{', '.join(shapes)}] := by decide +kernel", ""])
+            read["laws"] += 1
     for f in proved:
         f["lean"] = "f_" + f["id"].replace("-", "_")
         where = f["law"] + (f" {f['art']}" if f.get("art") else "")
         reads = ", ".join(f"({name[j] if j is not None else '{}'}, {lean_loc(loc)})" for j, loc in f["readings"])
-        out += [f"/-- {where}：{f['detail']} -/",
-                f"theorem {f['lean']} : proved .{KINDS[f['kind']]} [{reads}] = true := by decide +kernel", ""]
+        thms.append([f"/-- {where}：{f['detail']} -/",
+                     f"theorem {f['lean']} : proved .{KINDS[f['kind']]} [{reads}] = true := by decide +kernel", ""])
+    for f in circular:
+        f["lean"] = "c_" + f["id"].replace("-", "_")
+        t, u = f["pair"]
+        thms.append([f"/-- {f['law']} {f['art']}：{f['detail']} -/",
+                     f"theorem {f['lean']} : circular ({name[f['src']]}.defs {pairs(f['def_arts'])}) {zh(t)} {zh(u)} = true := by decide +kernel", ""])
+    for f in mentions:
+        f["lean"] = "m_" + f["id"].replace("-", "_")
+        k = art_key(f["art"])
+        thms.append([f"/-- {f['law']} {f['art']}：{f['detail']} -/",
+                     f"theorem {f['lean']} : namesRepealed {name[f['target']]} {zh(f['written'])} ({name[f['src']]}.nodes ({k[0]}, {k[1]})) = true := by decide +kernel", ""])
+    for f in wording:
+        f["lean"] = "w_" + f["id"].replace("-", "_")
+        k = art_key(f["art"])
+        thms.append([f"/-- {f['law']} {f['art']}：{f['detail']} -/",
+                     f"theorem {f['lean']} : hasMissingWord ({name[f['src']]}.lines ({k[0]}, {k[1]})) {zh(f['bad'])} {zh(good_locator(f['bad']))} = true := by decide +kernel", ""])
     out.append("end TaiwanLaw.Statutes")
-    LEAN.write_text("\n".join(out) + "\n", encoding="utf-8")
+    LEAN.mkdir(exist_ok=True)
+    (LEAN / "Data.lean").write_text("\n".join(out) + "\n", encoding="utf-8")
+    for part in range(LEAN_PARTS):
+        lines = [note, "import TaiwanLaw.StatuteFaults.Data", "", "set_option maxRecDepth 100000", "",
+                 "namespace TaiwanLaw.Statutes", ""]
+        for t in thms[part::LEAN_PARTS]:
+            lines += t
+        (LEAN / f"Part{part + 1}.lean").write_text("\n".join(lines) + "end TaiwanLaw.Statutes\n", encoding="utf-8")
+    LEAN.with_suffix(".lean").write_text("\n".join(
+        [note, "import TaiwanLaw.StatuteFaults.Data"] + [f"import TaiwanLaw.StatuteFaults.Part{k + 1}" for k in range(LEAN_PARTS)]) + "\n",
+        encoding="utf-8")
+    return dict(read, theorems=len(proved) + len(circular) + len(mentions) + len(wording),
+                by_kind={"structure": len(proved), "circular-definition": len(circular),
+                         "mentions-repealed-law": len(mentions), "missing-word": len(wording)})
 
 
 # ---------------------------------------------------------------- definitions
@@ -934,18 +1012,19 @@ DEF_CALL = re.compile(r"(?:^|[。；])稱([^，。；者]{1,20})者，(?:係)?�
 
 
 def definitions(l):
-    """Every term the law defines for itself as a whole: (term, article, text)."""
+    """Every term the law defines for itself as a whole: (term, article, text, in a list).
+    Lean reads the definitions that are items of a list (`Parsed.defs` in TaiwanLaw/StatuteText.lean)."""
     out = []
     for a in l["articles"]:
         for p in a["paras"]:
             for m in DEF_ONE.finditer(p["text"]):
-                out.append((m.group(1), a["key"], m.group(2)))
+                out.append((m.group(1), a["key"], m.group(2), False))
             for m in DEF_CALL.finditer(p["text"]):
-                out.append((m.group(1), a["key"], m.group(2)))
+                out.append((m.group(1), a["key"], m.group(2), False))
             if DEF_LIST.search(p["text"]):
                 for it in p["items"]:
                     if m := DEF_ITEM.match(it["text"]):
-                        out.append((m.group(1), a["key"], m.group(2)))
+                        out.append((m.group(1), a["key"], m.group(2), True))
     return out
 
 
@@ -954,21 +1033,24 @@ def logic_candidates(i, l):
     lead back to themselves."""
     defs = definitions(l)
     by = defaultdict(list)
-    for t, k, d in defs:
-        by[t].append((k, d))
+    for t, k, d, listed in defs:
+        by[t].append((k, d, listed))
     for t, ds in by.items():
-        texts = {re.sub(r"\W", "", d) for k, d in ds}
+        texts = {re.sub(r"\W", "", d) for k, d, _ in ds}
         if len(ds) > 1 and len(texts) > 1:
             yield {"src": i, "art": art_label(ds[1][0]), "kind": "conflicting-definition", "term": t,
-                   "detail": f"「{t}」在{'、'.join(art_label(k) for k, d in ds)}各有定義",
-                   "quote": " ／ ".join(d[:80] for k, d in ds)}
+                   "detail": f"「{t}」在{'、'.join(art_label(k) for k, d, _ in ds)}各有定義",
+                   "quote": " ／ ".join(d[:80] for k, d, _ in ds)}
     terms = [t for t in by if len(t) >= 2]
     first = {t: by[t][0] for t in terms}
     for t in terms:
-        k, d = first[t]
+        k, d, listed = first[t]
         for u in terms:
             if u != t and u in d and t in first[u][1] and t not in u and u not in t and t < u:
+                # Lean proves the pair when both definitions are the first items of lists.
+                both = listed and first[u][2] and all(x[0] != y for x in defs if not x[3] for y in (t, u))
                 yield {"src": i, "art": art_label(k), "kind": "circular-definition", "term": t,
+                       "pair": (t, u), "def_arts": sorted({k, first[u][0]}) if both else None,
                        "detail": f"「{t}」的定義用到「{u}」，「{u}」的定義又用到「{t}」",
                        "quote": f"{t}：{d[:80]} ／ {u}：{first[u][1][:80]}"}
 
