@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用 Lean 4 檢查台灣稅法的門檻、交互作用與失效引用。可重現的案例、法條與形式證明。">
+<title>台灣稅法壓力測試 · Taiwan Tax Lab</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M0 8h19v16h21M0 15h12v16h28M0 22h5v16h35" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="9" r="6" fill="var(--red)"/></svg><span data-en="Taiwan Tax Lab">台灣稅法壓力測試</span></a>
+  <nav><a href="#results" data-en="Findings">研究發現</a><a href="#refs" data-en="Citations">條文引用</a><a href="#laws" data-en="Index">法規索引</a><a href="#method" data-en="Method">驗證方法</a></nav>
+  <button id="lang" aria-label="Switch language">EN</button>
+  <a class="download" href="tax-lean.zip" download><span data-en="Lean source">Lean 原始碼</span> ↓</a>
+</div></header>
+<main class="wrap">
+  <section class="lead">
+    <div class="story">
+      <div class="kicker" data-en="CASE 01　/　INCOME TAX ACT §17">案例 01　/　所得稅法 第 17 條</div>
+      <h1><span data-en="Earn $1 more.">多賺 1 元，</span><br><span data-en="Take home">稅後反少約</span><br><strong>71,999</strong> <em data-en="less.">元。</em></h1>
+      <p data-en="In this 2025 example, one dollar pushes a household over the limit. It loses both rent and long-term care deductions. It takes a $90,000 raise to break even.">以 114 年度為例，所得多 1 元，可能讓整戶同時失去租金與長照扣除額。得多賺 9 萬元，稅後才回到原點。</p>
+      <a class="action" href="#joint_cliff"><span data-en="See calculation and proof">查看計算與證明</span> <span>↘</span></a>
+    </div>
+    <figure>
+      <div class="chartHead"><h2 data-en="Change in take-home income">稅後所得變化</h2><div id="modes"><button data-en="2025 law" aria-pressed="true">114 年度</button><button data-en="Taper" aria-pressed="false">逐元退場</button><button data-en="No relief" aria-pressed="false">無扣除額</button></div></div>
+      <div class="quiet" id="modeNote"></div>
+      <div id="plot"><svg role="img"></svg></div>
+      <label class="quiet" for="slider" data-en="Income before these two deductions · NT$">扣除租金與長照前的餘額（新臺幣）</label>
+      <input id="slider" type="range" min="0" value="91" aria-label="選擇扣除前餘額">
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+  </section>
+  <aside id="stats"></aside>
+  <section id="results" class="block">
+    <div class="label">01　 /　 FINDINGS</div><div class="sectionTitle"><h2 data-en="Findings">研究發現</h2><span data-en="Lean checks the models. A surprising result is not necessarily a defect.">Lean 驗證模型。結果出乎意料，不一定是立法錯誤。</span></div>
+    <div class="bar"><div id="types"></div><input type="search" id="search" aria-label="搜尋案例" placeholder="搜尋稅目、法條或關鍵字"></div>
+    <div id="cases"></div>
+  </section>
+  <section id="refs" class="block">
+    <div class="label">02　 /　 REFERENCES</div><h2 data-en="Citation and wording checks">法條引用與文字檢查</h2>
+    <p id="scanSummary"></p>
+    <div class="sources"><a href="#stale" data-en="Stale references ↑">引用錯位案例 ↑</a><a href="#round3" data-en="All round 3 cases ↑">第三輪全部案例 ↑</a><a href="tax-scan.jsonl" download data-en="Raw signals · JSONL ↓">下載原始警訊 · JSONL ↓</a></div>
+    <p data-en="Of 25 citation flags, 7 need review, 6 concern past rules and 12 are outside the core. Lean also found 13 mentions of repealed titles and 12 wording signals in 184 core instruments. These include controls and overlap with the case studies. They are not 50 defects.">25 處條號警訊中，7 處待釐清、6 處涉及舊法，另 12 處來自延伸範圍。Lean 也在 184 部賦稅與關務法規中找到 13 處已廢止法名、12 處值得核對的用語。這些紀錄含對照組，部分與研究案例重疊，不能算成 50 個錯誤。</p>
+    <div id="groups"></div><div id="signals"></div>
+  </section>
+  <section id="laws" class="block">
+    <div class="label">03　 /　 COVERAGE</div><h2 data-en="Coverage by instrument">法規索引</h2>
+    <p data-en="Each of the 24 core statutes contributes at least one rule. Search the wider corpus by Chinese title or code. Zero means no matching direct citation, not an error-free law.">24 部核心法律各選至少一項規則建模。其餘法規以引用掃描為主。直接引用次數為零，表示未比對到符合格式的引用，不能推論法規沒有問題。</p>
+    <div class="bar"><div id="scope"></div><input type="search" id="lookup" aria-label="搜尋法規" placeholder="搜尋法規名稱或代碼"></div>
+    <div id="catalog"></div><div id="pages"></div>
+  </section>
+  <section id="method" class="block">
+    <div class="label">04　 /　 METHOD</div><h2 data-en="What did Lean prove?">Lean 到底證明了什麼？</h2>
+    <p data-en="74 theorems test rules, 35 check references and 25 check phrases. Lean searches the supplied texts and computes counterexamples. In case 54 it checks 501 invoice amounts, then proves when the reversal occurs. Neither wording nor a model settles legal effect.">74 個定理檢驗稅務規則，35 個核對條文引用，25 個確認摘錄用語。第 54 案由 Lean 搜尋 501 個票載金額，再證明什麼情況會出現反轉。文字與模型的證明都不能決定法律效果。</p>
+    <div class="flow">
+      <article><b>01　 <span data-en="Select the text">界定範圍</span></b><p data-en="Python screens 8,239 central instruments in the December 4, 2026 MOJ snapshot. Include tax/customs categories or 稅 in a title or numbered text. Skip repeals and identified pending provisions. Dates can still be uncertain.">Python 從 2026 年 12 月 4 日法務部資料篩選 8,239 部中央法規。納入財政部賦稅、關務兩目，或名稱、編號條文含「稅」者。略過已廢止與辨識為待施行的文本。施行日仍可能誤判。</p></article>
+      <article><b>02　 <span data-en="Read citations">比對引用</span></b><p data-en="Lean parses titles, aliases and some bare references. It checks whether 12-character fragments from selected older editions moved elsewhere. Inferred targets, tables and historical coverage remain incomplete.">Lean 解析法名、簡稱及部分省略法名的引用。從選定舊版擷取連續 12 字，檢查原位置是否還有相同文字，再搜尋新位置。推定的指涉可能有誤，未窮盡表格與歷史版本。</p></article>
+      <article><b>03　 <span data-en="Formalize and test">建立模型</span></b><p data-en="We encode selected rules by hand. Lean proves bounds or evaluates examples. The kernel checks the published witnesses, not every raw signal. The charts use Lean samples.">將選定條款人工轉成函數。Lean 證明界限或計算具體反例。核心只驗證列入定理的引用與模型，未驗證所有原始警訊。圖中取樣值由 Lean 輸出。</p></article>
+      <article><b>04　 <span data-en="Review context">回到原文</span></b><p data-en="Legal interpretation, title resolution and completeness are not proved. Local ordinances, rulings, decisions and annexes are not systematically covered. AI-assisted research without legal review. Not filing advice.">Lean 不保證法意、法名指涉或涵蓋範圍正確。未全面納入地方自治條例、函釋、裁判與附件。AI 協助研究，未經律師或稅務專家覆核，不作申報依據。</p></article>
+    </div>
+    <details><summary data-en="Reproduce the results and read the audit prompt">重現研究與查看研究提示詞</summary>
+      <div class="inside"><p data-en="Download and unzip the source. With elan, Python 3 and gzip installed, run the command below. The archived snapshot is included.">下載並解壓縮原始碼。安裝 elan、Python 3 和 gzip 後執行下列指令。壓縮檔含研究所用的法規快照。</p><a href="tax-lean.zip" download>tax-lean.zip ↓</a><pre>bash scripts/build_tax.sh</pre><p id="prompt"></p></div>
+    </details>
+    <div class="sources"><a href="https://law.moj.gov.tw/" data-en="MOJ database ↗">全國法規資料庫 ↗</a><a href="https://www.gov.tw/News_Content_26_534742" data-en="2025 tax brackets ↗">114 年度級距 ↗</a><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=e19f10e01856452e8905d69b9710447d" data-en="Eligibility ↗">財政部排富說明 ↗</a><a href="https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=aa76b844d30d4b56b21b22655b41b926" data-en="Foreign income ↗">海外所得說明 ↗</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>TAIWAN TAX LAB　 /　 LEAN 4.36</span><a href="https://taiwan-law-lean.ian-xiao.workers.dev/" data-en="Taiwan Constitution project ↗">台灣憲法形式化計畫 ↗</a></footer>
+<script type="module" src="lab.js"></script>
+</body></html>

@@ -10,6 +10,22 @@ It also has a Lean model of how the articles of ordinary laws are divided and ci
 the text of the Laws & Regulations Database with its own parser and proves 1,531 candidate faults
 from that text. An AI model read each candidate again and confirmed 868 of them.
 
+The separate [Taiwan Tax Lab](https://taiwan-tax-law-lean.ian-xiao.workers.dev/) scans 1,237 central
+instruments and models selected rules from 24 tax and customs acts. Run `bash scripts/build_tax.sh`
+with elan, Python 3 and gzip to rebuild the data and source archive in `tax-site/` from the frozen
+December 4, 2026 snapshot. Serve that directory over HTTP. Lean checks the supplied text and models,
+not the legal interpretation. See [the audit prompt](data/tax/audit.md) for the research questions.
+
+Open `#round3` for the new cases or `#stale` for the four groups of stale citations.
+`TaxScan.lean` reads 41,385 articles. It checks 6,247 direct references and tries 9,489 more
+using declared aliases or provisional local targets. In `tax-site/tax-scan.jsonl`, `lint` contains
+additional structure and content flags, `patterns` finds rate or connective wording, and
+`revisions` tracks matching 12-character fragments in 33 selected comparison editions. Only 22
+editions preserve paragraph structure. These lists overlap and contain false positives.
+`scripts/tax_history.py` refreshes the historical texts from the linked MOJ pages. The normal
+build uses the frozen copies. The kernel checks the selected witnesses, not the HTML extraction,
+the choice of editions or the completeness of the search.
+
 ## What each tool does
 
 | Part | Finds the problem | Decides if it is real | What Lean does |

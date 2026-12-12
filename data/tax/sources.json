@@ -1,0 +1,12 @@
+{
+  "Law": {
+    "date": "20261204",
+    "sha256": "e820d14aa5ea61ef269d7cedc0af5cbde7d49bd188162488ba45e7078fe66f3e",
+    "screened": 1019
+  },
+  "Order": {
+    "date": "20261204",
+    "sha256": "6bbb288c74592462f23f9dc6fcd0eeb5f39a8caace156232f893166ece5d5801",
+    "screened": 7220
+  }
+}

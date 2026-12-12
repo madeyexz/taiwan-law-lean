@@ -5,3 +5,6 @@ __pycache__/
 sources/moj-statutes/
 sources/nhi/
 sources/jy/
+tax-site/tax-lean.zip
+tax-site/research.json
+tax-site/tax-scan.jsonl
