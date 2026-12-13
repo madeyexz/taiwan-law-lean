@@ -64,6 +64,9 @@ theorem na_1991_second_assembly :
 /-- 1991: Articles 26 and 135 are overridden, not suspended. -/
 theorem na_1991_26_modified : statusOn d1991 26 = .modified ∧ statusOn d1991 135 = .modified := by check
 
+/-- 1991: Article 29 still applies as written. -/
+theorem na_1991_29_original : statusOn d1991 29 = .original := by check
+
 /-- 1991: indigenous peoples are called 山胞 (mountain compatriots). -/
 theorem na_1991_shanbao : additionalSays d1991 1 zh!"平地山胞及山地山胞" := by check
 
@@ -81,6 +84,9 @@ theorem na_1992_four_years : additionalSays d1992 11 zh!"每四年改選一次" 
 /-- 1992: so Article 28 (six-year term) is modified. -/
 theorem na_1992_28_modified : statusOn d1992 28 = .modified := by check
 
+/-- 1992: Article 29 still applies as written. -/
+theorem na_1992_29_original : statusOn d1992 29 = .original := by check
+
 /-! ## 1994: speaker, and loss of the presidential election -/
 
 /-- 1994: indigenous peoples are now called 原住民. -/
@@ -97,6 +103,9 @@ theorem na_1994_vp : additionalSays d1994 1 zh!"補選副總統" := by check
 
 /-- 1994: the Assembly gets a speaker and deputy speaker. -/
 theorem na_1994_speaker : additionalSays d1994 1 zh!"設議長、副議長各一人" := by check
+
+/-- 1994: the new rules for convening the Assembly override Article 29. -/
+theorem na_1994_29_modified : statusOn d1994 29 = .modified := by check
 
 /-- 1994: the Assembly sets its own procedures, notwithstanding Article 34. -/
 theorem na_1994_34 : statusOn d1994 34 = .modified := by check

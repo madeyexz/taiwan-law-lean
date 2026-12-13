@@ -160,8 +160,14 @@ def constitution_refs(text):
     """
     out = []
     for clause in CLAUSE_SPLIT.split(text):
-        if not re.search(r"停止適用|不適用|不受.*限制", clause):
+        trigger = re.search(r"停止適用|不適用|不受.*限制", clause)
+        if not trigger:
             continue
+        # A citation before a forward trigger may only set the context.
+        if "停止適用" not in clause:
+            start = trigger.start()
+            clause = re.sub(r"依[照據]?本?憲法第" + REF_NUM + r"條(?:第" + REF_NUM + r"[項款])*之?規定",
+                            "", clause[:start]) + clause[start:]
         # A clause may also cite the Additional Articles themselves (增修條文第三條); drop those.
         scan = re.sub(r"增修條文(第" + REF_NUM + r"條(第" + REF_NUM + r"[項款])*[、，及]*)+", "", clause)
         if "憲法" not in scan:
