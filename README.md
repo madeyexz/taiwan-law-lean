@@ -211,3 +211,14 @@ python3 -m http.server -d site 8000    # open http://localhost:8000
 
 The website reads `data/timeline.json`, which `lake exe export` writes, so its statuses are the
 ones Lean computes.
+
+## License
+
+The Lean code, the Python scripts, the website, and the generated data are in the public domain
+([The Unlicense](LICENSE)). Anyone can copy, change, sell, or use them for any purpose, with no
+conditions.
+
+The source materials are not part of this dedication. The legal texts in `sources/` are laws, and
+laws are not protected by copyright in Taiwan (Copyright Act, Article 9). The NHI rule books and
+the fee schedule are not in the repository; their terms are the ones that nhi.gov.tw and
+info.nhi.gov.tw publish.
