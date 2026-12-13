@@ -1,0 +1,65 @@
+name: CI
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Python
+        run: python3 --version
+
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+            sh -s -- -y --default-toolchain none --no-modify-path
+          elan_bin="${ELAN_HOME:-$HOME/.elan}/bin"
+          "$elan_bin/lean" --version
+          echo "$elan_bin" >> "$GITHUB_PATH"
+
+      # The statute pipeline needs uncommitted downloads, so CI regenerates only from committed sources.
+      - name: Extract constitution data
+        run: python3 scripts/extract.py
+
+      - name: Build Lean library
+        run: lake build
+
+      - name: Export timeline
+        run: lake exe export > data/timeline.json
+
+      - name: Build site data
+        run: python3 scripts/build_site.py
+
+      - name: Check generated files for drift
+        run: git diff --exit-code
+
+      - name: Check theorem axioms
+        run: |
+          log="$RUNNER_TEMP/check-axioms.log"
+          lake env lean CheckAxioms.lean 2>&1 | tee "$log"
+
+          allowed='(propext|Classical\.choice|Quot\.sound)'
+          report="(does not depend on any axioms|depends on axioms: \[$allowed(, $allowed)*\])"
+          if grep -qvEx "'TaiwanLaw\.Statements\.[a-z_]+' $report" "$log"; then
+            echo 'Unexpected axiom report or unapproved axiom' >&2
+            exit 1
+          fi
+
+          for theorem in justice_literal_gap acting_literal_gaps rules_cite_text_in_force; do
+            if ! grep -Fq "'TaiwanLaw.Statements.$theorem' " "$log"; then
+              echo "Missing axiom report for $theorem" >&2
+              exit 1
+            fi
+          done
