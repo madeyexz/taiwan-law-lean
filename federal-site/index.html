@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore U.S. federal regulations with Lean 4. Compare rule thresholds, reserved citations and mismatched units in the December 10, 2026 eCFR.">
+<title>Federal Regulation Lab · U.S. CFR in Lean 4</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M1 29h14V17h11V5h13M1 36h21V24h11V12h6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M9 0l2 6h7l-5.5 4 2 6L9 12l-5.5 4 2-6L0 6h7Z" fill="var(--red)"/></svg><span data-zh="美國聯邦法規實驗室">Federal Regulation Lab</span></a>
+  <nav><a href="#results" data-zh="案例">Cases</a><a href="#refs" data-zh="掃描結果">Scan results</a><a href="#laws" data-zh="法規索引">CFR index</a><a href="#method" data-zh="方法">Method</a></nav>
+  <button id="lang" data-zh="EN">繁中</button>
+  <a class="download" href="federal-lean.zip" download><span data-zh="Lean 原始碼">Lean source</span> ↓</a>
+</div></header>
+<main class="wrap">
+  <div id="load" role="status" data-zh="載入研究資料中…">Loading the study…</div>
+  <section class="lead">
+    <div class="story">
+      <div class="kicker" data-zh="超賣拒載補償　/　14 CFR § 250.5">DENIED BOARDING　/　14 CFR § 250.5</div>
+      <h1><span data-zh="只差一分鐘，">One more minute.</span><br><strong>$1,075</strong> <em data-zh="的差距。">more.</em></h1>
+      <p data-zh="假設美國州際航班超賣，符合資格的旅客被拒載，票價為 600 美元。替代航班預定晚到 119 分鐘，最低補償為 1,075 美元。恰好晚到兩小時，最低補償就翻倍。">An eligible passenger gets bumped from an oversold U.S. interstate flight. On a $600 fare, an offer to arrive 119 minutes late sets the minimum at $1,075. At exactly two hours, it doubles.</p>
+      <a class="action" href="#endpoint_only"><span data-zh="為何旅客簡表在整點不同？">Why the passenger chart differs</span> ↘</a>
+    </div>
+    <figure>
+      <div class="chartHead"><h2 data-zh="最低補償金額">Minimum compensation</h2><div id="modes"><button aria-pressed="true" data-zh="州際">Interstate</button><button aria-pressed="false" data-zh="國際">International</button></div></div>
+      <div class="quiet" id="modeNote"></div>
+      <div id="plot"><svg role="img"></svg></div>
+      <label for="slider" class="quiet" data-zh="替代航班預定晚到時間（分鐘）">Planned arrival delay in minutes</label>
+      <input type="range" min="0" max="300" value="120" id="slider">
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+  </section>
+  <aside id="stats"></aside>
+  <section id="results" class="block">
+    <div class="label">01　/　CASE STUDIES</div>
+    <h2 data-zh="逐條檢驗美國聯邦法規">U.S. federal regulations under test</h2>
+    <div class="highlights">
+      <a href="#drone_reference"><b data-zh="FAA 引用的條文只剩保留標題">The FAA cites an empty section</b><span data-zh="無人機聲明規定仍援引 § 107.5(a)。比對 2024 與 2026 年的條文。">The drone rule still cites § 107.5(a). Compare the old prohibition with the heading that replaced it.</span><em data-zh="比較版本 ↘">Compare editions ↘</em></a>
+      <a href="#aisle_band"><b data-zh="四公尺走道要多寬？">How wide must a ship’s aisle be?</b><span data-zh="四公尺長的走道，照公制與英制分級會相差 150 毫米。">The same four-meter aisle falls into two different width bands if you switch units. They differ by 150 mm.</span><em data-zh="查看分界 ↘">See the cutoffs ↘</em></a>
+      <a href="#pooling_loss"><b data-zh="平均工時少算了十小時加班">Averages hide overtime</b><span data-zh="兩週各工作 30 與 50 小時。平均正好 40，仍有 10 小時加班。">After a 30-hour week and a 50-hour week, the average is 40. Ten hours still count as overtime.</span><em data-zh="檢查每種組合 ↘">Check every pair ↘</em></a>
+    </div>
+    <h3 data-zh="全部案例">Explore all cases</h3>
+    <div class="bar"><div id="types"></div><input type="search" id="search" placeholder="Search cases or sections" aria-label="Search cases"></div>
+    <div id="cases"></div>
+  </section>
+  <section id="refs" class="block">
+    <div class="label">02　/　SCAN RESULTS</div><h2 data-zh="條文引用與單位換算">Citations and unit conversions</h2>
+    <p data-zh="警訊不是已確認的錯誤。「保留」表示目標條文標題有 [Reserved]。「查無條號」只表示索引未精確匹配，可能是舊版本、區間或特殊編號。「長度」表示換算後較大值超過較小值的 1.1 倍。">Flags are leads, not confirmed errors. Reserved targets have a [Reserved] heading. Unmatched numbers can refer to an older edition, a range or a different numbering format. Length flags compare printed values that differ by more than 10% of the smaller value.</p>
+    <div class="bar"><div id="groups"></div><input id="lookup" type="search" placeholder="Search text or sections" aria-label="Search flags"></div>
+    <div id="signals"></div><div id="pages"></div>
+    <a href="flags.jsonl" download data-zh="下載全部警訊 · JSONL ↓">Download all flags · JSONL ↓</a>
+  </section>
+  <section id="laws" class="block">
+    <div class="label">03　/　COVERAGE</div><h2 data-zh="美國聯邦法規彙編索引">Code of Federal Regulations</h2>
+    <p data-zh="2026 年 12 月 10 日的 eCFR，共 49 編有內容，第 35 編保留。點選編名查看原文。節數依 XML 節點計算，包含保留條號和合併區間。">The December 10, 2026 eCFR has 49 populated titles. Title 35 is reserved. Open a title to read the source. Section counts include reserved entries and grouped ranges.</p>
+    <input type="search" id="titleSearch" placeholder="Title number or name" aria-label="Search titles">
+    <div id="catalog"></div>
+  </section>
+  <section id="method" class="block">
+    <div class="label">04　/　METHOD</div><h2 data-zh="Lean 證明了什麼？">What does Lean prove?</h2>
+    <p id="scope"></p>
+    <div class="flow">
+      <article><b data-zh="1　擷取條文">1　Extract the text</b><p data-zh="Python 讀取 eCFR 的節與一般段落和摘錄段落，合併空白。未全面涵蓋表格、附錄、圖片、清單及區間。網站連到指定日期的原文。">Python reads section entries, direct paragraphs and extract paragraphs in eCFR XML. It normalizes whitespace. Tables, appendices, images, lists and ranges are not fully covered.</p></article>
+      <article><b data-zh="2　比對引用">2　Match citations</b><p data-zh="Lean 對照完整編號與索引。檢查明列編號的 CFR 引用，以及同一部的 § 引用。同一來源每個目標只算一次，未查款次或引用意圖。">Lean looks up explicit CFR citations and same-part § references by exact section number. Each source entry counts a target once. The scan does not resolve paragraphs or intent.</p></article>
+      <article><b data-zh="3　驗證數值與文字">3　Check the evidence</b><p data-zh="核心核對保留條號在兩處文字出現，以及公英制長度的整數換算不等式。未匹配條號只列為線索。案例定理則檢驗列出的假設。">The kernel checks text fragments for reserved citations and exact arithmetic on extracted length pairs. Unmatched citations have no proof. Case theorems test explicitly modeled assumptions.</p></article>
+      <article><b data-zh="4　回到原文">4　Read the rule</b><p data-zh="Lean 不驗證網站來源、擷取、法律解釋、適用性或結果是否完整。eCFR 是編輯彙編。研究由 AI 協助，未經律師覆核，不是法律意見。">Lean does not verify extraction, legal meaning, applicability or completeness. The eCFR is an editorial compilation. AI-assisted research, without legal review. Not legal advice.</p></article>
+    </div>
+    <details><summary data-zh="重現研究結果">Reproduce the study</summary><div class="inside"><p data-zh="下載並解壓原始碼。安裝 elan、Python 3.11 以上及 gzip。壓縮檔已含擷取資料與來源雜湊。">Download and unzip the source. Install elan, Python 3.11+ and gzip. The archive includes the extracts and SHA-256 hashes of the XML files.</p><a href="federal-lean.zip" download>federal-lean.zip ↓</a><pre>bash scripts/build_federal.sh</pre></div></details>
+    <div class="sources"><a href="https://www.ecfr.gov/">eCFR ↗</a><a href="https://www.govinfo.gov/app/collection/cfr">GovInfo · CFR ↗</a><a href="https://www.ecfr.gov/developers/documentation/api/v1">eCFR API ↗</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>FEDERAL REGULATION LAB　/　LEAN 4.36</span><a href="https://taiwan-tax-law-lean.ian-xiao.workers.dev/">Taiwan Tax Lab ↗</a></footer>
+<script type="module" src="lab.js"></script>
+</body></html>

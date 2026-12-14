@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-10",
+  "titles": [
+    {
+      "title": 1,
+      "name": "General Provisions",
+      "sections": 288,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-1.xml",
+      "sha256": "fe18aad18e3b6e8fde18478d1f64d946bb9963bb74f1c164183627663c695c72"
+    },
+    {
+      "title": 2,
+      "name": "Federal Financial Assistance",
+      "sections": 1522,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-2.xml",
+      "sha256": "ae8da618330c803f2ed5a72e22dfc131876e5aca3dcb6edfd0fc3699a88ac1d1"
+    },
+    {
+      "title": 3,
+      "name": "The President",
+      "sections": 27,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-3.xml",
+      "sha256": "784a364ed96848dd4044d16ace6573ce3fef929b8d77b31ead1f9601524f7989"
+    },
+    {
+      "title": 4,
+      "name": "Accounts",
+      "sections": 222,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-4.xml",
+      "sha256": "2b357774723a3637721f795076fd279ea100f904c927213fbda64369b0ca270d"
+    },
+    {
+      "title": 5,
+      "name": "Administrative Personnel",
+      "sections": 5406,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-5.xml",
+      "sha256": "aba892ec7d9861a4d19b3135bc4f8424dcdc05628b4ddbd124a31c868fa2e401"
+    },
+    {
+      "title": 6,
+      "name": "Domestic Security",
+      "sections": 584,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-6.xml",
+      "sha256": "ef38d6d3e8ebba4f49d64c7f6aefcda7ea4240c0a85bd4c6baead9a7ff605328"
+    },
+    {
+      "title": 7,
+      "name": "Agriculture",
+      "sections": 17199,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-7.xml",
+      "sha256": "a6f8ee3b9768602a7cd87e52304d5030b3159c10a8ec928c786b71c33c7b7b86"
+    },
+    {
+      "title": 8,
+      "name": "Aliens and Nationality",
+      "sections": 985,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-8.xml",
+      "sha256": "57b660e419d9398a00589d80195f9b4aeac1511ba34ed7372c3898929de3cfcf"
+    },
+    {
+      "title": 9,
+      "name": "Animals and Animal Products",
+      "sections": 2440,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-9.xml",
+      "sha256": "d564df59ce563473d0c38c0a334c4950bc90c2a232aa440bcd18dbbdcb8e63ec"
+    },
+    {
+      "title": 10,
+      "name": "Energy",
+      "sections": 5219,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-10.xml",
+      "sha256": "e53ab949d61f72627042bbfbc76a5f96d1b0ab086f3dac9211cdca2c175a014d"
+    },
+    {
+      "title": 11,
+      "name": "Federal Elections",
+      "sections": 587,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-11.xml",
+      "sha256": "6e7d643579991d3a7fa7f0c0238cb8384448bc0c4e2e938b9cec5386697e79be"
+    },
+    {
+      "title": 12,
+      "name": "Banks and Banking",
+      "sections": 7197,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml",
+      "sha256": "f5ecc689b9a816fdbb5463b32400ce15e66f29091848394180155dd6642fe23c"
+    },
+    {
+      "title": 13,
+      "name": "Business Credit and Assistance",
+      "sections": 1707,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-13.xml",
+      "sha256": "fb74a248fac3f0f512799abafeb4a03a66925ccb7aaf783d955c7a9e980eeb28"
+    },
+    {
+      "title": 14,
+      "name": "Aeronautics and Space",
+      "sections": 6363,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-14.xml",
+      "sha256": "1b3fc99c54a04a08e2e5359f0334516ff35c8a930f6e89e5a11ab8371749d0c5"
+    },
+    {
+      "title": 15,
+      "name": "Commerce and Foreign Trade",
+      "sections": 2236,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-15.xml",
+      "sha256": "fd9e8406653b07f572c88ef44f9d9503c4ff862ba9a61c7612057686f43e9623"
+    },
+    {
+      "title": 16,
+      "name": "Commercial Practices",
+      "sections": 2136,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-16.xml",
+      "sha256": "e92e4fe2b4615634b0fb45ce2ba68c5eb5024fd19aaa59133a2072c885bd559d"
+    },
+    {
+      "title": 17,
+      "name": "Commodity and Securities Exchanges",
+      "sections": 3529,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-17.xml",
+      "sha256": "d6b7e083f7bd64a97cb11eb38ed86abf1a4436832045d177000f90ec2b833180"
+    },
+    {
+      "title": 18,
+      "name": "Conservation of Power and Water Resources",
+      "sections": 2048,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-18.xml",
+      "sha256": "213fa038b409d3ccc67b1629aff4d322c5f59157599e20cc1146ba4c586e2bfc"
+    },
+    {
+      "title": 19,
+      "name": "Customs Duties",
+      "sections": 3174,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-19.xml",
+      "sha256": "c760c383426db13e1196660d00d06746aa0a2602e33ec6faf3fccc58b0b8158a"
+    },
+    {
+      "title": 20,
+      "name": "Employees' Benefits",
+      "sections": 5633,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-20.xml",
+      "sha256": "75add122bb3801774c6ec6fc0e8834c045d08cba714a966ecdfa3b5d5b3fb6fc"
+    },
+    {
+      "title": 21,
+      "name": "Food and Drugs",
+      "sections": 8451,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-21.xml",
+      "sha256": "44dbace660460f1b86335e503d2137a7eecde34ed57fc23acf4ea3497995c9c1"
+    },
+    {
+      "title": 22,
+      "name": "Foreign Relations",
+      "sections": 3408,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-22.xml",
+      "sha256": "72333680ec4b79d48198d863c9b5191f30cf96a27b6a8fb3b24d16e94ef67cd4"
+    },
+    {
+      "title": 23,
+      "name": "Highways",
+      "sections": 987,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-23.xml",
+      "sha256": "5101433576b26b9cc8de47cde50bf4f894a19bde5f11910b97ea619a550ca709"
+    },
+    {
+      "title": 24,
+      "name": "Housing and Urban Development",
+      "sections": 4877,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-24.xml",
+      "sha256": "3670c2eef258c335848d1e0b099faa7f3866f63601692eda39033153c17214a3"
+    },
+    {
+      "title": 25,
+      "name": "Indians",
+      "sections": 4747,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-25.xml",
+      "sha256": "39b6f8343e3014962581d25489067e18377f7f417589db4fe1286234dcb34057"
+    },
+    {
+      "title": 26,
+      "name": "Internal Revenue",
+      "sections": 6164,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-26.xml",
+      "sha256": "0e3fcbfa12a507ee18badd5d2744d962ab1b264647450ab97a83a644cef14453"
+    },
+    {
+      "title": 27,
+      "name": "Alcohol, Tobacco Products and Firearms",
+      "sections": 3953,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-27.xml",
+      "sha256": "1df04d5dfee0e1c66d0ad1d2abd42e7c73cb997c720f9e5ee21c20be676e8dc6"
+    },
+    {
+      "title": 28,
+      "name": "Judicial Administration",
+      "sections": 3080,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-28.xml",
+      "sha256": "63116090fadde85210e74717619abe0cead760b66f2d71b4aa60da62a069d0fe"
+    },
+    {
+      "title": 29,
+      "name": "Labor",
+      "sections": 7266,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-29.xml",
+      "sha256": "3809e9106c1ccbbeccfa81e89e6f0f4294b383a9ecb0200634af2d9d4bbcebce"
+    },
+    {
+      "title": 30,
+      "name": "Mineral Resources",
+      "sections": 5954,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-30.xml",
+      "sha256": "af5cbf7f2254d57485bf6d797e81e3e518309ce6f3a812a9624d50de2323c122"
+    },
+    {
+      "title": 31,
+      "name": "Money and Finance: Treasury",
+      "sections": 5398,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-31.xml",
+      "sha256": "d6183ce61008e4011c3f7d5f8850226b3bb477ceb250a755822097df4bb764fc"
+    },
+    {
+      "title": 32,
+      "name": "National Defense",
+      "sections": 3640,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-32.xml",
+      "sha256": "723c57463ed546d086b4161d8108617f09d115bf3661be806a64ef21b4abae58"
+    },
+    {
+      "title": 33,
+      "name": "Navigation and Navigable Waters",
+      "sections": 4654,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-33.xml",
+      "sha256": "513aa11013effdc780b3dbacf36086851293be6c3e6634eb3ffc4e84ab40c84c"
+    },
+    {
+      "title": 34,
+      "name": "Education",
+      "sections": 3257,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-34.xml",
+      "sha256": "1f56000231ce19d53f551c300734c2ff15f634a02153007c7679f3c149d35ebb"
+    },
+    {
+      "title": 35,
+      "name": "Reserved",
+      "sections": 0
+    },
+    {
+      "title": 36,
+      "name": "Parks, Forests, and Public Property",
+      "sections": 3106,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-36.xml",
+      "sha256": "989defd72d26b33729dd532ffa8966c3f6fab0aba1248ca63f7676a34f57eade"
+    },
+    {
+      "title": 37,
+      "name": "Patents, Trademarks, and Copyrights",
+      "sections": 1331,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-37.xml",
+      "sha256": "bf20535a1137eedcb223c7e96742b6222f69f027ac4193630680c440ed04624a"
+    },
+    {
+      "title": 38,
+      "name": "Pensions, Bonuses, and Veterans' Relief",
+      "sections": 2953,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-38.xml",
+      "sha256": "9506de6c7c4f940355bb13f1aba679208554bb39516ff67ffe9f01079e4654b6"
+    },
+    {
+      "title": 39,
+      "name": "Postal Service",
+      "sections": 1129,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-39.xml",
+      "sha256": "ccd2ae0952a9f9af1940f74312ee953fa7fcbeb5b80e960d8b1a6088fa2aeb02"
+    },
+    {
+      "title": 40,
+      "name": "Protection of Environment",
+      "sections": 24670,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-40.xml",
+      "sha256": "a245862a5b834c0d6ec7ece9c44632c01f4bf873e22978e8d11e67edfad0f0ab"
+    },
+    {
+      "title": 41,
+      "name": "Public Contracts and Property Management",
+      "sections": 2976,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-41.xml",
+      "sha256": "a4600893e84708e891146e9d4f4b04c9a99ebb8ab978a5ab693d4e529f4ab835"
+    },
+    {
+      "title": 42,
+      "name": "Public Health",
+      "sections": 7371,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-42.xml",
+      "sha256": "afbd63e8ad134551fce5e416e7b256f13307d40403543badcce864ddbacdbb35"
+    },
+    {
+      "title": 43,
+      "name": "Public Lands: Interior",
+      "sections": 5486,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-43.xml",
+      "sha256": "4473f60eeeafce044e2f8e115ee2a45e9599e66e8035d9df939a82d4fd0d7ac8"
+    },
+    {
+      "title": 44,
+      "name": "Emergency Management and Assistance",
+      "sections": 943,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-44.xml",
+      "sha256": "562e8a042144f1e21266d85de9ade8c4c62449185bf0cb69ed4dde851731b4ef"
+    },
+    {
+      "title": 45,
+      "name": "Public Welfare",
+      "sections": 5691,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-45.xml",
+      "sha256": "2ebe6c6ee70664963e1e237a9e18da41d31bc16db5828c8918f0fb60e5a319a2"
+    },
+    {
+      "title": 46,
+      "name": "Shipping",
+      "sections": 8430,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-46.xml",
+      "sha256": "495c1da7d1a24ffe6a68d09842c14f49a9119ad57caf3c9686c948e1d51a149f"
+    },
+    {
+      "title": 47,
+      "name": "Telecommunication",
+      "sections": 5163,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-47.xml",
+      "sha256": "841aead40815e8304acf5b466d90655c52e48a6e5e0f1523a62c05c8dcf4b304"
+    },
+    {
+      "title": 48,
+      "name": "Federal Acquisition Regulations System",
+      "sections": 11549,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-48.xml",
+      "sha256": "d60ed7d7f3840fa7e41ed5638fa41ff783a621b53d7f6ecdbb010ba1a45fcd17"
+    },
+    {
+      "title": 49,
+      "name": "Transportation",
+      "sections": 9005,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-49.xml",
+      "sha256": "59a3eef3d1cb0e257ab7a48a82a277ebf46d6969b4a5919835e687ff1ab8167a"
+    },
+    {
+      "title": 50,
+      "name": "Wildlife and Fisheries",
+      "sections": 3215,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-50.xml",
+      "sha256": "371f993fa147ec8da8cd3a69fc561b4d6d882d5da3750376a0aece379b8aaa82"
+    }
+  ],
+  "history": {
+    "60.33": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2024-01-01/title-14.xml?part=60",
+      "sha256": "cbccc1b560c15dfe5ab8d09c20c3ff4a02d11ac53c256f8a0e31139608b6f842"
+    },
+    "107.5": {
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2024-01-01/title-14.xml?part=107",
+      "sha256": "32674c7173becd3634c30ad04587e79df3140986dc26b334177dba67efad450c"
+    }
+  }
+}

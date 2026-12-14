@@ -7,3 +7,10 @@ name = "TaiwanLaw"
 [[lean_exe]]
 name = "export"
 root = "Export"
+
+[[lean_lib]]
+name = "Federal"
+
+[[lean_exe]]
+name = "federalScan"
+root = "FederalScan"

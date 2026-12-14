@@ -1,0 +1,43 @@
+:root{--paper:#faf9f4;--blue:#204f9b;--red:#bf3c26}
+header{border-top:4px solid var(--ink)}
+.brand{font-size:22px;letter-spacing:-.02em}
+h1{font-size:clamp(36px,4.2vw,59px);line-height:1.1}
+h1 strong{font-size:1.56em}
+h1 em{font-size:.92em}
+.story p{line-height:1.62;max-width:440px}
+.action{align-items:center;gap:16px}
+figure{box-shadow:0 4px 0 #1526400b;border-radius:5px}
+#load{padding:20px;color:var(--blue)}
+#load:not([hidden])~*{display:none}
+#plot{cursor:pointer}
+#plot .loss{font-size:13px}
+#plot .step{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round}
+#plot .shade{fill:#e6edf8}
+#plot .guide{stroke-width:1.5}
+#plot .marker{stroke-width:2.5}
+#slider{margin-bottom:10px}
+figcaption b{font-family:var(--serif)}
+#groups{margin:0}
+.units,.length{background:#e7edf9;color:#274e93}
+.control{background:#e0eee9;color:#255346}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+blockquote{line-height:1.65}
+.inside h4{margin-bottom:6px}
+#catalog{max-height:470px;overflow-y:auto;margin-top:20px}
+.head{position:sticky;top:0;background:var(--paper)}
+.row{grid-template-columns:1fr 14% 14% 14%}
+.row a:first-child{color:var(--blue)}
+#pages{margin-bottom:14px}
+.empty{padding:20px 0;color:var(--muted)}
+@media(max-width:1050px){.brand{font-size:19px}header .wrap{column-gap:10px}}
+@media(max-width:850px){.story br:first-of-type{display:block}h1{font-size:49px}.lead{padding-top:28px}}
+@media(max-width:620px){
+  .brand{font-size:16px}.brand svg{width:22px}header .wrap{column-gap:3px}.wrap{width:92%}
+  .download{font-size:11px;padding:7px 5px}h1{font-size:clamp(30px,9.9vw,48px)}
+  .story p{font-size:15px}.lead{gap:20px}#modeNote{min-height:0}
+  .chartHead{display:flex;gap:7px}.chartHead h2{font-size:17px;margin:0}
+  #modes button{font-size:11px;padding:7px 6px}.row{grid-template-columns:1fr 18% 15% 15%;font-size:12px}
+  #plot .loss{font-size:11px}#pages{gap:10px}#stats a{font-size:12px}
+  .head{font-size:11px}nav{gap:8px}.action{gap:8px}
+}
+@media(max-width:375px){.brand svg{display:none}.brand{font-size:15px}.chartHead{display:block}.chartHead h2{margin-bottom:9px}}

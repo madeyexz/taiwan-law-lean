@@ -8,3 +8,8 @@ sources/jy/
 tax-site/tax-lean.zip
 tax-site/research.json
 tax-site/tax-scan.jsonl
+sources/ecfr/
+federal-site/research.json
+federal-site/federal-lean.zip
+federal-site/flags.jsonl
+federal-site/base.css

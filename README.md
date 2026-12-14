@@ -27,6 +27,43 @@ editions preserve paragraph structure. These lists overlap and contain false pos
 build uses the frozen copies. The kernel checks the selected witnesses, not the HTML extraction,
 the choice of editions or the completeness of the search.
 
+## U.S. Federal Regulation Lab
+
+The English and Traditional Chinese explorer covers the [eCFR](https://www.ecfr.gov/) on
+December 10, 2026. All 49 populated titles contribute to the index. Title 35 is reserved.
+The scan covers **227,356 section entries** (including reserved sections and grouped ranges),
+not 227,356 formal models. [The 20 cases](data/federal/cases.txt) compare selected rules
+and show source paragraphs and Lean proofs. For example, 14 CFR 107.160 still cites
+§ 107.5(a). A comparison with January 1, 2024 shows that the target now says `[Reserved]`.
+This does not establish that the conduct is permitted.
+
+```sh
+lake build Federal                            # check only the Lean library
+bash scripts/build_federal.sh                 # elan, Python 3.11+, gzip
+python3 -m http.server --directory federal-site 8000
+```
+
+The build uses [frozen extracts](data/federal) and generates the site data, `flags.jsonl`
+and a standalone source archive. To repeat the extraction, run `python3 scripts/federal_snapshot.py`
+with curl installed. This downloads the dated XML to `sources/ecfr/` and replaces the extracts.
+Compare the new SHA-256 hashes in [sources.json](data/federal/sources.json) with Git. Later editorial
+corrections can change dated XML. The Python extractor reads direct `P` and `EXTRACT/P` children
+of section entries, normalizes whitespace and keeps selected citation and length windows.
+It does not cover all tables, lists, appendices or citation formats.
+
+- [FederalScan](FederalScan.lean) checks 190,741 explicit CFR or same-part § references against
+  the exact title and section index, once per source entry and target. It finds 267 references to
+  reserved sections and 3,678 unmatched references. The latter are search leads only. These can include
+  historical citations, shorthand and numbers inside ranges. The scan ignores paragraph suffixes.
+- [Scan](Federal/Scan.lean) compares 8,626 printed metric and customary length pairs with exact
+  integer arithmetic. The larger value exceeds 110% of the smaller in 73 pairs. Approximation,
+  extraction errors and rules specifying which unit controls can explain discrepancies.
+- [Witnesses](Federal/Witnesses.lean) checks the 267 citation and heading fragments and the 73
+  numeric comparisons with `decide +kernel`. [Rules](Federal/Rules.lean) proves 24 additional
+  theorems. [FederalExport](FederalExport.lean) calculates the chart for both trip types.
+  Lean checks the supplied text and assumptions. It does not check extraction, decide legal
+  meaning or establish a violation. No lawyer reviewed this study.
+
 ## What each tool does
 
 | Part | Finds the problem | Decides if it is real | What Lean does |
