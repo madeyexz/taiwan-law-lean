@@ -29,7 +29,8 @@ the choice of editions or the completeness of the search.
 
 ## U.S. Federal Regulation Lab
 
-The English and Traditional Chinese explorer covers the [eCFR](https://www.ecfr.gov/) on
+The [English and Traditional Chinese explorer](https://us-federal-law-lean.ian-xiao.workers.dev/)
+covers the [eCFR](https://www.ecfr.gov/) on
 December 10, 2026. All 49 populated titles contribute to the index. Title 35 is reserved.
 The scan covers **227,356 section entries** (including reserved sections and grouped ranges),
 not 227,356 formal models. [The 20 cases](data/federal/cases.txt) compare selected rules
