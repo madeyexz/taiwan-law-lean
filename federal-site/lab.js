@@ -1,5 +1,6 @@
 const $ = selector => document.querySelector(selector)
-const zh = localStorage.federalLang === 'zh'
+const federalRaw = (localStorage.federalLang || '').toLowerCase()
+const zh = federalRaw === 'zh' || federalRaw === 'zh-tw' || federalRaw === 'zh-hant' || federalRaw === 'zh-hant-tw'
 const t = (en, cn) => zh ? cn : en
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const fmt = n => n.toLocaleString('en-US')
