@@ -577,7 +577,8 @@ section { scroll-margin-top: 72px; }
 <script src="data.js"></script>
 <script>
 const D = window.DATA;
-const ZH = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'zh') === 'zh';
+const langRaw = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || 'zh').toLowerCase();
+const ZH = langRaw === 'zh' || langRaw === 'zh-tw' || langRaw === 'zh-hant' || langRaw === 'zh-hant-tw';
 const L = (en, zh) => ZH ? zh : en;
 document.body.classList.toggle('zh', ZH);
 document.documentElement.lang = L('en', 'zh-Hant-TW');
