@@ -1,5 +1,7 @@
 # Taiwan Constitution Lean Formalisation Project
 
+[![Listed in Awesome Proofs](https://ukituki.github.io/awesome-proofs/listed.svg)](https://ukituki.github.io/awesome-proofs/p/taiwans-constitution/)
+
 The Constitution of the Republic of China (Taiwan) in Lean 4: the 1947 text, all 5 versions of the
 Temporary Provisions (1948–1972), all 7 versions of the Additional Articles (1991–2005), and the
 holdings of all 813 interpretations of the Grand Justices (1949–2021), with **297 statements**
